@@ -22,7 +22,7 @@ package blanco.commons.util;
 import junit.framework.TestCase;
 
 /**
- * 名前に関するユーティリティのテストケースです
+ * A test case for utility related to names.
  * 
  * @author iga
  */
@@ -40,7 +40,7 @@ public class BlancoNameUtilTest extends TestCase {
     }
 
     public void testSplitPath() throws Exception {
-        // 一般的な値の試験
+        // General value test
         assertEqualsStringArray(new String[] { "aaa" }, BlancoNameUtil
                 .splitPath("aaa"));
         assertEqualsStringArray(new String[] { "aaa", "bbb", "ccc" },
@@ -48,17 +48,17 @@ public class BlancoNameUtilTest extends TestCase {
         assertEqualsStringArray(new String[] { "aaa" }, BlancoNameUtil
                 .splitPath("aaa"));
 
-        // やや境界値的な試験
+        // Test somewhat close to the boundary value
         assertEqualsStringArray(new String[] { "aaa", "", "ccc" },
                 BlancoNameUtil.splitPath("aaa//ccc"));
-        // ポイント：ルートはルートとしてカウントアップされます。
+        // Point: Routes are counted up as routes.
         assertEqualsStringArray(new String[] { "", "aaa", "bbb" },
                 BlancoNameUtil.splitPath("/aaa/bbb"));
-        // ポイント：最後のバックスラッシュは無視されます。
+        // Point: The trailing backslash will be ignored.
         assertEqualsStringArray(new String[] { "", "aaa", "bbb" },
                 BlancoNameUtil.splitPath("/aaa/bbb/"));
 
-        // ここからは特殊なケース
+        // Special cases.
         assertEqualsStringArray(new String[] { "", "", "" }, BlancoNameUtil
                 .splitPath("///"));
         assertEqualsStringArray(new String[] { "", "" }, BlancoNameUtil
@@ -66,15 +66,15 @@ public class BlancoNameUtilTest extends TestCase {
         assertEqualsStringArray(new String[] { "" }, BlancoNameUtil
                 .splitPath("/"));
 
-        // ここからは境界の試験
-        // ポイント："" は無いものとして処理されます。
+        // Boundary test
+        // Point: "" will be treated as if it were not there.
         assertEqualsStringArray(new String[0], BlancoNameUtil.splitPath(""));
-        // ポイント：nullは 無いものとして処理されます。
+        // Point: Null is treated as if it were not there.
         assertEqualsStringArray(new String[0], BlancoNameUtil.splitPath(null));
     }
 
     /**
-     * URIがパッケージ名に変形するのを試験します。
+     * Tests the transformation of a URI into a package name.
      * 
      * @throws Exception
      */
@@ -98,7 +98,7 @@ public class BlancoNameUtilTest extends TestCase {
                 .uri2JavaPackage("http://aaa.org/"));
         try {
             BlancoNameUtil.uri2JavaPackage("abc.def");
-            fail("例外が発生すべきところで、例外が発生しませんでした。");
+            fail("An exception was not thrown where it should have been.");
         } catch (IllegalArgumentException e) {
         }
     }

@@ -30,14 +30,14 @@ import org.xml.sax.InputSource;
 import blanco.commons.calc.parser.BlancoCalcParser;
 
 /**
- * SystemOutContentHandlerの単体試験を行います。
+ * Performs unit test of SystemOutContentHandler.
  * 
  * @author iga
  */
 public class SystemOutContentHandlerTest extends TestCase {
 
     /*
-     * void parse のテスト中のクラス(String)
+     * Class under test for void parse(String)
      */
     public void testParseString() {
         try {
@@ -48,7 +48,7 @@ public class SystemOutContentHandlerTest extends TestCase {
                     new SAXSource(new InputSource("./meta/sampleTarget.xml")),
                     result);
         } catch (TransformerException ex) {
-            System.out.println("XMLドキュメント保存時に変換例外が発生しました.:" + ex.toString());
+            System.out.println("A conversion exception occurred when saving the XML document:" + ex.toString());
             ex.printStackTrace();
             return;
         }

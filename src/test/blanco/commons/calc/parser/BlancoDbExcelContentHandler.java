@@ -27,7 +27,7 @@ import org.xml.sax.helpers.AttributesImpl;
 import blanco.commons.parser.ContentHandlerStream;
 
 /**
- * コンテンツハンドラ・ストリームの単体試験に利用.
+ * Used for unit test of content handler streams.
  * 
  * @author iga
  */
@@ -70,7 +70,7 @@ public class BlancoDbExcelContentHandler extends ContentHandlerStream {
         getContentHandler().skippedEntity(arg0);
     }
 
-    // ここから拡張したいポイント
+    // Points we want to expand from here.
     private boolean isSheetValid = false;
 
     private boolean isInParameters = false;
@@ -173,7 +173,7 @@ public class BlancoDbExcelContentHandler extends ContentHandlerStream {
                     }
                 }
 
-                // リセット
+                // Reset
                 isSheetValid = false;
                 name = "";
                 gamenId = "";
@@ -205,8 +205,8 @@ public class BlancoDbExcelContentHandler extends ContentHandlerStream {
                 query += currentValue;
                 currentValue = "";
             } else if (arg1.equals("query")) {
-                // TODO これは最終的には除去します。
-                // 無理やり最後に改行を付与しています。
+                // TODO: This will eventually be removed.
+                // A line break is forcibly added at the end.
                 query += "\n";
 
                 char[] charArray = query.toCharArray();
@@ -217,7 +217,7 @@ public class BlancoDbExcelContentHandler extends ContentHandlerStream {
                 if (isSheetValid)
                     getContentHandler().endElement(arg0, arg1, arg2);
             } else {
-                System.out.println("エレメント" + currentElement + "来てます.");
+                System.out.println("Element " + currentElement + " is coming.");
                 if (isSheetValid)
                     getContentHandler().endElement(arg0, arg1, arg2);
             }
@@ -240,7 +240,7 @@ public class BlancoDbExcelContentHandler extends ContentHandlerStream {
                 parameterType = currentValue;
                 currentValue = "";
             } else if (arg1.equals("parameters")) {
-                // クローズします
+                // Close
                 isInParameters = false;
                 if (isSheetValid)
                     getContentHandler().endElement(arg0, arg1, arg2);

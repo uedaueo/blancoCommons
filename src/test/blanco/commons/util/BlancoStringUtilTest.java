@@ -22,7 +22,7 @@ package blanco.commons.util;
 import junit.framework.TestCase;
 
 /**
- * 名前に関するユーティリティのテストケースです
+ * A test case for utility related to names.
  * 
  * @author iga
  */
@@ -52,7 +52,7 @@ public class BlancoStringUtilTest extends TestCase {
                 "DEF"));
         assertEquals("ZDEFZDEFZ", BlancoStringUtil.replaceAll("ZABCZABCZ",
                 "ABC", "DEF"));
-        // 無限ループチェック用。
+        // For infinite loop checking.
         assertEquals("隣のきゃく客は良く柿食うきゃく客だ", BlancoStringUtil.replaceAll(
                 "隣の客は良く柿食う客だ", "客", "きゃく客"));
     }

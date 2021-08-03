@@ -33,14 +33,14 @@ import org.xml.sax.InputSource;
 import blanco.commons.calc.parser.BlancoCalcParser;
 
 /**
- * ReverseContentHandlerの単体試験を行います。
+ * Performs unit test of ReverseContentHandler.
  * 
  * @author IGA Tosiki
  */
 public class ReverseContentHandlerTest extends TestCase {
 
     /*
-     * void parse のテスト中のクラス(String)
+     * Class under test for void parse(String)
      */
     public void testParseString() {
         try {
@@ -55,7 +55,7 @@ public class ReverseContentHandlerTest extends TestCase {
             writer.flush();
             System.out.println(writer.toString());
         } catch (TransformerException ex) {
-            System.out.println("XMLドキュメント保存時に変換例外が発生しました.:" + ex.toString());
+            System.out.println("A conversion exception occurred when saving the XML document:" + ex.toString());
             ex.printStackTrace();
             return;
         }

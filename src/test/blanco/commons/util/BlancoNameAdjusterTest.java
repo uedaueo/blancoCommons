@@ -22,47 +22,48 @@ package blanco.commons.util;
 import junit.framework.TestCase;
 
 /**
- * 名前調整に関するユーティリティのテストケースです
+ *  * A test case for utility related to name adjustment.
  * 
  * @author iga
  */
 public class BlancoNameAdjusterTest extends TestCase {
     /**
-     * クラス名変形の試験<br>
+     * Class name transformation test<br>
      * 
-     * 小文字：toUpperして変化する文字 大文字：小文字以外の文字
+     * Lowercase: characters which are changed by toUpper
+     * Uppercase: non-lower case characters
      * 
-     * 大文字のみ COLUMNNAME → Columnname (Oracleの列名が全て大文字)<br>
-     * 小文字大文字入り乱れ ColumnName → ColumnName (先頭を大文字、変化なし)<br>
-     * columnName → ColumnName (先頭を大文字)<br>
-     * 小文字のみ columnname → Columnname<br>
+     * Uppercase only: COLUMNNAME → Columnname (Oracle column names are all uppercase)<br>
+     * Mixed lowercase and uppercase: ColumnName → ColumnName (Capitalizes the beginning, no change)<br>
+     * columnName → ColumnName (Capitalizes the beginning)<br>
+     * Lowercase only: columnname → Columnname<br>
      * 
-     * アンダーバーなどはトークン扱いとなる<br>
+     * Underscores and the like are treated as tokens.<br>
      * abc_def → AbcDef<br>
      * 
      * 
      * @throws Exception
      */
     public void testToClassName() throws Exception {
-        // 1文字
+        // 1 character
         assertEquals("A", BlancoNameAdjuster.toClassName("a"));
         assertEquals("A", BlancoNameAdjuster.toClassName("A"));
         assertEquals("1", BlancoNameAdjuster.toClassName("1"));
         assertEquals("亜", BlancoNameAdjuster.toClassName("亜"));
 
-        // 1文字、アンダーバー先頭
+        // 1 character, underscore first
         assertEquals("A", BlancoNameAdjuster.toClassName("_a"));
         assertEquals("A", BlancoNameAdjuster.toClassName("_A"));
         assertEquals("1", BlancoNameAdjuster.toClassName("_1"));
         assertEquals("亜", BlancoNameAdjuster.toClassName("_亜"));
 
-        // 1文字、アンダーバー末尾
+        // 1 character, ending in underscore
         assertEquals("A", BlancoNameAdjuster.toClassName("a_"));
         assertEquals("A", BlancoNameAdjuster.toClassName("A_"));
         assertEquals("1", BlancoNameAdjuster.toClassName("1_"));
         assertEquals("亜", BlancoNameAdjuster.toClassName("亜_"));
 
-        // 1文字、アンダーバー中間
+        // 1 character, underscore middle
         assertEquals("AA", BlancoNameAdjuster.toClassName("a_a"));
         assertEquals("AA", BlancoNameAdjuster.toClassName("a_A"));
         assertEquals("A1", BlancoNameAdjuster.toClassName("a_1"));
@@ -83,7 +84,7 @@ public class BlancoNameAdjusterTest extends TestCase {
         assertEquals("亜1", BlancoNameAdjuster.toClassName("亜_1"));
         assertEquals("亜亜", BlancoNameAdjuster.toClassName("亜_亜"));
 
-        // ２文字
+        // 2 characters
         assertEquals("Aa", BlancoNameAdjuster.toClassName("aa"));
         assertEquals("AA", BlancoNameAdjuster.toClassName("aA"));
         assertEquals("A1", BlancoNameAdjuster.toClassName("a1"));
@@ -104,7 +105,7 @@ public class BlancoNameAdjusterTest extends TestCase {
         assertEquals("亜1", BlancoNameAdjuster.toClassName("亜1"));
         assertEquals("亜亜", BlancoNameAdjuster.toClassName("亜亜"));
 
-        // ３文字
+        // 3 characters
         assertEquals("Aaa", BlancoNameAdjuster.toClassName("aaa"));
         assertEquals("AaA", BlancoNameAdjuster.toClassName("aaA"));
         assertEquals("Aa1", BlancoNameAdjuster.toClassName("aa1"));
@@ -173,7 +174,7 @@ public class BlancoNameAdjusterTest extends TestCase {
         assertEquals("亜亜1", BlancoNameAdjuster.toClassName("亜亜1"));
         assertEquals("亜亜亜", BlancoNameAdjuster.toClassName("亜亜亜"));
 
-        // やばそうなのは、一文字系
+        // The one that looks bad is the 1 character type.
         assertEquals("ABC", BlancoNameAdjuster.toClassName("A_b_c"));
         assertEquals("ABC", BlancoNameAdjuster.toClassName("a_B_c"));
         assertEquals("ABC", BlancoNameAdjuster.toClassName("a_b_C"));
@@ -182,7 +183,7 @@ public class BlancoNameAdjusterTest extends TestCase {
         assertEquals("ABC", BlancoNameAdjuster.toClassName("A_b_C"));
         assertEquals("ABC", BlancoNameAdjuster.toClassName("A_B_C"));
 
-        // トークン
+        // Token
         assertEquals("AaaBbb", BlancoNameAdjuster.toClassName("aaa_bbb"));
         assertEquals("AaaBbb", BlancoNameAdjuster.toClassName("_aaa_bbb"));
         assertEquals("AaaBbb", BlancoNameAdjuster.toClassName("aaa_bbb_"));
@@ -206,11 +207,11 @@ public class BlancoNameAdjusterTest extends TestCase {
         assertEquals("AaaBbb", BlancoNameAdjuster.toClassName("_aaa__bbb__"));
         assertEquals("AaaBbb", BlancoNameAdjuster.toClassName("__aaa__bbb__"));
 
-        // まんがいちコロンなどが含まれた場合、アンダーバーと同じ扱いとする
+        // Just in case a colon etc. is included, it is treated the same as an underscore.
         assertEquals("AbCDef", BlancoNameAdjuster.toClassName("abC:DEF"));
         assertEquals("AbCDef", BlancoNameAdjuster.toClassName("abC DEF"));
 
-        // ランダム試験
+        // Random test
         assertEquals("Abc", BlancoNameAdjuster.toClassName("abc"));
         assertEquals("AbcD", BlancoNameAdjuster.toClassName("abcD"));
         assertEquals("AbcDef", BlancoNameAdjuster.toClassName("abcDef"));
@@ -236,7 +237,7 @@ public class BlancoNameAdjusterTest extends TestCase {
     }
 
     /**
-     * パラメータ変形の試験
+     * Parameter adjustment test
      * 
      * @throws Exception
      */

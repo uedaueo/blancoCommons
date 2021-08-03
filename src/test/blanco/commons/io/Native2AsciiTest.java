@@ -22,21 +22,21 @@ package blanco.commons.io;
 import junit.framework.TestCase;
 
 /**
- * BlancoSqlFormatter: SQL整形ツール. SQL文を決められたルールに従い整形します。 <br>
- * SQL文として正しいことが前提条件です。
+ * BlancoSqlFormatter: SQL formatting tool. Formats SQL statements according to a set of rules. <br>
+ * Correctness as an SQL statement is a prerequisite.
  * http://homepage2.nifty.com/igat/igapyon/diary/2005/ig050613.html <br>
- * 初期のSQL整形コーディングルールに従い、単体試験を実施します。
+ * Performs unit tests according to the initial SQL formatting coding rules.
  * 
  * @author iga
  */
 public class Native2AsciiTest extends TestCase {
     /**
-     * キーを試験
+     * Testing the key.
      * 
      * @throws Exception
      */
     public void testNative2Key() throws Exception {
-        // キーならではの相違点
+        // The key's unique difference.
         assertEquals("\\ ABC", Native2AsciiWriter.encodeNative2AsciiKey(" ABC"));
         assertEquals("A\\=BC", Native2AsciiWriter.encodeNative2AsciiKey("A=BC"));
         assertEquals("A\\:BC", Native2AsciiWriter.encodeNative2AsciiKey("A:BC"));
@@ -45,7 +45,7 @@ public class Native2AsciiTest extends TestCase {
     }
 
     /**
-     * 値を試験
+     * Testing the value.
      */
     public void testNative2AsciiValue() throws Exception {
         assertEquals("\\u3048\\u304A\\u304B\\u304D", Native2AsciiWriter
@@ -61,10 +61,10 @@ public class Native2AsciiTest extends TestCase {
     }
 
     /**
-     * 値を試験
+     * Testing the value.
      */
     private void native2AsciiCommonCheck(final boolean isKey) throws Exception {
-        // 一般的な試験観点
+        // General test points of view
         assertEquals("A\\tBC", Native2AsciiWriter
                 .encodeNative2AsciiKey("A\tBC"));
         assertEquals("A\\nBC", Native2AsciiWriter
@@ -84,14 +84,14 @@ public class Native2AsciiTest extends TestCase {
     }
 
     /**
-     * コメント行のエンコード試験
+     * Encoding test for comment lines
      * 
      * @throws Exception
      */
     public void testComment() throws Exception {
         assertEquals("\\u3048\\u304A\\u304B", Native2AsciiWriter
                 .encodeNative2AsciiComment("えおか"));
-        // コメント行は : のエスケープはありません。
+        // There is no ":" escape for comment lines.
         assertEquals("A:B:C", Native2AsciiWriter
                 .encodeNative2AsciiComment("A:B:C"));
     }

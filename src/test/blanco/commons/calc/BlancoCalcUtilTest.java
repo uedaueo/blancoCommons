@@ -22,7 +22,7 @@ package blanco.commons.calc;
 import junit.framework.TestCase;
 
 /**
- * Calcユーティリティを単体試験します。
+ * Performs unit test of Calc utility.
  * 
  * @author iga
  */

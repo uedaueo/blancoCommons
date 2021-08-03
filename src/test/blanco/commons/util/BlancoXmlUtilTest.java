@@ -30,7 +30,7 @@ import org.w3c.dom.Element;
 public class BlancoXmlUtilTest extends TestCase {
 
     /*
-     * 'blanco.commons.util.BlancoXmlUtil.getElement(Node, String)' のためのテスト・メソッド
+     * Test method for 'blanco.commons.util.BlancoXmlUtil.getElement(Node, String)'
      */
     public void testGetElement() {
         final DOMResult result = BlancoXmlUtil.transformFile2Dom(new File(
