@@ -48,7 +48,7 @@ public class SystemOutContentHandlerTest extends TestCase {
                     new SAXSource(new InputSource("./meta/sampleTarget.xml")),
                     result);
         } catch (TransformerException ex) {
-            System.out.println("A conversion exception occurred when saving the XML document:" + ex.toString());
+            System.out.println("A conversion exception occurred when saving the XML document: " + ex.toString());
             ex.printStackTrace();
             return;
         }

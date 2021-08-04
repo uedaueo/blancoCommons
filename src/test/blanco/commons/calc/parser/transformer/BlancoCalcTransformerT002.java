@@ -26,12 +26,12 @@ import java.io.*;
 
 /**
  * blancoResourceBundle <br>
- * メタ情報からプロパティファイルやリソースバンドルアクセサJavaソースコードを自動生成 <br>
- * 
- * メタ情報を入力してXMLを出力(XMLへ変換)します。 <br>
+ * Auto-generates property files and resource bundle accessor Java source code from meta information.<br>
  *
- * 「テスト電文定義・一覧」に既存値がある場合は、既存値下に追記します。
- * 「テスト電文定義・共通」は上書きされます。
+ * Inputs meta information and outputs XML (converts to XML).<br>
+ *
+ * If there is an existing value in the "Test telegram definition List", adds under it.
+ * The "Test telegram definition Common" will be overwritten.
  *
  * @author IGA Tosiki
  */

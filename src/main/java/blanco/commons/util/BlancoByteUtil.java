@@ -20,52 +20,52 @@
 package blanco.commons.util;
 
 /**
- * blanco Frameworkにおける、バイトに関するユーティリティが含まれます。
+ * Contains utilities related to bytes in the blanco Framework.
  * 
- * 原則としてほとんどのメソッドはstaticメソッドとして提供されます。
+ * In principle, most methods are provided as static methods.
  * 
  * @author IGA Tosiki
  */
 public class BlancoByteUtil {
     /**
-     * バイト配列の内容を比較します。
+     * Compares the contents of a byte array.
      * 
      * @param arg0
-     *            左辺値。
+     *            Left side value.
      * @param arg1
-     *            右辺値。
-     * @return 一致した場合は0。それ以外の場合には左辺値-右辺値。
+     *            Right side value.
+     * @return 0 if a match is found; otherwise, (left side value - right side) value.
      */
     public static final int compare(final byte[] arg0, final byte[] arg1) {
         if (arg0 == null) {
             throw new IllegalArgumentException(
-                    "BlancoStreamUtil.compareの入力パラメータの1番目にnullが与えられました。");
+                    "The first input parameter of BlancoStreamUtil.compare was given as null.");
         }
         if (arg1 == null) {
             throw new IllegalArgumentException(
-                    "BlancoStreamUtil.compareの入力パラメータの2番目にnullが与えられました。");
+                    "The second input parameter of BlancoStreamUtil.compare was given as null.");
         }
 
         for (int index = 0;; index++) {
-            // 最初に長さチェックをおこないます。
+            // First, checks the length.
             if (index == arg0.length) {
-                // 長さを超えてしまいました。
+                // Exceeded the length.
                 if (index == arg1.length) {
-                    // 最後の最後まで一致していました。
+                    // They were in agreement until the very end.
                     return 0;
                 } else {
-                    // 右辺値が大きいです。
+                    // The right side value is bigger.
                     return -1;
                 }
             } else if (index == arg1.length) {
-                // 長さを超えてしまいました。
-                // 左辺値が大きいです。
+                // Exceeded the length.
+                // The left side value is bigger.
                 return 1;
             }
             if (arg0[index] == arg1[index]) {
                 continue;
             } else {
-                // 一致しませんでした。
+                // There was no match.
                 return arg0[index] - arg1[index];
             }
         }

@@ -26,11 +26,11 @@ import java.io.*;
 
 /**
  * blancoResourceBundle <br>
- * メタ情報からプロパティファイルやリソースバンドルアクセサJavaソースコードを自動生成 <br>
+ * Auto-generates property files and resource bundle accessor Java source code from meta information.<br>
  *
- * メタ情報を入力してXMLを出力(XMLへ変換)します。 <br>
- *     ※ これは異常系のテストです！(by tueda)
- *     ※ poi 4.1.2, xmlbeans 3.1.0 で、式の評価に失敗するサンプルをおいています。
+ * Inputs meta information and outputs XML (converts to XML).<br>
+ *     Note: This is a test for anomalies! (by tueda)
+ *     Includes a sample that fails to evaluate an expression in poi 4.1.2 and xmlbeans 3.1.0.
  *
  * @author IGA Tosiki
  */

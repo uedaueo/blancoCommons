@@ -47,7 +47,7 @@ import blanco.commons.parser.SystemOutContentHandler;
 public class BlancoCalcParserTest extends TestCase {
 
     /*
-     * void parse のテスト中のクラス(String)
+     * Class under test for void parse(String)
      */
     @SuppressWarnings("deprecation")
     public void testParseString() {
@@ -104,7 +104,7 @@ public class BlancoCalcParserTest extends TestCase {
         BlancoCalcParser parser = new BlancoCalcParser();
         parser.add(propertyBlock);
 
-        // 別のブロック
+        // Another block
         BlancoCalcParserTableBlock tableBlock = new BlancoCalcParserTableBlock(
                 "parameters");
         tableBlock.setStartString(new String[] { "SQL入力パラメータ" });
@@ -124,7 +124,7 @@ public class BlancoCalcParserTest extends TestCase {
 
         parser.add(tableBlock);
 
-        // 別のブロック
+        // Another block
         tableBlock = new BlancoCalcParserTableBlock("query");
         tableBlock.setStartString(new String[] { "SQL文" });
         tableBlock.setEndString(new String[] { "SQLエリア終了" });
@@ -135,12 +135,12 @@ public class BlancoCalcParserTest extends TestCase {
         tableBlock.add(tableTitle);
         parser.add(tableBlock);
 
-        // 具体的なハンドラは このテストからは除去します。
+        // The specific handler will be removed from this test.
         parser.chainContentHandlerStream(new BlancoDbExcelContentHandler(
                 new SystemOutContentHandler()));
 
         try {
-            // ルートノード名を指定。
+            // Specifies the root node name.
             parser.setProperty(BlancoCalcParser.URI_PROPERTY_NAME_WORKBOOK,
                     "blanco-db");
             outStream = new BufferedOutputStream(new FileOutputStream(
@@ -153,18 +153,18 @@ public class BlancoCalcParserTest extends TestCase {
             outStream.close();
             outStream = null;
         } catch (TransformerException ex) {
-            System.out.println("XMLドキュメント保存時に変換例外が発生しました.:" + ex.toString());
+            System.out.println("A conversion exception occurred when saving the XML document: " + ex.toString());
             ex.printStackTrace();
             return;
         } catch (IOException ex3) {
-            System.out.println("XMLドキュメント保存時に入出力例外が発生しました.:" + ex3.toString());
+            System.out.println("A conversion exception occurred when saving the XML document: " + ex3.toString());
             ex3.printStackTrace();
             return;
         } catch (SAXNotRecognizedException e) {
-            // TODO 自動生成された catch ブロック
+            // TODO: Auto-generated catch block
             e.printStackTrace();
         } catch (SAXNotSupportedException e) {
-            // TODO 自動生成された catch ブロック
+            // TODO: Auto-generated catch block
             e.printStackTrace();
         } finally {
             if (outStream != null) {

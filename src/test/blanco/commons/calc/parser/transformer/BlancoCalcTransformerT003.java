@@ -26,11 +26,11 @@ import java.io.*;
 
 /**
  * blancoResourceBundle <br>
- * メタ情報からプロパティファイルやリソースバンドルアクセサJavaソースコードを自動生成 <br>
- * 
- * メタ情報を入力してXMLを出力(XMLへ変換)します。 <br>
+ * Auto-generates property files and resource bundle accessor Java source code from meta information.<br>
  *
- *「CarecoApiTest処理定義・共通」で<propertydata><propertydata/>が２つあれば改行して挿入されます。
+ * Inputs meta information and outputs XML (converts to XML).<br>
+ *
+ *If there are two <propertydata><propertydata/> in "CarecoApiTest process definition Common", they will be inserted in a new line.
  *
  * @author IGA Tosiki
  */

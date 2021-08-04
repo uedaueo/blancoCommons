@@ -26,20 +26,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * blanco Frameworkの名前変形に関するユーティリティを集めたクラスです。
+ * This class is a collection of utilities for name adjustment in the blanco Framework.
  * 
  * @author IGA Tosiki
  */
 public class BlancoNameAdjuster {
     /**
-     * blanco Frameworkの名前変形として、調整すべき文字であるかどうかをチェックします。
+     * As a name variant of the blanco Framework, checks if it is a character that should be adjusted.
      * 
-     * Javaのクラス名やメソッド名として利用が不適切と考えられる文字であるかどうかを判断しています。<br>
-     * 言語仕様上利用可能な文字であっても、このblanco Frameworkとしては利用をすすめない文字は調整文字として判断します。
+     * It determines whether the characters are considered inappropriate for use as Java class or method names.<br>
+     * Even if a character can be used in the language specification, the blanco framework judges it as an adjustment character if it is not recommended for use.
      * 
      * @param checkChar
-     *            チェックを行いたい入力文字。
-     * @return 調整すべき文字と判断した場合にはtrueを戻します。
+     *            The input character to be checked.
+     * @return If it is determined that the character should be adjusted, returns true.
      */
     public static final boolean checkAdjustChar(final char checkChar) {
         switch (checkChar) {
@@ -74,7 +74,7 @@ public class BlancoNameAdjuster {
         case '?':
         case '_':
         case ' ':
-            // 調整すべき文字であると判断しました。
+            // Decided that this was a character that should be adjusted.
             return true;
         default:
             return false;
@@ -82,19 +82,19 @@ public class BlancoNameAdjuster {
     }
 
     /**
-     * blanco Frameworkの名前変形として、調整すべき文字であるかどうかをチェックします。
+     * As a name variant of the blanco Framework, it checks if it is a character that should be adjusted.
      * 
-     * Javaのクラス名やメソッド名として利用が不適切と考えられる文字が含まれているかどうかを判断しています。<br>
-     * 言語仕様上利用可能な文字であっても、このblanco Frameworkとしては利用をすすめない文字は調整文字として判断します。
+     * It determines whether the characters are considered inappropriate for use as Java class or method names.<br>
+     * Even if a character can be used in the language specification, the blanco framework judges it as an adjustment character if it is not recommended for use.
      * 
      * @param checkChar
-     *            チェックを行いたい入力文字列。
-     * @return 調整すべき文字と判断した場合にはtrueを戻します。
+     *            The input character to be checked.
+     * @return If it is determined that the character should be adjusted, returns true.
      */
     public static final boolean checkAdjustCharExist(final String checkChar) {
         if (checkChar == null) {
             throw new IllegalArgumentException(
-                    "調整文字列が含まれるかどうかをチェックするメソッド (BlancoNameAdjuster.checkAdjustCharExist)に nullが与えられましたが、このメソッドにnullを与えることはできません。");
+                    "The method that checks if the adjustment string is included (BlancoNameAdjuster.checkAdjustCharExist) has been given null, but you cannot give null to this method.");
         }
 
         for (int index = 0; index < checkChar.length(); index++) {
@@ -106,104 +106,104 @@ public class BlancoNameAdjuster {
     }
 
     /**
-     * 与えられた文字列の先頭の文字が大文字になるように名前変形します。
+     * Adjusts the name of the given string so that the first letter of the string is capitalized.
      * 
      * @param originalString
-     *            入力文字列。null以外の文字列を与えます。長さ0の文字列を与えることは許可されています。
-     * @return 変形後の文字列
+     *            Input string, given as a non-null string. It is allowed to give a zero-length string.
+     * @return Adjusted string.
      */
     public static final String toUpperCaseTitle(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "文字列の先頭文字を大文字に変換するルーチンにnullが与えられました。");
+                    "The routine to convert the first character of a string to uppercase was given null.");
         }
         if (originalString.length() == 0) {
-            // 長さ0の文字列については、これを許可しています。そのまま戻します。
+            // For a zero-length string, this is allowed. Returns as is.
             return originalString;
         }
 
         final char[] buf = originalString.toCharArray();
         if (buf[0] != Character.toUpperCase(buf[0])) {
-            // 先頭文字が大文字では無いので、先頭文字を大文字に変換します。
+            // Since the first letter is not capitalized, converts the first letter to uppercase.
             buf[0] = Character.toUpperCase(buf[0]);
-            // 変形後の文字列を戻します。
+            // Returns the adjusted string.
             return new String(buf);
         } else {
-            // 変形の必要が無いので、入力文字列をそのまま戻します。
+            // Since there is no need to adjust it, returns the input string as it is.
             return originalString;
         }
     }
 
     /**
-     * 与えられた文字列の先頭の文字が小文字になるように名前変形します。
+     * Adjusts the name so that the first character of the given string is lowercase.
      * 
      * 
      * @param originalString
-     *            入力文字列。null以外の文字列を与えます。長さ0の文字列を与えることは許可されています。
-     * @return 変形後の文字列
+     *            Input string, given as a non-null string. It is allowed to give a zero-length string.
+     * @return Adjusted string.
      */
     public static final String toLowerCaseTitle(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "文字列の先頭文字を小文字に変換するルーチンにnullが与えられました。");
+                    "The routine to convert the first character of a string to lowercase was given null.");
         }
         if (originalString.length() == 0) {
-            // 長さ0の文字列については、これを許可しています。そのまま戻します。
+            // For a zero-length string, this is allowed. Returns as is.
             return originalString;
         }
 
         final char[] buf = originalString.toCharArray();
         if (buf[0] != Character.toLowerCase(buf[0])) {
-            // 先頭文字が小文字では無いので、先頭文字を小文字に変換します。
+            // Since the first character is not in lowercase, converts the first character to lowercase.
             buf[0] = Character.toLowerCase(buf[0]);
-            // 変形後の文字列を戻します。
+            // Returns the adjusted string.
             return new String(buf);
         } else {
-            // 変形の必要が無いので、入力文字列をそのまま戻します。
+            // Since there is no need to adjust it, returns the input string as it is.
             return originalString;
         }
     }
 
     /**
-     * 与えられた文字が全て大文字である場合には、先頭文字以外の文字を全て小文字に変換します。
+     * If the given character is all uppercase, it will convert all but the first letter to lowercase.
      * 
-     * 全て大文字か、そうではなくて大文字小文字混じりかによって動作を変えています。<br>
-     * このメソッドは blanco Frameworkの内部から呼び出されることを想定しています。
+     * Works differently depending on whether it is all uppercase or mixed case.<br>
+     * This method is supposed to be called from within the blanco Framework.
      * 
      * @param originalString
-     *            入力文字列。
-     * @return 変形後の文字列
+     *            Input string.
+     * @return Adjusted string.
      */
     public static final String weakenUpperCase(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "文字列が全て大文字であった場合に、先頭文字以外を小文字に変換するルーチンにnullが与えられました。");
+                    "A null value was given to the routine that converts all but the first letter to lowercase when the string is all uppercase.");
         }
 
         if (originalString.equals(originalString.toUpperCase())) {
-            // 与えられた文字列の全てが大文字です。
-            // 先頭文字のみを大文字で、それ以外は小文字になるように変換します。
+            // The given string is all uppercase.
+            // Converts only the first letter to uppercase and the rest to lowercase.
             return toUpperCaseTitle(originalString.toLowerCase());
         } else {
-            // 変形の必要が無いので入力文字列をそのまま戻します。
+            // Since there is no need to adjust it, returns the input string as it is.
             return originalString;
         }
     }
 
     /**
-     * 与えられた文字列を、blanco Frameworkにおける調整すべき文字に関して着眼して複数の文字列へと分割します。
+     * Splits the given string into multiple strings with respect to the characters to be adjusted in the blanco Framework.
      * 
-     * 全て大文字という文字があった場合には、先頭文字以外は小文字に変換するという処理が内部的に含まれています。<br>
-     * 文字列分割の結果、配列の中には長さ0の文字列が含まれる可能性がある点に注意して利用してください。
+     * If it is all uppercase, it internally includes a process to convert all but the first letter to lowercase.<br>
+     * Please use with caution that the array may contain strings of zero length as a result of string splitting.
      * 
      * @param originalString
-     *            入力文字列。
-     * @return 調整文字で分割された文字列の配列。
+     *            Input string.
+     * @return An array of strings divided by adjustment characters.
      */
     public static final String[] splitByAdjustChar(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "調整文字列をもとに文字列を分割するメソッド (BlancoNameAdjuster.splitByAdjustChar)に nullが与えられました。このメソッドにnullを与えることはできません。");
+                    "The method that splits the string based on the adjustment string (BlancoNameAdjuster.splitByAdjustChar) has been given null. It is not possible to give null to this method.");
         }
 
         final List<java.lang.String> result = new ArrayList<java.lang.String>();
@@ -211,12 +211,12 @@ public class BlancoNameAdjuster {
         final CharArrayWriter writerWork = new CharArrayWriter();
         for (int index = 0; index < bufRead.length; index++) {
             if (checkAdjustChar(bufRead[index])) {
-                // 調整すべき文字があらわれました。分割処理を行います。
+                // A character to be adjusted has appeared. Performs the splitting process.
                 writerWork.flush();
                 result.add(weakenUpperCase(writerWork.toString()));
                 writerWork.reset();
             } else {
-                // 調整文字以外の文字です。溜め込みを行います。
+                // This ia a non-adjustment character. Stores it.
                 writerWork.write(bufRead[index]);
             }
         }
@@ -227,30 +227,30 @@ public class BlancoNameAdjuster {
     }
 
     /**
-     * 与えられた文字列を blanco Frameworkとしての名前変形ルールに従って妥当なクラス名へと名前変形します。
+     * Adjusts the given string into a valid class name according to the blanco Framework name transformation rules.
      * 
-     * このメソッドは blanco Frameworkのなかからよく利用されるメソッドです。クラス名へと名前変形が必要な局面でよく利用されます。
+     * This method is a commonly used method from within the blanco Framework. It is often used in situations where you need to transform the name into a class name.
      * 
      * @param originalString
-     *            入力文字列。
-     * @return クラス名として変形された後の文字列。
+     *            Input string.
+     * @return The string after being adjusted as a class name.
      */
     public static final String toClassName(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "クラス名へと名前変形するメソッド (BlancoNameAdjuster.toClassName)に nullが与えられました。このメソッドにnullを与えることはできません。");
+                    "The method (BlancoNameAdjuster.toClassName) that transforms the name into a class name was given null. You cannot give null to this method.");
         }
 
         final StringWriter result = new StringWriter();
-        // 文字列を調整文字で区切ります。
-        // 調整文字で区切った後の文字が大文字だけの場合には、先頭以外は小文字の文字へと変換します。
+        // Splits strings with adjustment characters.
+        // If the characters separated by the adjustment character are only uppercase, all but the first letter will be converted to lowercase.
         final String[] work = splitByAdjustChar(originalString);
         for (int index = 0; index < work.length; index++) {
             if (work[index].length() == 0) {
-                // 長さが0の場合は処理をスキップします。
+                // Skips if the length is zero.
                 continue;
             }
-            // 調整文字で区切られたあとの文字列について、先頭文字を大文字へと変形します。
+            // Transforms the first letter into uppercase for the string after it is splitted by the adjustment character.
             result.write(toUpperCaseTitle(work[index]));
         }
         try {
@@ -258,27 +258,27 @@ public class BlancoNameAdjuster {
         } catch (IOException e) {
             e.printStackTrace();
             throw new IllegalArgumentException(
-                    "文字列をクラス名に調整するルーチンにおいて、発生するはずのない例外が発生しました。:" + e.toString());
+                    "An exception that should not have been raised was raised in the routine that adjusts the string to the class name: " + e.toString());
         }
         return result.toString();
     }
 
     /**
-     * 与えられた文字列を blanco Frameworkとしての名前変形ルールに従って妥当なパラメータ名へと名前変形します。
+     * Adjusts the given string into a valid parameter name according to the blanco Framework's name adjustment rules.
      * 
-     * 内部的には、toClassNameを呼び出した上で 先頭文字を小文字へと変形させています。
+     * Internally, calls toClassName and transforms the first letter to lowercase.
      * 
      * @param originalString
-     *            入力文字列。
-     * @return パラメータ名として変形された後の文字列。
+     *            Input string.
+     * @return The string after being adjusted as a parameter name.
      */
     public static final String toParameterName(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "パラメータ名へと名前変形するメソッド (BlancoNameAdjuster.toParameterName)に nullが与えられました。このメソッドにnullを与えることはできません。");
+                    "The method (BlancoNameAdjuster.toParameterName) that transforms the name into a parameter name was given null. It is not possible to give null to this method.");
         }
 
-        // クラス名へと名前変形させた後に先頭文字列を小文字へと変形させます。
+        // After transforming the name to a class name, transforms the first string to lowercase.
         return toLowerCaseTitle(toClassName(originalString));
     }
 }

@@ -25,39 +25,39 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * blanco Frameworkにおける、ストリームに関するユーティリティが含まれます。
+ * Contains utilities for streams in the blanco Framework.
  * 
- * 原則としてほとんどのメソッドはstaticメソッドとして提供されます。
+ * In principle, most methods are provided as static methods.
  * 
  * @author IGA Tosiki
  */
 public class BlancoStreamUtil {
     /**
-     * ストリームコピーなどの際のバッファサイズ。
+     * Buffer size for stream copy, etc.
      */
     public static final int BUF_SIZE = 8192;
 
     /**
-     * 与えられたストリームをバイト配列に変換します。
+     * Converts the given stream to a byte array.
      * 
-     * ByteArrayInputStreamの逆の効果を得るためのメソッドです。
+     * This method is used to get the opposite effect of ByteArrayInputStream.
      * 
      * @param inStream
-     *            入力ストリーム。
-     * @return 変換後のバイト配列。
+     *            Input stream.
+     * @return The byte array after conversion.
      * @throws IOException
-     *             入出力例外が発生した場合。
+     *             If an I/O exception occurs.
      */
     public static byte[] stream2Bytes(final InputStream inStream)
             throws IOException {
         if (inStream == null) {
             throw new IllegalArgumentException(
-                    "入力ストリームからバイト配列に変換するメソッドに入力ストリームとしてnullが与えられました。null以外の値を与えてください。");
+                    "The method that converts the input stream to a byte array was given null as the input stream, please give it a non-null value.");
         }
 
         final ByteArrayOutputStream result = new ByteArrayOutputStream();
 
-        // ストリームのコピーを行います。
+        // Copies the stream.
         copy(inStream, result);
 
         result.flush();
@@ -65,27 +65,27 @@ public class BlancoStreamUtil {
     }
 
     /**
-     * 与えられた入力ストリームを出力ストリームへとコピーします。
+     * Copies the given input stream to the output stream.
      * 
-     * バッファサイズ8192バイトでストリームをブロックコピーします。<br>
-     * このメソッドの内部ではフラッシュ処理は行いません。必要に応じて呼び出し元メソッドにおいて flush()してください。
+     * Makes a block copy of the stream with a buffer size of 8192 bytes.<br>
+     * No flushing is performed inside this method. If necessary, flush() should be performed in the caller method.
      * 
      * @param inStream
-     *            入力ストリーム。
+     *            Input stream.
      * @param outStream
-     *            出力ストリーム。
+     *            Output stream.
      * @throws IOException
-     *             入出力例外が発生した場合。
+     *             If an I/O exception occurs.
      */
     public static final void copy(final InputStream inStream,
             final OutputStream outStream) throws IOException {
         if (inStream == null) {
             throw new IllegalArgumentException(
-                    "BlancoStreamUtil.copyメソッドの入力ストリームパラメータにnullが与えられました。null以外の値を指定してください。");
+                    "The input stream parameter of the BlancoStreamUtil.copy method was given as null, please specify a non-null value.");
         }
         if (outStream == null) {
             throw new IllegalArgumentException(
-                    "BlancoStreamUtil.copyメソッドの出力ストリームパラメータにnullが与えられました。null以外の値を指定してください。");
+                    "The output stream parameter of the BlancoStreamUtil.copy method was given as null, please specify a non-null value.");
         }
 
         final byte[] buf = new byte[BUF_SIZE];

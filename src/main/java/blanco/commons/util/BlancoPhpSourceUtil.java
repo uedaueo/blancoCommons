@@ -24,26 +24,26 @@ import java.io.StringReader;
 import java.io.StringWriter;
 
 /**
- * blanco Frameworkにおける PHPソースコード出力のためのユーティリティを集めたクラスです。
+ * This class is a collection of utilities for PHP source code output in the blanco Framework.
  * 
  * @author IGA Tosiki
  */
 public final class BlancoPhpSourceUtil {
     /**
-     * 与えられた文字列をPHPソースコード文字列として出力するものとしてエスケープ処理します。
+     * Escapes the given string as if it were output as a PHP source code string.
      * 
-     * ￥/バックスラッシュのエスケープおよび改行コードのエスケープを行います。<br>
-     * それ以外の処理は行いません。たとえばインジェクション攻撃などへの耐性は、このメソッドは扱いません。
+     * Escapes ¥/ backslashes and newline codes.<br>
+     * It does not perform any other processing. For example, resistance to injection attacks is not handled by this method.
      * 
      * @param originalString
-     *            入力文字列
-     * @return エスケープ処理が行われた後の文字列
+     *            Input string.
+     * @return The string after the escape processing has been performed.
      */
     public static final String escapeStringAsPhpSource(
             final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "BlancoPhpSourceUtil.escapeStringAsPhpSourceで入力違反が発生。このメソッドにnullがパラメータとして与えられました。null以外の値を入力してください。");
+                    "An input violation occurred in BlancoPhpSourceUtil.escapeStringAsPhpSource. A null was given as a parameter to this method, please enter a non-null value.");
         }
 
         final StringReader reader = new StringReader(originalString);
@@ -71,7 +71,7 @@ public final class BlancoPhpSourceUtil {
             }
             writer.flush();
         } catch (IOException e) {
-            // ここに入ってくることは、ありえません。
+            // There is no way that it can come in here.
             e.printStackTrace();
         }
         return writer.toString();

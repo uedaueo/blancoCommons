@@ -40,13 +40,13 @@ import org.xml.sax.SAXNotSupportedException;
 public class BlancoSimpleCalcParserTest extends TestCase {
 
     /*
-     * void parse のテスト中のクラス(String)
+     * Class under test for void parse(String)
      */
     public void testParseString() {
         OutputStream outStream = null;
         try {
             BlancoSimpleCalcParser parser = new BlancoSimpleCalcParser();
-            // ルートノード名を指定。
+            // Specifies the root node name.
             parser.setProperty(
                     BlancoSimpleCalcParser.URI_PROPERTY_NAME_WORKBOOK,
                     "rootNode");
@@ -60,18 +60,18 @@ public class BlancoSimpleCalcParserTest extends TestCase {
             outStream.close();
             outStream = null;
         } catch (TransformerException ex) {
-            System.out.println("XMLドキュメント保存時に変換例外が発生しました.:" + ex.toString());
+            System.out.println("A conversion exception occurred when saving the XML document: " + ex.toString());
             ex.printStackTrace();
             return;
         } catch (IOException ex3) {
-            System.out.println("XMLドキュメント保存時に入出力例外が発生しました.:" + ex3.toString());
+            System.out.println("A conversion exception occurred when saving the XML document: " + ex3.toString());
             ex3.printStackTrace();
             return;
         } catch (SAXNotRecognizedException e) {
-            // TODO 自動生成された catch ブロック
+            // TODO: Auto-generated catch block
             e.printStackTrace();
         } catch (SAXNotSupportedException e) {
-            // TODO 自動生成された catch ブロック
+            // TODO: Auto-generated catch block
             e.printStackTrace();
         } finally {
             if (outStream != null) {

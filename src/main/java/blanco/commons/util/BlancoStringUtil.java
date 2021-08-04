@@ -20,19 +20,19 @@
 package blanco.commons.util;
 
 /**
- * blanco Frameworkにおける、文字列に関するユーティリティが含まれます。
+ * Contains utilities for strings in the blanco Framework.
  * 
- * 原則としてほとんどのメソッドはstaticメソッドとして提供されます。
+ * In principle, most methods are provided as static methods.
  * 
  * @author IGA Tosiki
  */
 public class BlancoStringUtil {
     /**
-     * 与えられたbyte配列の16進表記を取得します。小文字で戻ります。
+     * Gets the hexadecimal notation of the given byte array. Returns in lower case.
      * 
      * @param arg
-     *            入力となるバイト配列。
-     * @return 16進表記の文字列。
+     *            Byte array to be used as input.
+     * @return A string in hexadecimal notation.
      */
     public static final String toHexString(final byte[] arg) {
         final StringBuffer buf = new StringBuffer();
@@ -43,14 +43,14 @@ public class BlancoStringUtil {
     }
 
     /**
-     * 与えられたbyteの16進表記を取得します。小文字で戻ります。
+     * Gets the hexadecimal notation of the given byte. Returns in lower case.
      * 
      * @param arg
-     *            バイト。
-     * @return 16進表記の文字列。
+     *            Byte.
+     * @return A string in hexadecimal notation.
      */
     public static final String toHexString(final byte arg) {
-        // 正の値にしたうえで16進表記を取得します。
+        // Gets the hexadecimal notation after making it a positive value.
         String strResult = Integer.toHexString(arg & 0xff);
         for (; strResult.length() < 2;) {
             strResult = "0" + strResult;
@@ -59,11 +59,11 @@ public class BlancoStringUtil {
     }
 
     /**
-     * 与えられたchar文字を16進表記に変換します。小文字で戻ります。
+     * Converts the given char character to hexadecimal notation. Returns in lower case.
      * 
      * @param arg
-     *            文字。
-     * @return 16進表記の文字列。
+     *            A character.
+     * @return A string in hexadecimal notation.
      */
     public static final String toHexString(final char arg) {
         String strResult = Integer.toHexString(arg);
@@ -74,18 +74,18 @@ public class BlancoStringUtil {
     }
 
     /**
-     * 正規表現とは関係なく文字列の置換を行います。
+     * Performs string substitution independent of regular expressions.
      * 
-     * このメソッドでは java.lang.Stringとは異なり正規表現は関与しません。<br>
-     * 正規表現が機能してほしくない文字列置換の際に利用します。
+     * This method does not involve regular expressions, unlike java.lang.String.<br>
+     * This is used for string substitution where you do not want regular expressions to work.
      * 
      * @param source
-     *            変換前の文字列。
+     *            The string before conversion.
      * @param replaceFrom
-     *            置換元文字。
+     *            Replacement source character.
      * @param replaceTo
-     *            置換先文字。
-     * @return 変換後の文字列。
+     *            Replacement destination character.
+     * @return The string after conversion.
      */
     public static final String replaceAll(final String source,
             final char replaceFrom, final char replaceTo) {
@@ -94,18 +94,18 @@ public class BlancoStringUtil {
     }
 
     /**
-     * 正規表現とは関係なく文字列の置換を行います。
+     * Performs string substitution independent of regular expressions.
      * 
-     * このメソッドでは java.lang.Stringとは異なり正規表現は関与しません。<br>
-     * 正規表現が機能してほしくない文字列置換の際に利用します。
+     * This method does not involve regular expressions, unlike java.lang.String.<br>
+     * This is used for string substitution where you do not want regular expressions to work.
      * 
      * @param source
-     *            変換前の文字列。
+     *            The string before conversion.
      * @param replaceFrom
-     *            置換元文字列。
+     *            Replacement source character.
      * @param replaceTo
-     *            置換先文字列。
-     * @return 変換後の文字列。
+     *            Replacement destination character.
+     * @return The string after conversion.
      */
     public static final String replaceAll(final String source,
             final String replaceFrom, final String replaceTo) {
@@ -114,20 +114,20 @@ public class BlancoStringUtil {
     }
 
     /**
-     * 正規表現とは関係なく文字列の置換を行います。
+     * Performs string substitution independent of regular expressions.
      * 
-     * このメソッドでは java.lang.Stringとは異なり正規表現は関与しません。<br>
-     * 正規表現が機能してほしくない文字列置換の際に利用します。
+     * This method does not involve regular expressions, unlike java.lang.String.<br>
+     * This is used for string substitution where you do not want regular expressions to work.
      * 
      * @param source
-     *            変換前の文字列。
+     *            The string before conversion.
      * @param replaceFrom
-     *            置換元文字列。
+     *            Replacement source character.
      * @param replaceTo
-     *            置換先文字列。
+     *            Replacement destination character.
      * @param isReplaceAll
-     *            全て置換するかどうか。
-     * @return 変換後の文字列。
+     *            Whether to replace all.
+     * @return The string after conversion.
      */
     public static final String replace(final String source,
             final String replaceFrom, final String replaceTo,
@@ -137,88 +137,88 @@ public class BlancoStringUtil {
     }
 
     /**
-     * 与えられた文字列がnullの場合に、長さ0の文字列へと変換します。そうで無い場合には、そのままの文字列が戻ります。
+     * If the given string is null, converts it to a zero-length string. Otherwise, the string is returned as is.
      * 
-     * nullを長さ0の文字列に置き換えたい場合に、このメソッドを利用します。<br>
-     * 文字列処理の過程で nullが入りうるのだが それは長さ0の文字列とみなしたい場合にこのメソッドを利用することを想定します。
+     * Use this method when you want to replace null with a string of zero length.<br>
+     * This method is supposed to be used when null is possible in the string processing process, but you want to consider it as a zero-length string.
      * 
      * @param originalString
-     *            入力文字列。ここにnullを与えると 長さ0の文字列に変換されます。
-     * @return 変換後の文字列。必ず null以外が戻ります。
+     *            Input string. If null is given here, it will be converted to a zero-length string.
+     * @return The string to be converted. Always returns something other than null.
      */
     public static final String null2Blank(final String originalString) {
         if (originalString == null) {
-            // nullの場合には、長さ0の文字列に置き換えられます。
+            // If null, it will be replaced by a string of length 0.
             return "";
         }
-        // そうでない場合には、もとの文字列がそのまま戻ります。
+        // Otherwise, the original string will be returned as is.
         return originalString;
     }
 
     /**
-     * 文字列の長さを取得します。nullの場合には 長さ0とみなします。
+     * Gets the length of a string, or assumes zero if null.
      * 
-     * nullが入りうる文字列の長さを取得したい場合に利用されることを想定しています。
+     * It is intended to be used when you want to get the length of a string that can contain null.
      * 
-     * @deprecated 自明さの確保のために、null2Blankとlength()を直接呼び出すことをお勧めします。
+     * @deprecated It is recommended to call null2Blank and length() directly to ensure obviousness.
      * @param sourceString
-     *            長さを取得したい文字列。
-     * @return 文字列の長さ。nullが与えられた場合には0が戻ります。
+     *            The string you want to get the length.
+     * @return The length of the string, which will return 0 if null is given.
      */
     public static final int getLengthNullable(final String sourceString) {
-        // nullが与えられても長さ0であると判断します。
+        // If null is given, the length is determined to be zero.
         return null2Blank(sourceString).length();
     }
 
     /**
-     * 与えられた文字列について、左側に半角空白があれば これを除去します。
+     * For the given string, if there are spaces on the left side, removes them.
      * 
-     * 半角空白のみ除去します。全角空白は処理しません。
+     * Removes only single-byte spaces. Full-width whitespace is not processed.
      * 
      * @param originalString
-     *            処理を行いたい文字列。
-     * @return 半角空白が切り詰められた後の文字列。
+     *            The string to be processed.
+     * @return The string after half-width spaces have been trimmed.
      */
     public static final String trimLeft(final String originalString) {
         return BlancoStringUtilTrim.trimLeft(originalString);
     }
 
     /**
-     * 与えられた文字列について、右側に半角空白があれば これを除去します。
+     * For the given string, if there are spaces on the right side, removes them.
      * 
-     * 半角空白のみ除去します。全角空白は処理しません。
+     * Removes only single-byte spaces. Full-width whitespace is not processed.
      * 
      * @param originalString
-     *            処理を行いたい文字列。
-     * @return 半角空白が切り詰められた後の文字列。
+     *            The string to be processed.
+     * @return The string after half-width spaces have been trimmed.
      */
     public static final String trimRight(final String originalString) {
         return BlancoStringUtilTrim.trimRight(originalString);
     }
 
     /**
-     * 与えられた文字列について、右側および左側に半角空白があれば これを除去します。
+     * For the given string, if there are spaces on the right side or left side, removes them.
      * 
-     * 半角空白のみ除去します。全角空白は処理しません。
+     * Removes only single-byte spaces. Full-width whitespace is not processed.
      * 
      * @param originalString
-     *            処理を行いたい文字列。
-     * @return 半角空白が切り詰められた後の文字列。
+     *            The string to be processed.
+     * @return The string after half-width spaces have been trimmed.
      */
     public static final String trim(final String originalString) {
         return BlancoStringUtilTrim.trim(originalString);
     }
 
     /**
-     * 指定の長さになるまで、文字列の右側に文字を追加します。
+     * Adds characters to the right side of the string until the specified length is reached.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padRight(final String argSource,
             final int argLength, final char argPadChar) {
@@ -226,15 +226,15 @@ public class BlancoStringUtil {
     }
 
     /**
-     * 指定の長さになるまで、文字列の左側に文字を追加します。
+     * Adds characters to the left side of the string until the specified length is reached.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padLeft(final String argSource,
             final int argLength, final char argPadChar) {
@@ -242,15 +242,15 @@ public class BlancoStringUtil {
     }
 
     /**
-     * Windows 31J換算で指定の長さになるまで、文字列の右側に文字を追加します。
+     * Adds characters to the right side of the string until it reaches the specified length in Windows 31J.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padRightWindows31J(final String argSource,
             final int argLength, final char argPadChar) {
@@ -259,15 +259,15 @@ public class BlancoStringUtil {
     }
 
     /**
-     * Windows-31J 換算で指定の長さになるまで、文字列の左側に文字を追加します。
+     * Adds characters to the left side of the string until it reaches the specified length in Windows 31J.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padLeftWindows31J(final String argSource,
             final int argLength, final char argPadChar) {

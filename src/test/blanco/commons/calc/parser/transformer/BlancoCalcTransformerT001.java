@@ -26,11 +26,11 @@ import java.io.*;
 
 /**
  * blancoResourceBundle <br>
- * メタ情報からプロパティファイルやリソースバンドルアクセサJavaソースコードを自動生成 <br>
- * 
- * メタ情報を入力してXMLを出力(XMLへ変換)します。 <br>
+ * Auto-generates property files and resource bundle accessor Java source code from meta information.<br>
  *
- * telegramシートをコピーして使用します。
+ * Inputs meta information and outputs XML (converts to XML).<br>
+ *
+ * Copies and uses the telegram sheet.
  *
  * @author IGA Tosiki
  */
