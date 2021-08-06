@@ -26,24 +26,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * blanco Frameworkの名前に関するユーティリティを集めたクラスです。
+ * This class is a collection of utilities related to the name of the blanco Framework.
  * 
  * @author IGA Tosiki
  */
 public class BlancoNameUtil {
     /**
-     * 与えられた名前がファイル名として利用が妥当かどうかを判断します。
+     * Determines whether the given name is valid to use as a file name.
      * 
-     * ／￥：；＊？”＞＜｜が与えられたらfalseを戻します。
+     * Returns false if ／, ￥, ：, ；, ＊, ？, ”, ＞, ＜, and ｜ is given.
      * 
      * @param checkString
-     *            ファイル名として判定する文字列。
-     * @return ファイル名として妥当であればtrueを、妥当でなければ falseを戻します。
+     *            String to be checked as the file name.
+     * @return Returns true if it is a valid file name, false if it is not.
      */
     public static final boolean isValidFileName(final String checkString) {
         if (checkString == null) {
             throw new IllegalArgumentException(
-                    "ファイル名として妥当かどうか判定するメソッドにnullが与えられました。null以外の値を与えてください。");
+                    "The method to determine if the file name is valid was given a null value. Give it a non-null value.");
         }
 
         if (checkString.indexOf('/') >= 0 || checkString.indexOf('\\') >= 0
@@ -55,46 +55,46 @@ public class BlancoNameUtil {
                 || checkString.indexOf('>') >= 0
                 || checkString.indexOf('<') >= 0
                 || checkString.indexOf('|') >= 0) {
-            // これらの文字が含まれていたらファイル名としては不適切です。
+            // If it contains any of these characters, it is invalid as a file name.
             return false;
         }
         return true;
     }
 
     /**
-     * ファイル名として利用すべきでない文字の一覧を表示形式で取得します。
+     * Gets a list of characters that should not be used as a file name in display format.
      * 
-     * @return 利用すべきでない文字列の一覧を表示形式であらわしたもの。
+     * @return A list of strings that should not be used, expressed in a display format.
      */
     public static final String invalidFileNameChar() {
         return "/ \\ : ; * ? \" > < |";
     }
 
     /**
-     * ファイル名(ディレクトリ名は含まない状態で与えます)から拡張子を除去します。
+     * Removes the extension from the file name (given without the directory name).
      * 
-     * ドットは拡張子と同じく除去されます。<br>
-     * もし .cvsignoreのようなファイル名が与えられた場合には、そのまま戻ります。
+     * A dot will be removed as well as the extension.<br>
+     * If a file name such as .cvsignore is given, it will return as is.
      * 
      * @param checkString
-     *            ファイル名(ディレクトリを含まないもの)
-     * @return 拡張子を含まないファイル名
+     *            A file name (not including directories).
+     * @return File name without extension.
      */
     public static final String trimFileExtension(final String checkString) {
         if (checkString == null) {
             throw new IllegalArgumentException(
-                    "ファイル名から拡張子を取り除くメソッドにnullが与えられました。null以外の値を与えてください。");
+                    "The method to remove the extension from the file name was given null. Give it a non-null value.");
         }
 
-        // 最後の拡張子を探し出します。
+        // Finds the last extension.
         final int posDot = checkString.lastIndexOf(".");
         if (posDot == 0) {
-            // このファイル名はドットから開始されるファイル名です。
-            // 拡張子の切り取りは行わずに、そのまま返します。
+            // This is a file name starting with a dot.
+            // Returns the file as is, without trimming the extension.
             return checkString;
         }
         if (posDot > 0) {
-            // 拡張子を除去します。
+            // Removes the extension.
             return checkString.substring(0, posDot);
         }
 
@@ -102,29 +102,29 @@ public class BlancoNameUtil {
     }
 
     /**
-     * 与えられた文字列を指定された区切り文字で分割します。
+     * Splits the given string with the specified delimiter.
      * 
-     * 区切り文字が '/'である場合の挙動は下記の通り。<br>
-     * 通常ケース1：[aaa/bbb/ccc]→{ "aaa", "bbb", "ccc" }<br>
-     * 通常ケース2：[aaa//ccc]→{ "aaa", "", "ccc" }<br>
-     * 通常ケース3: [/aaa/bbb]→{ "", "aaa", "bbb" }<br>
-     * ※最初のスラッシュは一つとしてカウントします。<br>
-     * 通常ケース4：[/aaa/bbb/]→{ "", "aaa", "bbb" }<br>
-     * ※最後のスラッシュは無視します。<br>
+     * The behavior when the delimiter is '/' is as follows.<br>
+     * Normal case 1: [aaa/bbb/ccc]→{ "aaa", "bbb", "ccc" }<br>
+     * Normal case 2: [aaa//ccc]→{ "aaa", "", "ccc" }<br>
+     * Normal case 3: [/aaa/bbb]→{ "", "aaa", "bbb" }<br>
+     * The first slash counts as one.<br>
+     * Normal case 4: [/aaa/bbb/]→{ "", "aaa", "bbb" }<br>
+     * Ignores the last slash.<br>
      * <br>
-     * 境界ケース1：[/]→{ "" }<br>
-     * 境界ケース2：[///]→{ "", "", "" }<br>
-     * 境界ケース3：[]→長さ0の配列<br>
-     * 境界ケース4：null→長さ0の配列<br>
+     * Boundary case 1: [/]→{ "" }<br>
+     * Boundary case 2: [///]→{ "", "", "" }<br>
+     * Boundary case 3: []→Zero-length array<br>
+     * Boundary case 4: null→Zero-length array<br>
      * 
      * @param originalString
-     *            区切り文字で区切られた文字列。nullを与えた場合には 長さ0のString配列が戻ります。
-     * @return 分割された文字列。区切り文字そのものは含まれません。
+     *            A string separated by a delimiter; if null is given, a zero-length String array will be returned.
+     * @return A string that has been split. The delimiter itself is not included.
      */
     public static final String[] splitString(final String originalString,
             final char delimiter) {
         if (originalString == null) {
-            // nullに関しては、一つも項目がないものとして扱います。
+            // For null, it is assumed that there are no items.
             return new String[0];
         }
 
@@ -138,7 +138,7 @@ public class BlancoNameUtil {
             } catch (IOException e) {
                 e.printStackTrace();
                 throw new IllegalArgumentException(
-                        "ワークのStringReaderからの読み込みで例外が発生しました。全く想定しないケースです。:"
+                        "An exception was thrown when reading from a StringReader in the work. This is a completely unexpected case:"
                                 + e.toString());
             }
             if (read < 0) {
@@ -154,11 +154,11 @@ public class BlancoNameUtil {
                     } catch (IOException e) {
                         e.printStackTrace();
                         throw new IllegalArgumentException(
-                                "ワークのStringWriterのクローズで例外が発生しました。全く想定しないケースです。:"
+                                "An exception was thrown on the close of the StringWriter in the work. This is a completely unexpected case:"
                                         + e.toString());
                     }
                     result.add(writer.toString());
-                    // ワーク変数の中身をリセットします。
+                    // Resets the contents of the work variable.
                     writer = null;
                 }
             } else {
@@ -171,76 +171,76 @@ public class BlancoNameUtil {
             } catch (IOException e) {
                 e.printStackTrace();
                 throw new IllegalArgumentException(
-                        "全く想定しない、ありえないケースでのエラーが発生しました。:" + e.toString());
+                        "The error occurred in a completely unexpected and improbable case:" + e.toString());
             }
             result.add(writer.toString());
-            // ワーク変数の中身をリセットします。
+            // Resets the contents of the work variable.
             writer = null;
         }
         return (String[]) result.toArray(new String[result.size()]);
     }
 
     /**
-     * 与えられた文字列をパスであると仮定し、/(スラッシュ)記号で区切って文字列を分割します。
+     * Assumes that the given string is a path and splits the string by separating it with a / (slash) symbol.
      * 
-     * 通常ケース1：[aaa/bbb/ccc]→{ "aaa", "bbb", "ccc" }<br>
-     * 通常ケース2：[aaa//ccc]→{ "aaa", "", "ccc" }<br>
-     * 通常ケース3: [/aaa/bbb]→{ "", "aaa", "bbb" }<br>
-     * ※最初のスラッシュは一つとしてカウントします。<br>
-     * 通常ケース4：[/aaa/bbb/]→{ "", "aaa", "bbb" }<br>
-     * ※最後のスラッシュは無視します。<br>
+     * Normal case 1: [aaa/bbb/ccc]→{ "aaa", "bbb", "ccc" }<br>
+     * Normal case 2: [aaa//ccc]→{ "aaa", "", "ccc" }<br>
+     * Normal case 3: [/aaa/bbb]→{ "", "aaa", "bbb" }<br>
+     * The first slash counts as one.<br>
+     * Normal case 4: [/aaa/bbb/]→{ "", "aaa", "bbb" }<br>
+     * Ignores the last slash.<br>
      * <br>
-     * 境界ケース1：[/]→{ "" }<br>
-     * 境界ケース2：[///]→{ "", "", "" }<br>
-     * 境界ケース3：[]→長さ0の配列<br>
-     * 境界ケース4：null→長さ0の配列<br>
+     * Boundary case 1: [/]→{ "" }<br>
+     * Boundary case 2: [///]→{ "", "", "" }<br>
+     * Boundary case 3: []→Zero-length array<br>
+     * Boundary case 4: null→Zero-length array<br>
      * 
      * @param originalString
-     *            /(スラッシュ)記号で区切られた文字列。nullを与えた場合には 長さ0のString配列が戻ります。
-     * @return 分割された文字列。/(スラッシュ)記号は含まれません。
+     *            A string separated by a / (slash) symbol; if null is given, a zero-length String array will be returned.
+     * @return The split string. The / (slash) symbol is not included.
      */
     public static final String[] splitPath(final String originalString) {
         return splitString(originalString, '/');
     }
 
     /**
-     * 与えられたクラス名からパッケージ名を除去します。
+     * Removes the package name from the given class name.
      * 
      * @param argClassName
-     *            フルパッケージ名付きのクラス名。
-     * @return パッケージ名無しのクラス名。
+     *            Class name with full package name.
+     * @return Class name without package name.
      */
     public static final String trimJavaPackage(final String argClassName) {
         if (argClassName == null) {
             throw new IllegalArgumentException(
-                    "クラス名からパッケージ名を取り除くメソッドにnullが与えられました。null以外の値を与えてください。");
+                    "The method that removes the package name from the class name was given a null value. Give it a non-null value.");
         }
 
-        // ドットでフルクラス名を分割します。
+        // Splits the full class name with a dot.
         final String[] work = splitString(argClassName, '.');
         for (int index = work.length - 1; index >= 0; index--) {
             if (work[index].length() > 0) {
-                // 分割後の文字列を見ていき、長さをもった最後の文字列をもってクラス名とします。
+                // We will look at the string after the split, and the last string with the length will be used as the class name.
                 return work[index];
             }
         }
 
-        // ひとつも実体をもった名前が見つかりませんでした。
-        throw new IllegalArgumentException("文字列[" + argClassName
-                + "]がパッケージ名付きJavaクラス名として処理できません。");
+        // Couldn't find a single name with any substance.
+        throw new IllegalArgumentException("String [" + argClassName
+                + "] cannot be processed as a Java class name with package name.");
     }
 
     /**
-     * 与えられたURIから、ある命名規則に従って Javaパッケージ名を取得します。
+     * Gets the Java package name from the given URI according to some naming convention.
      * 
      * @param uri
-     *            入力となるURI。
-     * @return Javaパッケージ名。
+     *            Input URI.
+     * @return Java package name.
      */
     public static final String uri2JavaPackage(final String uri) {
         if (uri == null) {
             throw new IllegalArgumentException(
-                    "URIからパッケージ名を取得するメソッドにnullが与えられました。null以外の値を与えてください。");
+                    "The method to get the package name from the URI was given null. Give it a non-null value.");
         }
 
         final StringWriter writer = new StringWriter();
@@ -248,9 +248,9 @@ public class BlancoNameUtil {
         boolean isFirst = true;
         if (splitedUri.length < 2) {
             throw new IllegalArgumentException(
-                    "与えられたURI["
+                    "The given URI ["
                             + uri
-                            + "]は形式が不正です。[http://www.w3.org/XML/Schema]のような形式で指定してください。");
+                            + "] is malformed. Please specify it in a format such as [http://www.w3.org/XML/Schema].");
         }
         final String[] splitDir = BlancoNameUtil
                 .splitString(splitedUri[1], '/');
@@ -258,7 +258,7 @@ public class BlancoNameUtil {
             final String[] splitDomain = BlancoNameUtil.splitString(
                     splitDir[index], '.');
             for (int indexDomain = splitDomain.length - 1; indexDomain >= 0; indexDomain--) {
-                // ドメインを表すと思われる箇所であるので、逆順で処理を行います。
+                // Since this is the part that is supposed to represent the domain, processes it in reverse order.
                 if (splitDomain[indexDomain].length() > 0) {
                     if (isFirst) {
                         isFirst = false;
@@ -272,7 +272,7 @@ public class BlancoNameUtil {
         for (int indexUri = 2; indexUri < splitedUri.length; indexUri++) {
             final String[] splitDirAfter = BlancoNameUtil.splitString(
                     splitedUri[indexUri], '/');
-            // ポイント：最初のノードは ポート番号であろうから これを無視をします。
+            // Point: The first node will be the port number, so ignores it.
             for (int index = 1; index < splitDirAfter.length; index++) {
                 if (isFirst) {
                     isFirst = false;
@@ -288,7 +288,7 @@ public class BlancoNameUtil {
         } catch (IOException e) {
             e.printStackTrace();
             throw new IllegalArgumentException(
-                    "ありえない例外: StringWriterのclose()の際に例外が発生しました。:"
+                    "Impossible exception: An exception was raised during close() of StringWriter:"
                             + e.toString());
         }
         return writer.toString();

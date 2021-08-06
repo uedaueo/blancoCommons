@@ -29,8 +29,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * ファイルからストリームへの入出力ラッパー<br>
- * java.io.Fileからjava.io.XXPutStream系の入出力へと変換を行います。
+ * File to stream input/output wrapper.<br>
+ * Converts from java.io.File to input/output of java.io.XXPutStream.
  * 
  * @author IGA Tosiki
  */
@@ -40,8 +40,8 @@ public abstract class File2StreamWrapper {
     private OutputStream outStream = null;
 
     /**
-     * java.io.Fileで与えられた入出力をストリームベースに変換します。<br>
-     * もし片方だけストリームがある場合には、別の経路にて実行箇所に与えてください。
+     * Converts input/output given by java.io.File to stream-based.<br>
+     * If there is only one stream, give it to the execution point by a different route.
      * 
      * @param fileInput
      * @param fileOutput
@@ -59,27 +59,27 @@ public abstract class File2StreamWrapper {
     }
 
     /**
-     * 入出力処理を実際に実行します。
+     * Executes the actual input/output process.
      * 
      * @throws Exception
-     *             何か例外が発生した場合。
+     *             If any exception occurs.
      */
     public void run() throws Exception {
         try {
             process(inStream, outStream);
 
-            // 処理が正常に終了した場合にはflushを呼び出して保留の書き込みを実行します。
+            // When the process finishes successfully, flush is called to write the pending data.
             if (outStream != null) {
                 outStream.flush();
             }
         } finally {
-            // 常にcloseは通すようにします。
+            // Always closes.
             closeStream();
         }
     }
 
     /**
-     * 実際の入出力処理をここに記載します。
+     * The actual input/output process is described here.
      * 
      * @param inStream
      * @param outStream
@@ -89,7 +89,7 @@ public abstract class File2StreamWrapper {
             final OutputStream outStream) throws Exception;
 
     /**
-     * ストリームをクローズします。このメソッドはコンストラクタ内から自動的に呼び出されます。
+     * Closes the stream. This method is automatically called from within the constructor.
      * 
      * @throws IOException
      */

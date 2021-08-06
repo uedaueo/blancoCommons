@@ -31,27 +31,27 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * blanco Frameworkにおけるファイル関連のユーティリティを集めたクラスです。
+ * This class is a collection of file-related utilities in the blanco Framework.
  * 
  * @author IGA Tosiki
  */
 public class BlancoFileUtil {
     /**
-     * デバッグモードで動作するかどうかのフラグ。
+     * Flag whether or not to operate in debug mode.
      */
     private static final boolean IS_DEUBG = false;
 
     /**
-     * 与えられた入力ファイルを出力ファイルへとコピーします。
+     * Copies the given input file to the output file.
      * 
-     * 入力ファイルが存在しない場合などには例外が発生します。
+     * An exception will be thrown if the input file does not exist, for example.
      * 
      * @param fileInput
-     *            入力ファイル。nullは与えないでください。
+     *            Input file; do not give null.
      * @param fileOutput
-     *            出力ファイル。nullは与えないでください。
+     *            Output file; do not give null.
      * @throws IOException
-     *             入出力例外が発生した場合。
+     *             If an I/O exception occurs.
      */
     public static final void copy(final File fileInput, final File fileOutput)
             throws IOException {
@@ -61,39 +61,39 @@ public class BlancoFileUtil {
                     + fileOutput.getAbsolutePath() + ")");
         }
         if (fileInput == null) {
-            throw new IllegalArgumentException("入力ファイルにnullが与えられました。");
+            throw new IllegalArgumentException("Null was given for the input file.");
         }
         if (fileOutput == null) {
-            throw new IllegalArgumentException("出力ファイルにnullが与えられました。");
+            throw new IllegalArgumentException("Null was given for the output file.");
         }
         if (fileInput.exists() == false) {
-            throw new IllegalArgumentException("入力ファイル["
-                    + fileInput.getAbsolutePath() + "]が見つかりません。");
+            throw new IllegalArgumentException("Input file ["
+                    + fileInput.getAbsolutePath() + "] not found.");
         }
         if (fileInput.isFile() == false) {
-            throw new IllegalArgumentException("入力ファイル["
-                    + fileInput.getAbsolutePath() + "]にディレクトリを与えることはできません。");
+            throw new IllegalArgumentException("Input file ["
+                    + fileInput.getAbsolutePath() + "] cannot be given a directory.");
         }
         if (fileOutput.exists()) {
             if (fileOutput.isFile() == false) {
-                throw new IllegalArgumentException("出力ファイル["
-                        + fileInput.getAbsolutePath() + "]にディレクトリを与えることはできません。");
+                throw new IllegalArgumentException("Output file ["
+                        + fileInput.getAbsolutePath() + "] cannot be given a directory.");
             }
             if (fileOutput.canWrite() == false) {
-                throw new IllegalArgumentException("出力ファイル["
+                throw new IllegalArgumentException("Output file ["
                         + fileInput.getAbsolutePath()
-                        + "]が存在したうえに、書き込みを行うことができません。");
+                        + "] exists and cannot be written to.");
             }
         }
 
         final File fileTargetParent = fileOutput.getParentFile();
         if (fileTargetParent.exists() == false) {
-            // 存在しない場合には作成します。
+            // Creates if it does not exist.
             if (fileTargetParent.mkdirs() == false) {
-                throw new IllegalArgumentException("出力ファイル["
-                        + fileInput.getAbsolutePath() + "]の親フォルダ["
+                throw new IllegalArgumentException("The parent folder ["
                         + fileTargetParent.getAbsolutePath()
-                        + "]が存在しなかったので作成しようとしましたが作成に失敗しました。");
+                        + "] of the output file ["
+                        + fileInput.getAbsolutePath() + "] did not exist, so we tried to create it, but failed.");
             }
         }
 
@@ -104,18 +104,18 @@ public class BlancoFileUtil {
             outStream = new BufferedOutputStream(new FileOutputStream(
                     fileOutput));
 
-            // ストリームのコピーを行います。
+            // Copies the stream.
             BlancoStreamUtil.copy(inStream, outStream);
 
             outStream.flush();
         } finally {
             try {
-                // ストリームが開いている場合には確実にクローズします。
+                // Closes the stream definitely if it opens.
                 if (inStream != null) {
                     inStream.close();
                 }
             } finally {
-                // ストリームが開いている場合には確実にクローズします。
+                // Closes the stream definitely if it opens.
                 if (outStream != null) {
                     outStream.close();
                 }
@@ -124,61 +124,61 @@ public class BlancoFileUtil {
     }
 
     /**
-     * 与えられた入力ストリームを出力ストリームへとコピーします。
+     * Copies the given input stream to the output stream.
      * 
-     * このメソッドの内部ではフラッシュ処理は行いません。必要に応じて呼び出し元メソッドにおいて flush()してください。<br>
-     * 内部的には 別クラスのストリームコピーを呼び出します。
+     * No flushing is performed inside this method. If necessary, flush() should be performed in the caller method.<br>
+     * Internally, it calls a stream copy of another class.
      * 
-     * @deprecated このメソッドの代わりに BlancoStreamUtil.copyメソッドを呼び出すことをお勧めします。
+     * @deprecated It is recommended to call the BlancoStreamUtil.copy method instead of this method.
      * @param inStream
-     *            入力ストリーム。
+     *            Input stream.
      * @param outStream
-     *            出力ストリーム。
+     *            Output stream.
      * @throws IOException
-     *             入出力例外が発生した場合。
+     *             If an I/O exception occurs.
      */
     public static final void copy(final InputStream inStream,
             final OutputStream outStream) throws IOException {
         if (inStream == null) {
             throw new IllegalArgumentException(
-                    "BlancoFileUtil.copyメソッドの入力ストリームパラメータにnullが与えられました。null以外の値を指定してください。");
+                    "The input stream parameter for the BlancoFileUtil.copy method was given as null, please specify a non-null value.");
         }
         if (outStream == null) {
             throw new IllegalArgumentException(
-                    "BlancoFileUtil.copyメソッドの出力ストリームパラメータにnullが与えられました。null以外の値を指定してください。");
+                    "The output stream parameter for the BlancoFileUtil.copy method was given as null, please specify a non-null value.");
         }
 
         BlancoStreamUtil.copy(inStream, outStream);
     }
 
     /**
-     * ファイルを読み込み、byte配列へと展開します。
+     * Reads the file and expands it into a byte array.
      * 
      * @param inputFile
-     *            入力ファイル。
-     * @return byte配列化されたファイルの内容。
+     *            Input file.
+     * @return The contents of the file as a byte array.
      * @throws IOException
-     *             入出力例外が発生した場合。
+     *             If an I/O exception occurs.
      * @throws IllegalArgumentException
-     *             ファイルが存在しないなどの場合。
+     *             If the file does not exist, etc.
      */
     public static final byte[] file2Bytes(final File inputFile)
             throws IOException, IllegalArgumentException {
         if (inputFile == null) {
             throw new IllegalArgumentException(
-                    "file2Bytes()メソッドに入力パラメータとしてnullが与えれられました。");
+                    "The file2Bytes() method has been given null as an input parameter.");
         }
         if (inputFile.exists() == false) {
             throw new IllegalArgumentException(
-                    "file2Bytes()メソッドに入力パラメータとして与えられたファイルは存在しません。");
+                    "The file given as input parameter to the file2Bytes() method does not exist.");
         }
         if (inputFile.canRead() == false) {
             throw new IllegalArgumentException(
-                    "file2Bytes()メソッドに入力パラメータとして与えられたファイルは読み込むことができません。");
+                    "The file given as input parameter to the file2Bytes() method cannot be read.");
         }
         if (inputFile.isDirectory()) {
             throw new IllegalArgumentException(
-                    "file2Bytes()メソッドに入力パラメータとしてディレクトリが与えられました。ディレクトリは処理できません");
+                    "A directory was given as an input parameter to the file2Bytes() method. Directory cannot be processed.");
         }
 
         final ByteArrayOutputStream outStream = new ByteArrayOutputStream();
@@ -195,40 +195,40 @@ public class BlancoFileUtil {
     }
 
     /**
-     * 与えられたバイト配列を、与えられたファイルに出力します。
+     * Outputs the given byte array to the given file.
      * 
      * @param inputBytes
-     *            入力となるバイト配列。
+     *            Byte array to be used as input.
      * @param outputFile
-     *            出力となるファイル。
+     *            Output file.
      * @throws IOException
-     *             入出力例外が発生した場合。
+     *             If an I/O exception occurs.
      * @throws IllegalArgumentException
-     *             ファイルにnullが与えられたなどの場合。
+     *             If the file is given as a null, etc.
      */
     public static final void bytes2File(final byte[] inputBytes,
             final File outputFile) throws IOException, IllegalArgumentException {
         if (inputBytes == null) {
             throw new IllegalArgumentException(
-                    "bytes2File()メソッドに入力パラメータの入力バイト配列としてnullが与えれられました。");
+                    "The bytes2File() method has been given null as the byte array for the input parameter.");
         }
         if (outputFile == null) {
             throw new IllegalArgumentException(
-                    "bytes2File()メソッドに入力パラメータの出力ファイルとしてnullが与えれられました。");
+                    "The bytes2File() method was given null as the output file for the input parameter.");
         }
         if (outputFile.exists()) {
             if (outputFile.isDirectory()) {
                 throw new IllegalArgumentException(
-                        "bytes2File()メソッドに入力パラメータとして出力先ファイルにディレクトリが与えられました。ディレクトリは処理できません");
+                        "The bytes2File() method has been given a directory as the output file for the input parameter. Directory cannot be processed.");
             }
             if (outputFile.canWrite() == false) {
                 throw new IllegalArgumentException(
-                        "bytes2File()メソッドに入力パラメータとして与えられたファイルは存在する上に書き込みできません。");
+                        "The file given as an input parameter to the bytes2File() method exists and is not writable.");
             }
         } else {
             if (outputFile.createNewFile() == false) {
                 throw new IllegalArgumentException(
-                        "bytes2File()メソッドに入力パラメータとして出力先ファイルは生成することができません。");
+                        "The output file given as an input parameter to the bytes2File() method cannot be generated.");
             }
         }
 
@@ -246,35 +246,35 @@ public class BlancoFileUtil {
     }
 
     /**
-     * 必要に応じて、バイト配列をファイルに出力します。
+     * Outputs the byte array to a file, if necessary.
      * 
      * @param inputBytes
-     *            入力バイト配列。
+     *            Input byte array.
      * @param outputFile
-     *            出力先ファイル。
-     * @return 0:作成も更新もおこなわなかった。1:ファイルを新規に作成した。2:ファイルを更新した。
+     *            Output file.
+     * @return 0:Neither created nor updated the file. 1:Created a new file. 2:Updated the file.
      * @throws IOException
-     *             入出力例外が発生した場合。
+     *             If an I/O exception occurs.
      */
     public static final int bytes2FileIfNecessary(final byte[] inputBytes,
             final File outputFile) throws IOException {
 
         byte[] originalFileImage = null;
         if (outputFile.exists()) {
-            // オリジナルのファイルイメージを取得しておきます。
+            // Gets the original file image.
             originalFileImage = file2Bytes(outputFile);
         }
 
         if (originalFileImage == null) {
-            // 有無を言わさず新規書き込み。
+            //Forced to write.
             bytes2File(inputBytes, outputFile);
             return 1;
         } else {
             if (BlancoByteUtil.compare(originalFileImage, inputBytes) == 0) {
-                // 書き込む必要なし。
+                // No need to write.
                 return 0;
             } else {
-                // 更新書き込み。
+                // Update writing.
                 bytes2File(inputBytes, outputFile);
                 return 2;
             }
@@ -282,9 +282,9 @@ public class BlancoFileUtil {
     }
 
     /**
-     * 改行を取得します。
+     * Gets a newline.
      * 
-     * @return 改行。Windows なら \n
+     * @return Newline; \n for Windows
      */
     public static final String getNewLine() {
         return System.getProperty("line.separator");

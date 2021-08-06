@@ -22,36 +22,36 @@ package blanco.commons.util;
 import java.io.UnsupportedEncodingException;
 
 /**
- * blanco Frameworkにおける、文字列に関するユーティリティの内部処理が含まれます。
+ * Contains the internal processing of string-related utilities in the blanco Framework.
  * 
- * このクラスはパッケージ外非公開と設定しています。
+ * This class is set to be private outside the package.
  * 
  * @author IGA Tosiki
  */
 class BlancoStringUtilPad {
     /**
-     * 指定の長さになるまで、文字列の右側に文字を追加します。
+     * Adds characters to the right side of the string until the specified length is reached.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padRight(final String argSource,
             final int argLength, final char argPadChar) {
         if (argSource == null) {
             throw new IllegalArgumentException(
-                    "BlancoStringUtil.padRightの入力文字列にnullが与えられました。");
+                    "The input string of BlancoStringUtil.padRight was given null.");
         }
 
         final StringBuffer buf = new StringBuffer();
         buf.append(argSource);
 
         for (; buf.length() < argLength;) {
-            // 一文字ずつ増やしていきます。
+            // Increases the number of letters one by one.
             buf.append(argPadChar);
         }
 
@@ -59,28 +59,28 @@ class BlancoStringUtilPad {
     }
 
     /**
-     * 指定の長さになるまで、文字列の左側に文字を追加します。
+     * Adds characters to the left side of the string until the specified length is reached.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padLeft(final String argSource,
             final int argLength, final char argPadChar) {
         if (argSource == null) {
             throw new IllegalArgumentException(
-                    "BlancoStringUtil.padLefoの入力文字列にnullが与えられました。");
+                    "The input string of BlancoStringUtil.padLefo was given null.");
         }
 
         final int originalLength = argSource.length();
         final StringBuffer buf = new StringBuffer();
 
         for (; buf.length() + originalLength < argLength;) {
-            // 一文字ずつ増やしていきます。
+            // Increases the number of letters one by one.
             buf.append(argPadChar);
         }
 
@@ -88,21 +88,21 @@ class BlancoStringUtilPad {
     }
 
     /**
-     * Windows-31J 換算で指定の長さになるまで、文字列の右側に文字を追加します。
+      * Adds characters to the right side of the string until it reaches the specified length in Windows 31J.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padRightWindows31J(final String argSource,
             final int argLength, final char argPadChar) {
         if (argSource == null) {
             throw new IllegalArgumentException(
-                    "BlancoStringUtil.padRightの入力文字列にnullが与えられました。");
+                    "The input string of BlancoStringUtil.padRight was given null.");
         }
 
         final StringBuffer buf = new StringBuffer();
@@ -110,32 +110,32 @@ class BlancoStringUtilPad {
 
         try {
             for (; buf.toString().getBytes("Windows-31J").length < argLength;) {
-                // 一文字ずつ増やしていきます。
+                // Increases the number of letters one by one.
                 buf.append(argPadChar);
             }
             return buf.toString();
         } catch (UnsupportedEncodingException ex) {
             throw new IllegalArgumentException(
-                    "想定しない例外が発生しました。Windows-31J エンコーディングが取得できませんでした。", ex);
+                    "An unexpected exception occurred: Windows-31J encoding could not be obtained.", ex);
         }
     }
 
     /**
-     * Windows-31J 換算で指定の長さになるまで、文字列の左側に文字を追加します。
+     * Adds characters to the left side of the string until it reaches the specified length in Windows 31J.
      * 
      * @param argSource
-     *            オリジナル文字列。
+     *            Original string.
      * @param argLength
-     *            希望する長さ。
+     *            Desired length.
      * @param argPadChar
-     *            詰め込みに利用する文字。
-     * @return 指定の長さに加工後の文字列。指定の長さよりもオリジナル文字列が長い場合には、オリジナル文字列がそのまま戻ります。
+     *            Characters to be used for stuffing.
+     * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
     public static final String padLeftWindows31J(final String argSource,
             final int argLength, final char argPadChar) {
         if (argSource == null) {
             throw new IllegalArgumentException(
-                    "BlancoStringUtil.padLefoの入力文字列にnullが与えられました。");
+                    "The input string of BlancoStringUtil.padLefo was given null.");
         }
 
         try {
@@ -144,13 +144,13 @@ class BlancoStringUtilPad {
 
             for (; buf.toString().getBytes("Windows-31J").length
                     + originalLength < argLength;) {
-                // 一文字ずつ増やしていきます。
+                // Increases the number of letters one by one.
                 buf.append(argPadChar);
             }
             return buf.toString() + argSource;
         } catch (UnsupportedEncodingException ex) {
             throw new IllegalArgumentException(
-                    "想定しない例外が発生しました。Windows-31J エンコーディングが取得できませんでした。", ex);
+                    "An unexpected exception occurred: Windows-31J encoding could not be obtained.", ex);
         }
     }
 }

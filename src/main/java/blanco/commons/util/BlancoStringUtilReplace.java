@@ -24,32 +24,32 @@ import java.io.StringReader;
 import java.io.StringWriter;
 
 /**
- * blanco Frameworkにおける、文字列に関するユーティリティの内部処理が含まれます。
+ * Contains the internal processing of string-related utilities in the blanco Framework.
  * 
- * このクラスはパッケージ外非公開と設定しています。
+ * This class is set to be private outside the package.
  * 
  * @author IGA Tosiki
  */
 class BlancoStringUtilReplace {
     /**
-     * 正規表現とは関係なく文字列の置換を行います。
+     * Performs string substitution independent of regular expressions.
      * 
-     * このメソッドでは java.lang.Stringとは異なり正規表現は関与しません。<br>
-     * 正規表現が機能してほしくない文字列置換の際に利用します。
+     * This method does not involve regular expressions, unlike java.lang.String.<br>
+     * This is used for string substitution where you do not want regular expressions to work.
      * 
      * @param source
-     *            変換前の文字列。
+     *            The string before conversion.
      * @param replaceFrom
-     *            置換元文字。
+     *            Replacement source character.
      * @param replaceTo
-     *            置換先文字。
-     * @return 変換後の文字列。
+     *            Replacement destination character.
+     * @return The string after conversion.
      */
     public static final String replaceAll(final String source,
             final char replaceFrom, final char replaceTo) {
         if (source == null) {
             throw new IllegalArgumentException(
-                    "文字列置換のメソッドに、変換元文字列としてnullが与えられました。null以外の値を与えてください。");
+                    "The string substitution method was given a null value as the source string. Give it a non-null value.");
         }
 
         try {
@@ -73,44 +73,44 @@ class BlancoStringUtilReplace {
             }
         } catch (IOException ex) {
             throw new IllegalArgumentException(
-                    "文字列置換のメソッドの処理中に、想定されない例外が発生しました。処理中断します。" + ex.toString());
+                    "An unexpected exception occurred during processing of the string replacement method. The process will be aborted." + ex.toString());
         }
     }
 
     /**
-     * 正規表現とは関係なく文字列の置換を行います。
+     * Performs string substitution independent of regular expressions.
      * 
-     * このメソッドでは java.lang.Stringとは異なり正規表現は関与しません。<br>
-     * 正規表現が機能してほしくない文字列置換の際に利用します。
+     * This method does not involve regular expressions, unlike java.lang.String.<br>
+     * This is used for string substitution where you do not want regular expressions to work.
      * 
      * @param source
-     *            変換前の文字列。
+     *            The string before conversion.
      * @param replaceFrom
-     *            置換元文字列。
+     *            Replacement source character.
      * @param replaceTo
-     *            置換先文字列。
+     *            Replacement destination character.
      * @param isReplaceAll
-     *            全て置換するかどうか。
-     * @return 変換後の文字列。
+     *            Whether to replace all.
+     * @return The string after conversion.
      */
     public static final String replace(final String source,
             final String replaceFrom, final String replaceTo,
             final boolean isReplaceAll) {
         if (source == null) {
             throw new IllegalArgumentException(
-                    "文字列置換のメソッドに、変換元文字列としてnullが与えられました。null以外の値を与えてください。");
+                    "The string substitution method was given a null value as the source string. Give it a non-null value.");
         }
         if (replaceFrom == null) {
             throw new IllegalArgumentException(
-                    "文字列置換のメソッドに、置換元文字としてnullが与えられました。");
+                    "The method for string replacement was given null as the source character.");
         }
         if (replaceFrom.length() == 0) {
             throw new IllegalArgumentException(
-                    "文字列置換のメソッドに、置換元文字として長さ0の文字列が与えられました。");
+                    "The method for string replacement was given a string of zero length as the source character.");
         }
         if (replaceTo == null) {
             throw new IllegalArgumentException(
-                    "文字列置換のメソッドに、置換先文字としてnullが与えられました。");
+                    "The method for string replacement has been given null as the destination character.");
         }
 
         final int indexFound = source.indexOf(replaceFrom);

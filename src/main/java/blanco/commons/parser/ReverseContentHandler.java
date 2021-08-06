@@ -34,26 +34,26 @@ import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
 
 /**
- * SAXイベントを入力に あべこべにそれを出力するソースコードを生成します。 <br>
- * とっても不思議なSAX2コンテントハンドラです。 <br>
- * 2005.08.11 Tosiki Iga 新規作成
+ * Generates a source code that takes a SAX event as input and outputs conversely.<br>
+ * This is a very strange SAX2 content handler.<br>
+ * 2005.08.11 Tosiki Iga Creates new
  * 
  * @author IGA Tosiki
  */
 public class ReverseContentHandler extends BufferedWriter implements
         ContentHandler {
     /**
-     * リバースコンテントハンドラのインスタンスを生成します。
+     * Creates an instance of the reverse content handler.
      * 
      * @param writer
-     *            リバース結果のソースコードの出力先
+     *            Where to output the source code of the reverse result.
      */
     public ReverseContentHandler(Writer writer) {
         super(writer);
     }
 
     public void setDocumentLocator(Locator arg0) {
-        // ドキュメントロケータは無視します。
+        // Ignores the document locator.
     }
 
     public void startDocument() throws SAXException {
@@ -105,7 +105,7 @@ public class ReverseContentHandler extends BufferedWriter implements
     }
 
     /**
-     * 最初のエレメントかどうかを判断します。
+     * Determines if it is the first element.
      */
     private boolean isFirstAttributes = true;
 
@@ -149,7 +149,7 @@ public class ReverseContentHandler extends BufferedWriter implements
 
     public void characters(char[] arg0, int arg1, int arg2) throws SAXException {
         try {
-            // 第二引数に0をセットしている点に注意！
+            // Note that the second argument is set to 0!
             write("handler.characters(\"" + new String(arg0, arg1, arg2)
                     + "\".toCharArray(), 0, " + arg2 + ");");
             newLine();

@@ -24,26 +24,26 @@ import java.io.StringReader;
 import java.io.StringWriter;
 
 /**
- * blanco Frameworkにおける VB.NETソースコード出力のためのユーティリティを集めたクラスです。
+ * This class is a collection of utilities for VB.NET source code output in blanco Framework.
  * 
  * @author IGA Tosiki
  */
 public final class BlancoVbSourceUtil {
     /**
-     * 与えられた文字列をVB.NETソースコード文字列として出力するものとしてエスケープ処理します。
+     * Escapes the given string as if it were output as a VB.NET source code string.
      * 
-     * ￥/バックスラッシュのエスケープおよび改行コードのエスケープを行います。<br>
-     * それ以外の処理は行いません。たとえばインジェクション攻撃などへの耐性は、このメソッドは扱いません。
+     * Escapes ¥/ backslashes and newline codes.<br>
+     * It does not perform any other processing. For example, resistance to injection attacks is not handled by this method.
      * 
      * @param originalString
-     *            入力文字列
-     * @return エスケープ処理が行われた後の文字列
+     *            Input string.
+     * @return The string after the escape processing has been performed.
      */
     public static final String escapeStringAsVbSource(
             final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "BlancoVbSourceUtil.escapeStringAsVbSourceで入力違反が発生。このメソッドにnullがパラメータとして与えられました。null以外の値を入力してください。");
+                    "An input violation occurred in BlancoVbSourceUtil.escapeStringAsVbSource. A null was given as a parameter to this method, please enter a non-null value.");
         }
 
         final StringReader reader = new StringReader(originalString);
@@ -76,7 +76,7 @@ public final class BlancoVbSourceUtil {
             }
             writer.flush();
         } catch (IOException e) {
-            // ここに入ってくることは、ありえません。
+            // There is no way that it can come in here.
             e.printStackTrace();
         }
         return writer.toString();

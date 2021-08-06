@@ -32,15 +32,15 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * Calcを読み取ってみるための超簡単なSAX2パーサです。 <br>
- * 極めて単純なSAXパース実装としてのサンプルです。
+ * This is a very simple SAX2 parser to try to read Calc.<br>
+ * This is a sample as a very simple SAX parsing implementation.
  *
  * @author IGA Tosiki
  */
 public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
 
     protected void startSheet(final String sheetName) throws SAXException {
-        System.out.println("シート[" + sheetName + "]を処理...");
+        System.out.println("Processing a sheet [" + sheetName + "]...");
         AttributesImpl attrImpl = new AttributesImpl();
         attrImpl.addAttribute("", "name", "name", "CDATA", sheetName);
         getContentHandler().startElement("", "sheet", "sheet", attrImpl);
@@ -63,14 +63,14 @@ public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * セルがパースされた際に呼び出されます。
+     * Called when a cell is parsed.
      *
      * @param column
-     *            ここでは1オリジンで呼び出されます。
+     *            It is called with 1 origin here.
      * @param row
-     *            ここでは1オリジンで呼び出されます。
+     *            It is called with 1 origin here.
      * @param cellValue
-     *            セルの値。
+     *           The value of the cell.
      * @throws SAXException
      */
     protected void fireCell(final int column, final int row,
@@ -97,10 +97,10 @@ public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * パースを行います。
+     * Performs parsing.
      *
      * @param inputSource
-     *            解析対象となる入力ソース。
+     *            Input source to be parsed.
      * @see org.xml.sax.XMLReader#parse(org.xml.sax.InputSource)
      */
     public final void parse(final InputSource inputSource) throws IOException,
@@ -113,31 +113,31 @@ public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
         InputStream inStream = null;
         try {
             if (inputSource.getByteStream() != null) {
-                // OKです。このまま処理を進めます。
+                // OK. We will continue with the process.
             } else if (inputSource.getSystemId() != null
                     && inputSource.getSystemId().length() > 0) {
                 inStream = new FileInputStream(inputSource.getSystemId());
                 inputSource.setByteStream(inStream);
             } else {
-                throw new IOException("指定されたInputSourceは処理できません.");
+                throw new IOException("The specified InputSource cannot be processed.");
             }
             workbook = WorkbookFactory.create(inputSource.getByteStream());
 
-            // ここから本当のパースが始まります。
+            // This is where the real parsing begins.
             parseWorkbook(workbook);
         } catch (IOException e) {
             e.printStackTrace();
-            throw new IOException("予期せぬ例外が発生しました.: " + e.toString());
+            throw new IOException("An unexpected exception has occurred: " + e.toString());
 //        } catch (InvalidFormatException e) {
 //            e.printStackTrace();
-//            throw new IOException("予期せぬ例外が発生しました.: " + e.toString());
+//            throw new IOException("An unexpected exception has occurred: " + e.toString());
         } finally {
             if (workbook != null) {
                 workbook.close();
             }
 
-            // InputSourceのクローズは外部で行われます。
-            // この中では 明示的に開いたストリームのみ処理します。
+            // The InputSource is closed externally.
+            // In this case, only explicitly opened streams will be processed.
             if (inStream != null) {
                 inStream.close();
             }
@@ -145,15 +145,15 @@ public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * シートをパースします。
+     * Parses the sheet.
      *
      * @param sheet
-     *            シートオブジェクト。
+     *            A sheet object.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *              If a SAX exception occurs.
      */
     protected final void parseSheet(final Sheet sheet) throws SAXException {
-        // シートのエレメントは上位クラスで処理
+        // Sheet elements are handled by the upper class.
         AttributesImpl attrImpl = new AttributesImpl();
         attrImpl.addAttribute("", "name", "name", "CDATA", sheet.getSheetName());
         getContentHandler().startElement("",
@@ -162,7 +162,7 @@ public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
 
         startSheet(sheet.getSheetName());
 
-        //getLastRowNum()は、0から数えるので +1する。
+        // getLastRowNum() counts from 0, so it should be +1.
         int maxRows = sheet.getLastRowNum() + 1;
 
         for (int row = 0; row < maxRows; row++) {
@@ -173,7 +173,7 @@ public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
 
                     startColumn(column + 1);
                     Cell cell = line.getCell(column);
-                    // コンテンツはtrim()せずに、そのままわたします。
+                    // The content will be delivered without trim().
                     String value = getCellValue(cell);
                     fireCell(column + 1, row + 1, value);
                     endColumn(column + 1);
@@ -184,7 +184,7 @@ public class BlancoSimpleCalcParser extends AbstractBlancoCalcParser {
 
         endSheet(sheet);
 
-        // シートのエレメントは上位クラスで処理
+        // Sheet elements are handled by the upper class.
         getContentHandler().endElement("",
                 (String) getProperty(URI_PROPERTY_NAME_SHEET),
                 (String) getProperty(URI_PROPERTY_NAME_SHEET));

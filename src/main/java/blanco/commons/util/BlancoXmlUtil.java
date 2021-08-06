@@ -47,24 +47,24 @@ import org.w3c.dom.NodeList;
 import org.w3c.dom.Text;
 
 /**
- * blanco FrameworkにおけるXML関連のユーティリティを集めたクラスです。
+ * This class is a collection of XML-related utilities in the blanco Framework.
  * 
  * @author IGA Tosiki
  */
 public class BlancoXmlUtil {
     /**
-     * 選択されたノード(エレメントでも可)から文字列を取得します。
+     * Gets a string from a selected node (or element).
      * 
-     * あるノードにぶらさがっている全てのテキストデータを取得する場合に利用します。
+     * This is used to obtain all text data hanging on a node.
      * 
      * @param nodeTarget
-     *            対象とするターゲットノード
-     * @return 取得されたテキスト文字列
+     *            The node to be targeted.
+     * @return The obtained text string.
      */
     public static final String getTextContent(final Node nodeTarget) {
         if (nodeTarget == null) {
             throw new IllegalArgumentException(
-                    "ノードからテキストを取得するメソッドにnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to get the text from the node was given a null value. Gives it a non-null value.");
         }
 
         String result = null;
@@ -82,23 +82,23 @@ public class BlancoXmlUtil {
     }
 
     /**
-     * エレメントから指定のタグ名の文字列を読み込みます。
+     * Reads a string with the specified tag name from an element.
      * 
      * @param elementTarget
-     *            対象とするターゲットエレメント
+     *            The element to be targeted.
      * @param tagName
-     *            タグ名
-     * @return 取得されたテキスト文字列
+     *            Tag name.
+     * @return The obtained text string.
      */
     public static final String getTextContent(final Element elementTarget,
             final String tagName) {
         if (elementTarget == null) {
             throw new IllegalArgumentException(
-                    "エレメントからテキストを取得するメソッドにエレメントとしてnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to get the text from the element was given null as the element. Give it a non-null value.");
         }
         if (tagName == null) {
             throw new IllegalArgumentException(
-                    "エレメントからテキストを取得するメソッドにタグ名としてnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to get the text from the element was given null as the tag name. Give it a non-null value.");
         }
 
         String result = null;
@@ -126,34 +126,34 @@ public class BlancoXmlUtil {
     }
 
     /**
-     * 与えられたXMLファイルをDOMツリーに変換します。
+     * Converts the given XML file to a DOM tree.
      * 
-     * 内部的には、一般的に利用されるXML変換APIを用いて変換を行います。
+     * Internally, the conversion is performed using the commonly used XML conversion API.
      * 
      * @param metaXmlSourceFile
-     *            入力XMLファイル
-     * @return 出力DOMツリー
+     *            Input XML file.
+     * @return Output DOM tree.
      * @throws IllegalArgumentException
-     *             入力ファイルが不正である場合。XML変換取得に失敗した場合など。
+     *             If the input file is invalid, or if the XML transformation acquisition fails, etc.
      */
     public static final DOMResult transformFile2Dom(final File metaXmlSourceFile) {
         if (metaXmlSourceFile == null) {
             throw new IllegalArgumentException(
-                    "ファイルを入力としてDOMツリーを生成するメソッドにnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method that generates the DOM tree with the file as input was given a null value. Give it a non-null value.");
         }
 
         if (metaXmlSourceFile.exists() == false) {
-            throw new IllegalArgumentException("XMLファイルからDOMへの変換: 指定されたファイル["
-                    + metaXmlSourceFile.getAbsolutePath() + "]が見つかりませんでした。");
+            throw new IllegalArgumentException("XML file to DOM conversion: The specified file ["
+                    + metaXmlSourceFile.getAbsolutePath() + "] was not found.");
         }
         if (metaXmlSourceFile.isFile() == false) {
-            throw new IllegalArgumentException("XMLファイルからDOMへの変換: 指定されたファイル["
+            throw new IllegalArgumentException("XML file to DOM conversion: The specified file ["
                     + metaXmlSourceFile.getAbsolutePath()
-                    + "]が実際にはファイルではありませんでした。");
+                    + "] was not actually a file.");
         }
         if (metaXmlSourceFile.canRead() == false) {
-            throw new IllegalArgumentException("XMLファイルからDOMへの変換: 指定されたファイル["
-                    + metaXmlSourceFile.getAbsolutePath() + "]が読み込み不能でした。");
+            throw new IllegalArgumentException("XML file to DOM conversion: The specified file ["
+                    + metaXmlSourceFile.getAbsolutePath() + "] cannot be read.");
         }
 
         try {
@@ -162,30 +162,30 @@ public class BlancoXmlUtil {
         } catch (FileNotFoundException e) {
             e.printStackTrace();
             throw new IllegalArgumentException(
-                    "想定しない例外: XML変換時にファイルが見つからない例外が発生しました。" + e.toString());
+                    "Unexpected exception: A file not found exception occurred during XML conversion." + e.toString());
         } catch (IOException e) {
             e.printStackTrace();
             throw new IllegalArgumentException(
-                    "想定しない例外: XML変換時にファイル入出力例外が発生しました。" + e.toString());
+                    "Unexpected exception: A file I/O exception occurred during XML conversion." + e.toString());
         }
     }
 
     /**
-     * 与えられたXMLストリームをDOMツリーに変換します。
+     * Converts the given XML stream to a DOM tree.
      * 
-     * 内部的には、一般的に利用されるXML変換APIを用いて変換を行います。
+     * Internally, the conversion is performed using the commonly used XML conversion API.
      * 
      * @param inXmlSource
-     *            入力XMLストリーム
-     * @return 出力DOMツリー
+     *            Input XML stream.
+     * @return Output DOM tree.
      * @throws IllegalArgumentException
-     *             入力ファイルが不正である場合。XML変換取得に失敗した場合など。
+     *             If the input file is invalid, or if the XML transformation acquisition fails, etc.
      */
     public static final DOMResult transformStream2Dom(
             final InputStream inXmlSource) {
         if (inXmlSource == null) {
             throw new IllegalArgumentException(
-                    "入力XMLストリームをDOMツリーに変換する処理に、ストリームとしてnullが渡されました。ストリームにはnull以外を与えてください。");
+                    "The process of converting the input XML stream to a DOM tree was given null as a stream. Give it a non-null stream.");
         }
 
         try {
@@ -197,40 +197,40 @@ public class BlancoXmlUtil {
         } catch (TransformerConfigurationException e) {
             e.printStackTrace();
             throw new IllegalArgumentException(
-                    "想定しない例外: XML変換コンフィグレーション例外が発生しました。" + e.toString());
+                    "Unexpected exception: An XML transformation configuration exception occurred." + e.toString());
         } catch (TransformerException e) {
-            throw new IllegalArgumentException("想定しない例外: XML変換例外が発生しました。"
+            throw new IllegalArgumentException("Unexpected exception: An XML conversion exception occurred."
                     + e.toString());
         }
     }
 
     /**
-     * 与えられたDOMツリーをXMLファイルに変換します。
+     * Converts the given DOM tree to an XML file.
      * 
-     * 内部的には、一般的に利用されるXML変換APIを用いて変換を行います。
+     * Internally, the conversion is performed using the commonly used XML conversion API.
      * 
      * @param document
-     *            XMLドキュメント
+     *            XML Document.
      * @param metaXmlResultFile
-     *            出力XMLファイル
+     *            Output XML file.
      * @throws IllegalArgumentException
-     *             入力XMLツリーが不正である場合。XML変換取得に失敗した場合など。
+     *             If the input XML tree is invalid, or if the XML transformation acquisition fails, etc.
      */
     public static final void transformDom2File(final Document document,
             final File metaXmlResultFile) {
         if (document == null) {
             throw new IllegalArgumentException(
-                    "DOMからXMLファイルへの変換: 入力XMLドキュメントにnullが与えられましたが、このパラメータにはnull以外の値を指定する必要があります。");
+                    "DOM to XML file conversion: null was given for the input XML document, but a non-null value must be specified for this parameter.");
         }
         if (metaXmlResultFile == null) {
             throw new IllegalArgumentException(
-                    "DOMからXMLファイルへの変換: 出力XMLファイルにnullが与えられましたが、このパラメータにはnull以外の値を指定する必要があります。");
+                    "DOM to XML file conversion: null was given for the output XML file, but a non-null value must be specified for this parameter.");
         }
 
         if (metaXmlResultFile.exists() == true
                 && metaXmlResultFile.canWrite() == false) {
-            throw new IllegalArgumentException("DOMからXMLファイルへの変換: 指定されたファイル["
-                    + metaXmlResultFile.getAbsolutePath() + "]は書き込みできませんでした。");
+            throw new IllegalArgumentException("DOM to XML file conversion: The specified file ["
+                    + metaXmlResultFile.getAbsolutePath() + "] could not be written.");
         }
 
         try {
@@ -238,39 +238,39 @@ public class BlancoXmlUtil {
                     new FileOutputStream(metaXmlResultFile));
             try {
                 transformDom2Stream(document, outStream);
-                // 正常終了した場合にはフラッシュを行います。
+                // Flushes when the program finishes normally.
                 outStream.flush();
             } finally {
                 outStream.close();
             }
         } catch (IOException e) {
-            throw new IllegalArgumentException("DOMからXMLファイルへの変換: 指定されたファイル["
+            throw new IllegalArgumentException("DOM to XML file conversion: An I/O exception occurred during the conversion to the specified file ["
                     + metaXmlResultFile.getAbsolutePath()
-                    + "]への変換の過程で入出力例外が発生しました。" + e.toString());
+                    + "]." + e.toString());
         }
     }
 
     /**
-     * 与えられたDOMツリーをXMLストリームに変換します。
+     * Converts the given DOM tree to an XML stream.
      * 
-     * 内部的には、一般的に利用されるXML変換APIを用いて変換を行います。
+     * Internally, the conversion is performed using the commonly used XML conversion API.
      * 
      * @param document
-     *            入力XMLツリー
+     *            Input XML tree.
      * @param outXmlResult
-     *            出力DOMストリーム
+     *            Output DOM stream.
      * @throws IllegalArgumentException
-     *             パラメータが不正である場合。XML変換取得に失敗した場合など。
+     *             If the parameter is invalid, or if the XML transformation acquisition fails, etc.
      */
     public static final void transformDom2Stream(final Document document,
             final OutputStream outXmlResult) {
         if (document == null) {
             throw new IllegalArgumentException(
-                    "DOMツリーを出力XMLストリームに変換する処理に、XMLドキュメントとしてnullが渡されました。XMLドキュメントにはnull以外を与えてください。");
+                    "The process of converting the DOM tree to the output XML stream was given null as the XML document. Give it a non-null value as the XML document.");
         }
         if (outXmlResult == null) {
             throw new IllegalArgumentException(
-                    "DOMツリーを出力XMLストリームに変換する処理に、ストリームとしてnullが渡されました。ストリームにはnull以外を与えてください。");
+                    "The process of converting the DOM tree to the output XML stream was given null as the stream. Give it a non-null value as stream.");
         }
 
         try {
@@ -281,21 +281,21 @@ public class BlancoXmlUtil {
         } catch (TransformerConfigurationException e) {
             e.printStackTrace();
             throw new IllegalArgumentException(
-                    "想定しない例外: XML変換コンフィグレーション例外が発生しました。" + e.toString());
+                    "Unexpected exception: XML transformation configuration exception occurred." + e.toString());
         } catch (TransformerException e) {
-            throw new IllegalArgumentException("想定しない例外: XML変換例外が発生しました。"
+            throw new IllegalArgumentException("Unexpected exception: An XML conversion exception occurred."
                     + e.toString());
         }
     }
 
     /**
-     * XMLドキュメントを新規作成します。
+     * Creates a new XML document.
      * 
-     * ドキュメントファクトリからドキュメントビルダーを取得し、それからXMLドキュメントを新規作成します。
+     * Gets the DocumentBuilder from the DocumentFactory and creates a new XML document from it.
      * 
-     * @return 新規に作成されたXMLドキュメント・オブジェクト
+     * @return Newly created XML document object.
      * @throws IllegalArgumentException
-     *             ドキュメントビルダーの新規作成に失敗した場合。
+     *             If it fails to create a new DocumentBuilder.
      */
     public static final Document newDocument() {
         final DocumentBuilderFactory builderFactory = DocumentBuilderFactory
@@ -305,75 +305,75 @@ public class BlancoXmlUtil {
             builder = builderFactory.newDocumentBuilder();
         } catch (ParserConfigurationException e) {
             throw new IllegalArgumentException(
-                    "ドキュメントビルダー(DocumentBuilder)の新規生成に失敗しました。" + e.toString());
+                    "Failed to create a new DocumentBuilder." + e.toString());
         }
         return builder.newDocument();
     }
 
     /**
-     * 指定のエレメントに指定のエレメント名による子エレメントを追加します。
+     * Adds a child element with the specified element name to the specified element.
      * 
-     * テキストの指定があればテキストノードを追加します。テキストにnullを指定した場合には子エレメントの追加のみが行われます。
+     * If text is specified, a text node will be added. If null is specified for the text, only the child elements will be added.
      * 
      * @param document
-     *            XMLドキュメント
+     *            XML document.
      * @param elementParent
-     *            親エレメント
+     *            Parent element.
      * @param addElementName
-     *            新エレメントの名前
+     *            Name of the new element.
      * @param addElementText
-     *            新エレメントに追加するテキスト。nullを指定した場合にはテキスト追加は省略される。
+     *            Text to be added to the new element; if null is specified, the text addition will be omitted.
      */
     public static final void addChildElement(final Document document,
             final Element elementParent, final String addElementName,
             final String addElementText) {
         if (document == null) {
             throw new IllegalArgumentException(
-                    "エレメント追加 (addElementText) に、ドキュメントとしてnullが渡されました。null以外の値を指定してください。");
+                    "The element add (addElementText) was given null as a document. Specify a non-null value.");
         }
         if (elementParent == null) {
             throw new IllegalArgumentException(
-                    "エレメント追加 (addElementText) に、親エレメントとしてnullが渡されました。null以外の値を指定してください。");
+                    "The element add (addElementText) was given null as a parent element. Specify a non-null value.");
         }
         if (addElementName == null) {
             throw new IllegalArgumentException(
-                    "エレメント追加 (addElementText) に、新エレメントの名前としてnullが渡されました。null以外の値を指定してください。");
+                    "The element add (addElementText) was given null as a name of the new element. Specify a non-null value.");
         }
         if (addElementName.length() == 0) {
             throw new IllegalArgumentException(
-                    "エレメント追加 (addElementText) に、新エレメントの名前として長さ0の文字列が渡されました。1以上の長さの値を指定してください。");
+                    "The element add (addElementText) was given zero-length string as a name of the new element. Specify a length greater than or equal to 1.");
         }
 
-        // 最初に追加したいエレメントを生成します。
+        // First, generates the elements you want to add.
         final Element elementAdd = document.createElement(addElementName);
         if (addElementText != null) {
-            // テキストの指定がある場合にのみ追加処理を行います。
-            // テキストノードを生成します。
+            // Additional processing will be performed only if text is specified.
+            // Generates a text node.
             final Text elemnetTextNode = document
                     .createTextNode(addElementText);
-            // テキストノードをエレメントに追加します。
+            // Add a text node to an element.
             elementAdd.appendChild(elemnetTextNode);
         }
-        // 最後に親エレメントに新エレメントを追加します。
+        // Finally, adds the new element to the parent element.
         elementParent.appendChild(elementAdd);
     }
 
     /**
-     * 指定のエレメント名のエレメントを検索します。
+     * Searches for elements with the specified element name.
      * 
      * @param path
-     *            パス aaa/bbb のように指定します。
-     * @return 取得されたエレメント
+     *            Specify the path as aaa/bbb.
+     * @return Obtained elements.
      */
     public static final Element getElement(final Node nodeTarget,
             final String path) {
         if (nodeTarget == null) {
             throw new IllegalArgumentException(
-                    "指定のエレメント名からエレメントを検索するメソッドのノードにnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to search for elements with the specified element name was given null as a node. Give it a non-null value.");
         }
         if (nodeTarget == null) {
             throw new IllegalArgumentException(
-                    "指定のエレメント名からエレメントを検索するメソッドのパス名にnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to search for elements with the specified element name was given null as a path name. Give it a non-null value.");
         }
 
         final String[] splitPath = BlancoNameUtil.splitPath(path);
@@ -385,13 +385,13 @@ public class BlancoXmlUtil {
             if (nodeLook instanceof Element) {
                 final Element elementLook = (Element) nodeLook;
                 if (elementLook.getNodeName().equals(splitPath[0])) {
-                    // ヒットしました。
+                    // It got a hit.
                     if (splitPath.length == 1) {
-                        // System.out.println("発見しました。" +
+                        // System.out.println("Found it." +
                         // elementLook.getNodeName());
                         return elementLook;
                     } else {
-                        // System.out.println("再帰を行います。" +
+                        // System.out.println("Performs recursion." +
                         // elementLook.getNodeName());
                         return getElement(elementLook, path
                                 .substring(splitPath[0].length() + 1));
@@ -399,7 +399,7 @@ public class BlancoXmlUtil {
                 }
             }
         }
-        // 発見できませんでした。
+        // Couldn't find it.
         return null;
     }
 }

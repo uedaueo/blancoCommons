@@ -23,7 +23,7 @@ import org.xml.sax.SAXException;
 import org.xml.sax.ext.LexicalHandler;
 
 /**
- * イベントをSystem.outへとリダイレクトします。
+ * Redirects the event to System.out.
  * 
  * @author IGA Tosiki
  */
@@ -40,14 +40,14 @@ public class SystemOutLexicalHandler implements LexicalHandler {
     }
 
     /**
-     * ハンドラをセットします。
+     * Sets a handler.
      */
     public final void setLexicalHandler(LexicalHandler arg0) {
         lexicalHandler = arg0;
     }
 
     /**
-     * ハンドラを取得します。
+     * Gets a handler.
      */
     public final LexicalHandler getLexicalHandler() {
         return lexicalHandler;
@@ -107,8 +107,8 @@ public class SystemOutLexicalHandler implements LexicalHandler {
     }
 
     /**
-     * 文字列をクオート <br>
-     * TODO:さすがに共通ルーチン化が必要かもです
+     * Quotes a string.<br>
+     * TODO: We may need to make it a common routine.
      * 
      * @param arg
      * @return

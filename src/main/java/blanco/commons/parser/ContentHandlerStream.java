@@ -22,7 +22,7 @@ package blanco.commons.parser;
 import org.xml.sax.ContentHandler;
 
 /**
- * コンテンツハンドラによるストリームを提供します。
+ * Provides a stream with a content handler.
  * 
  * @author IGA Tosiki
  */
@@ -30,7 +30,7 @@ public abstract class ContentHandlerStream implements ContentHandler {
     private ContentHandler contentHandler = null;
 
     /**
-     * 内部的に記憶する必要のあるコンテンツハンドラを記憶します。
+     * Stores the content handler that need to be remembered internally.
      */
     private ContentHandlerStream chainedContentHandler = null;
 
@@ -38,7 +38,7 @@ public abstract class ContentHandlerStream implements ContentHandler {
     }
 
     /**
-     * コンテンツハンドラ・チェインをつなげ併せます。
+     * Connects the content handler chain together.
      * 
      * @param arg0
      */
@@ -47,21 +47,21 @@ public abstract class ContentHandlerStream implements ContentHandler {
     }
 
     /**
-     * コンテンツハンドラをセットします。
+     * Sets a content handler.
      */
     public void setContentHandler(ContentHandler arg0) {
         contentHandler = arg0;
     }
 
     /**
-     * コンテンツハンドラをストリームチェインに設定します。
+     * Sets a content handler to stream chain.
      */
     protected void chainContentHandler(ContentHandlerStream arg0) {
         chainedContentHandler = arg0;
     }
 
     /**
-     * コンテンツハンドラを取得します。
+     * Gets a content handler.
      */
     public ContentHandler getContentHandler() {
         if (chainedContentHandler == null) {

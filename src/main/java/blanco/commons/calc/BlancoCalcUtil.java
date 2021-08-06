@@ -20,21 +20,21 @@
 package blanco.commons.calc;
 
 /**
- * 表計算としてカラム番号からラベル文字列を取得します。
+ * Gets the label string from the column number as a spreadsheet.
  * 
  * @author IGA Tosiki
  */
 public final class BlancoCalcUtil {
     private BlancoCalcUtil() {
-        // コンストラクタは無効化されています。
+        // The constructor is disabled.
     }
 
     /**
-     * 与えられたカラム番号をカラムのラベル文字列に変換します。
+     * Converts the given column number to a column label string.
      * 
      * @param column
-     *            カラムを表す数値。１オリジンで指定します。
-     * @return 例：26=Z, 27=AA
+     *            A numeric value indicating a column, specified as a 1 origin.
+     * @return Example: 26=Z, 27=AA
      */
     public static final String columnToLabel(int column) {
         String output = "";

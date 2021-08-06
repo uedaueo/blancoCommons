@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 
 /**
- * ひとつの出力ストリームを、複数の出力ストリームに分けるためのクラスです。
+ * This class is used to split a single output stream into multiple output streams.
  * 
  * @author IGA Tosiki
  */
@@ -31,7 +31,7 @@ public class ForkedOutputStream extends OutputStream {
     private OutputStream[] outStreams = null;
 
     /**
-     * ひとつのストリームへの出力を２つのストリームへの出力に分けます。
+     * Splits the output to one stream into output to two streams.
      * 
      * @param outStream1
      * @param outStream2
@@ -42,7 +42,7 @@ public class ForkedOutputStream extends OutputStream {
     }
 
     /**
-     * ひとつのストリームへの出力を３つのストリームへの出力に分けます。
+     * Splits the output to a single stream into output to three streams.
      * 
      * @param outStream1
      * @param outStream2
@@ -54,7 +54,7 @@ public class ForkedOutputStream extends OutputStream {
     }
 
     /**
-     * ひとつのストリームへの出力を任意の数のストリームへの出力に分けます。
+     * Splits output to a single stream into output to an arbitrary number of streams.
      */
     public ForkedOutputStream(final OutputStream[] arg) {
         outStreams = new OutputStream[arg.length];
@@ -81,7 +81,7 @@ public class ForkedOutputStream extends OutputStream {
     }
 
     /**
-     * ストリームを2つともフラッシュします。
+     * Flushes both of the two streams.
      */
     public void flush() throws IOException {
         for (int index = 0; index < outStreams.length; index++) {
@@ -90,7 +90,7 @@ public class ForkedOutputStream extends OutputStream {
     }
 
     /**
-     * ストリームを2つともクローズします。
+     * Closes both of the two streams.
      */
     public void close() throws IOException {
         for (int index = 0; index < outStreams.length; index++) {

@@ -20,26 +20,26 @@
 package blanco.commons.util;
 
 /**
- * blanco Frameworkにおける、文字列に関するユーティリティの内部処理が含まれます。
+ * Contains the internal processing of string-related utilities in the blanco Framework.
  * 
- * このクラスはパッケージ外非公開と設定しています。
+ * This class is set to be private outside the package.
  * 
  * @author IGA Tosiki
  */
 class BlancoStringUtilTrim {
     /**
-     * 与えられた文字列について、左側に半角空白があれば これを除去します。
+     * For the given string, if there are spaces on the left side, removes them.
      * 
-     * 半角空白のみ除去します。全角空白は処理しません。
+     * Removes only single-byte spaces. Full-width whitespace is not processed.
      * 
      * @param originalString
-     *            処理を行いたい文字列。
-     * @return 半角空白が切り詰められた後の文字列。
+     *            The string to be processed.
+     * @return The string after half-width spaces have been trimmed.
      */
     public static final String trimLeft(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "文字列切り詰め(左)メソッドに、変換元文字列としてnullが与えられました。null以外の値を与えてください。");
+                    "The string trimming (left) method has been given null as the original string. Give it a non-null value.");
         }
         int lastSpace = -1;
         for (int index = 0; index < originalString.length(); index++) {
@@ -55,18 +55,18 @@ class BlancoStringUtilTrim {
     }
 
     /**
-     * 与えられた文字列について、右側に半角空白があれば これを除去します。
+     * For the given string, if there are spaces on the right side, removes them.
      * 
-     * 半角空白のみ除去します。全角空白は処理しません。
+     * Removes only single-byte spaces. Full-width whitespace is not processed.
      * 
      * @param originalString
-     *            処理を行いたい文字列。
-     * @return 半角空白が切り詰められた後の文字列。
+     *            The string to be processed.
+     * @return The string after half-width spaces have been trimmed.
      */
     public static final String trimRight(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "文字列切り詰め(右)メソッドに、変換元文字列としてnullが与えられました。null以外の値を与えてください。");
+                    "The string trimming (right) method has been given null as the original string. Give it a non-null value.");
         }
         int lastSpace = -1;
         for (int index = originalString.length() - 1; index >= 0; index--) {
@@ -82,18 +82,18 @@ class BlancoStringUtilTrim {
     }
 
     /**
-     * 与えられた文字列について、右側および左側に半角空白があれば これを除去します。
+     * For the given string, if there are spaces on the right side or left side, removes them.
      * 
-     * 半角空白のみ除去します。全角空白は処理しません。
+     * Removes only single-byte spaces. Full-width whitespace is not processed.
      * 
      * @param originalString
-     *            処理を行いたい文字列。
-     * @return 半角空白が切り詰められた後の文字列。
+     *            The string to be processed.
+     * @return The string after half-width spaces have been trimmed.
      */
     public static final String trim(final String originalString) {
         if (originalString == null) {
             throw new IllegalArgumentException(
-                    "文字列切り詰め(左右)メソッドに、変換元文字列としてnullが与えられました。null以外の値を与えてください。");
+                    "The string trimming (left and right) method has been given null as the original string. Give it a non-null value.");
         }
         return trimRight(trimLeft(originalString));
     }

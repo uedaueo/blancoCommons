@@ -22,23 +22,22 @@ package blanco.commons.util;
 import java.math.BigDecimal;
 
 /**
- * blanco Frameworkにおける、BigDecimalに関するユーティリティが含まれます。
+ * Contains utilities for BigDecimal in the blanco Framework.
  * 
- * 原則としてほとんどのメソッドはstaticメソッドとして提供されます。
+ * In principle, most methods are provided as static methods.
  * 
  * @author IGA Tosiki
  */
 public class BlancoBigDecimalUtil {
     /**
-     * intをBigDecimalに変換します。
+     * Converts int to BigDecimal.
      * 
-     * BigDecimalのコンストラクタで数値を入力するものはJDK 1.5以降に導入されています。<br>
-     * このメソッドは、1.4以前で動作させるために、BigDecimalのJDK
-     * 1.5以降で導入されたコンストラクタを誤って利用してしまわないためのメソッドです。
+     * The constructor of BigDecimal, which inputs a numeric value, has been introduced in JDK 1.5 or later.<br>
+     * This method is used to avoid accidentally using the constructor introduced in JDK1.5 or later for BigDecimal in order to make it work before 1.4.
      * 
      * @param valueSource
-     *            変換もとの値。
-     * @return BigDecimalに変換後の値。
+     *            The value of the source of the conversion.
+     * @return The value after conversion to BigDecimal.
      */
     public static final BigDecimal toBigDecimal(final int valueSource) {
         return new BigDecimal(String.valueOf(valueSource));

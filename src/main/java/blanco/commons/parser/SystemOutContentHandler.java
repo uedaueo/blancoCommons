@@ -24,8 +24,8 @@ import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
 
 /**
- * 単に標準出力にリダイレクトするだけのSAX2パーサです。 <br>
- * コンテンツハンドラを別途セットすることにより、SAXチェインをのぞき見することができます。
+ * This is a SAX2 parser that simply redirects to standard output. <br>
+ * By setting up a content handler separately, the SAX chain can be peeked at.
  * 
  * @author IGA Tosiki
  */
@@ -135,8 +135,8 @@ public class SystemOutContentHandler extends ContentHandlerStream {
     }
 
     /**
-     * 文字列をクオート <br>
-     * TODO:さすがに共通ルーチン化が必要かもです
+     * Quotes a string. <br>
+     * TODO: We may need to make it a common routine.
      * 
      * @param arg
      * @return
