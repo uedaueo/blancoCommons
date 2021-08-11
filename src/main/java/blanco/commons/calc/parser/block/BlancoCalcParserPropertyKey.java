@@ -20,7 +20,7 @@
 package blanco.commons.calc.parser.block;
 
 /**
- * プロパティキーを表現します。
+ * Represents a property key.
  * 
  * @author IGA Tosiki
  */
@@ -31,27 +31,27 @@ public class BlancoCalcParserPropertyKey {
     private String[] startString = null;
 
     /**
-     * デフォルトで1列のみ読み込みます。
+     * Reads only one column by default.
      */
     private int waitForValueX = 1;
 
     /**
-     * プロパティキーオブジェクトのコンストラクタ。
+     * A constructor for the property key object.
      * 
      * @param name
-     *            プロパティキーの名前。
+     *            The name of the property key.
      */
     public BlancoCalcParserPropertyKey(final String name) {
         this.keyName = name;
     }
 
     /**
-     * プロパティキーオブジェクトのコンストラクタ。
+     * A constructor for the property key object.
      * 
      * @param name
-     *            プロパティキーの名前。
+     *            Name of the property key.
      * @param startString
-     *            開始文字列の配列。
+     *            An array of start strings.
      */
     public BlancoCalcParserPropertyKey(final String name,
             final String[] startString) {
@@ -60,40 +60,40 @@ public class BlancoCalcParserPropertyKey {
     }
 
     /**
-     * キーの名前を取得します。
+     * Gets the name of the key.
      * 
-     * @return キーの名前。
+     * @return The name of the key.
      */
     public String getName() {
         return keyName;
     }
 
     /**
-     * キーの名前を設定します。
+     * Sets the name of the key.
      * 
      * @param arg
-     *            キーの名前。
+     *            The name of the key.
      */
     public void setName(String arg) {
         keyName = arg;
     }
 
     /**
-     * 開始文字列群をセットします。
+     * Sets the start strings.
      * 
      * @param arg
-     *            開始文字列の配列。
+     *            An array of start strings.
      */
     public void setKeyString(String[] arg) {
         startString = arg;
     }
 
     /**
-     * 開始文字列にヒットするかどうか調査します。
+     * Checks if the string matches the start strings.
      * 
      * @param arg
-     *            チェックを行いたい文字列。
-     * @return ヒットしたかどうか。
+     *            A string to be checked.
+     * @return Whether or not the string matches the start string.
      */
     public boolean isStartString(String arg) {
         final int startStringLength = startString.length;
@@ -106,19 +106,19 @@ public class BlancoCalcParserPropertyKey {
     }
 
     /**
-     * Ｘ方向の検索範囲を設定します。
+     * Sets the search range in the X direction.
      * 
      * @param arg
-     *            Ｘ方向の検索範囲。
+     *            The search range in the X direction.
      */
     public void setSearchRangeX(int arg) {
         waitForValueX = arg;
     }
 
     /**
-     * Ｘ方向の検索範囲を取得します。
+     * Gets the search range in the X direction.
      * 
-     * @return Ｘ方向の検索範囲。
+     * @return The search range in the X direction.
      */
     public int getSearchRangeX() {
         return waitForValueX;

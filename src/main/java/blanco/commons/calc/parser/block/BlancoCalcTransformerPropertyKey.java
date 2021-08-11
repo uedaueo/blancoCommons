@@ -22,7 +22,7 @@ package blanco.commons.calc.parser.block;
 import blanco.commons.calc.parser.constants.BlancoCommonsConstantsConstants;
 
 /**
- * プロパティキーを表現します。
+ * Represents a property key.
  * 
  * @author j-amano
  */
@@ -35,27 +35,27 @@ public class BlancoCalcTransformerPropertyKey {
     private String[] propertyData = null;
 
     /**
-     * デフォルトで1列のみ読み込みます。
+     * Reads only one column by default.
      */
     private int waitForValueX = 1;
 
     /**
-     * プロパティキーオブジェクトのコンストラクタ。
+     * A constructor for the property key object.
      *
      * @param name
-     *            プロパティキーの名前。
+     *            The name of the property key.
      */
     public BlancoCalcTransformerPropertyKey(final String name) {
         this.keyName = name;
     }
 
     /**
-     * プロパティキーオブジェクトのコンストラクタ。
+     * A constructor for the property key object.
      *
      * @param name
-     *            プロパティキーの名前。
+     *            The name of the property key.
      * @param startString
-     *            開始文字列の配列。
+     *            An array of the start strings.
      */
     public BlancoCalcTransformerPropertyKey(final String name,
                                             final String[] startString
@@ -65,14 +65,14 @@ public class BlancoCalcTransformerPropertyKey {
     }
 
     /**
-     * プロパティキーオブジェクトのコンストラクタ。
+     * A constructor for the property key object.
      *
      * @param name
-     *            プロパティキーの名前。
+     *            The name of the property key.
      * @param startString
-     *            開始文字列の配列。
+     *            An array of the start strings.
      * @param propertyData
-     *            挿入する文字列の配列。
+     *            An array of strings to insert.
      */
     public BlancoCalcTransformerPropertyKey(final String name,
                                             final String[] startString,
@@ -82,46 +82,46 @@ public class BlancoCalcTransformerPropertyKey {
         this.propertyData = propertyData;
     }
     /**
-     * キーの名前を取得します。
+     * Gets the name of the key.
      *
-     * @return キーの名前。
+     * @return The name of the key.
      */
     public String getName() {
         return keyName;
     }
 
     /**
-     * キーの名前を設定します。
+     * Sets the name of the key.
      *
      * @param arg
-     *            キーの名前。
+     *            The name of the key.
      */
     public void setName(String arg) {
         keyName = arg;
     }
 
     /**
-     * 開始文字列群をセットします。
+     * Sets the start strings.
      *
      * @param arg
-     *            開始文字列の配列。
+     *            An array of the start strings.
      */
     public void setKeyString(String[] arg) {
         startString = arg;
     }
 
     /**
-     * 埋め込み文字列群をセットします。(追加)
+     * Sets embedded strings.(added)
      *
      * @param arg
-     *            埋め込み文字列の配列。
+     *            An array of the embedded strings.
      */
     public void setPropertyData(String[] arg) {
         propertyData = arg;
     }
 
     /**
-     * 埋め込み文字列群を取得します。(追加)
+     * Gets the embedded strings.(added)
      *
      */
     public String[] getPropertyData() {
@@ -129,7 +129,7 @@ public class BlancoCalcTransformerPropertyKey {
     }
 
     /**
-     * 埋め込み文字列群を取得します。(追加)
+     * Gets the embedded strings.(added)
      *
      */
     public String getConcatenatedPropertyData() {
@@ -145,11 +145,11 @@ public class BlancoCalcTransformerPropertyKey {
     }
 
     /**
-     * 開始文字列にヒットするかどうか調査します。
+     * Checks if the string matches the start string.
      *
      * @param arg
-     *            チェックを行いたい文字列。
-     * @return ヒットしたかどうか。
+     *            The string to be checked.
+     * @return Whether or not the string matches the start string.
      */
     public boolean isStartString(String arg) {
         final int startStringLength = startString.length;
@@ -162,19 +162,19 @@ public class BlancoCalcTransformerPropertyKey {
     }
 
     /**
-     * Ｘ方向の検索範囲を設定します。
+     * Sets the search range in the X direction.
      *
      * @param arg
-     *            Ｘ方向の検索範囲。
+     *            The search range in the X direction.
      */
     public void setSearchRangeX(int arg) {
         waitForValueX = arg;
     }
 
     /**
-     * Ｘ方向の検索範囲を取得します。
+     * Gets the search range in the X direction.
      *
-     * @return Ｘ方向の検索範囲。
+     * @return The search range in the X direction.
      */
     public int getSearchRangeX() {
         return waitForValueX;

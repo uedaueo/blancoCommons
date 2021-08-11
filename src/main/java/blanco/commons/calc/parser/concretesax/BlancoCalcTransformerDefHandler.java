@@ -28,852 +28,852 @@ import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
 
 /**
- * BlancoCalcTransformerDefHandler具象化SAXクラス<br>
- * このクラスは解析用XMLファイルを入力として具象化SAXクラスとして生成されました。<br>
- * このソースコードはblancoIgにより機械的に自動生成されています。<br>
- * 典型的な利用方法は下記のようになります。<br>
+ * BlancoCalcTransformerDefHandler SAX class for embodiment.<br>
+ * This class was generated as a SAX class for embodiment with an XML file for analysis as input.<br>
+ * This source code is auto-generated mechanically by blancoIg.<br>
+ * A typical usage is as follows.<br>
  * 
  * <pre>
  * TransformerFactory tf = TransformerFactory.newInstance();
  * Transformer transformer = tf.newTransformer();
  * transformer.transform(new StreamSource(inStream), new SAXResult(
- *         new BlancoCalcParserDefHandler())); // 実際には実装クラスのHandlerを与えます。
+ *         new BlancoCalcParserDefHandler())); // In fact, gives the Handler of the implementing class.
  * </pre>
  */
 public abstract class BlancoCalcTransformerDefHandler implements ContentHandler {
     /**
-     * エレメントのスタックです<br>
-     * XMLの階層構造を記憶します。
+     * Stack of the element.<br>
+     * Stores the XML hierarchical structure.
      */
     private Stack<java.lang.String> _elementStack = new Stack<java.lang.String>();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerBlanco = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerTarget = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerBlancocalcparser = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerPropertyblock = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerStartstring = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerPropertykey = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerValue = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。(追加)
+     * A cache to pass to characters.<br>
+     * Stores string data.(added)
      */
     private CharArrayWriter _writerPropertydata = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。(追加)
+     * A cache to pass to characters.<br>
+     * Stores string data.(added)
      */
     private CharArrayWriter _writerColumndata = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerValuemapping = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerResult = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerSource = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerTableblock = new CharArrayWriter();
 
     /**
-     * charactersに渡すためのキャッシュです<br>
-     * 文字列データを蓄積します。
+     * A cache to pass to characters.<br>
+     * Stores string data.
      */
     private CharArrayWriter _writerTablecolumn = new CharArrayWriter();
 
     /**
-     * startElementが接頭辞付きの修飾名[blanco]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [blanco].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param attrVersion
-     *            アトリビュート[version]の値が渡されます。
+     *            The value of the attribute [version] will be passed.
      */
     public abstract void startElementBlanco(String uri, String localName,
             String qName, String attrVersion) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[blanco]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [blanco].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementBlanco(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[blanco]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [blanco].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersBlanco(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[blanco]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [blanco].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceBlanco(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[target]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [target].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param attrName
-     *            アトリビュート[name]の値が渡されます。
+     *            The value of the attribute [name] will be passed.
      */
     public abstract void startElementTarget(String uri, String localName,
             String qName, String attrName) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[target]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [target].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementTarget(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[target]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [target].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersTarget(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[target]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [target].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceTarget(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[blancocalcparser]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [blancocalcparser].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param attrName
-     *            アトリビュート[name]の値が渡されます。
+     *            The value of the attribute [name] will be passed.
      */
     public abstract void startElementBlancocalcparser(String uri,
             String localName, String qName, String attrName)
             throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[blancocalcparser]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [blancocalcparser].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementBlancocalcparser(String uri,
             String localName, String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[blancocalcparser]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [blancocalcparser].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersBlancocalcparser(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[blancocalcparser]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [blancocalcparser].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceBlancocalcparser(char[] ch,
             int start, int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[propertyblock]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [propertyblock].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param attrName
-     *            アトリビュート[name]の値が渡されます。
+     *            The value of the attribute [name] will be passed.
      * @param attrWaitY
-     *            アトリビュート[waitY]の値が渡されます。
+     *            The value of the attribute [waitY] will be passed.
      */
     public abstract void startElementPropertyblock(String uri,
             String localName, String qName, String attrName, String attrWaitY)
             throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[propertyblock]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [propertyblock].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementPropertyblock(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[propertyblock]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [propertyblock].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersPropertyblock(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[propertyblock]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [propertyblock].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespacePropertyblock(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[startstring]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [startstring].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void startElementStartstring(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[startstring]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [startstring].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementStartstring(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[startstring]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [startstring].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersStartstring(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[startstring]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [startstring].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceStartstring(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[propertykey]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [propertykey].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param attrName
-     *            アトリビュート[name]の値が渡されます。
+     *            The value of the attribute [name] will be passed.
      * @param attrWaitX
-     *            アトリビュート[waitX]の値が渡されます。
+     *            The value of the attribute [waitX] will be passed.
      */
     public abstract void startElementPropertykey(String uri, String localName,
             String qName, String attrName, String attrWaitX)
             throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[propertykey]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [propertykey].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementPropertykey(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[propertykey]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [propertykey].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersPropertykey(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[propertykey]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [propertykey].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespacePropertykey(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[value]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [value].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void startElementValue(String uri, String localName,
             String qName) throws SAXException;
 
-    //追加
+    // added
     public abstract void startElementPropertyData(String uri, String localName,
                                            String qName) throws SAXException;
 
-    //追加
+    // added
     public abstract void startElementColumnData(String uri, String localName,
                                                   String qName) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[value]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [value].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementValue(String uri, String localName,
             String qName) throws SAXException;
 
-    //追加
+    // added
     public abstract void endElementPropertyData(String uri, String localName,
                                          String qName) throws SAXException;
 
-    //追加
+    // added
     public abstract void endElementColumnData(String uri, String localName,
                                                 String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[value]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [value].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersValue(char[] ch, int start, int length)
             throws SAXException;
 
-    //追加
+    // added
     public abstract void charactersPropertyData(char[] ch, int start, int length)
             throws SAXException;
 
-    //追加
+    // added
     public abstract void charactersColumnData(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[value]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [value].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceValue(char[] ch, int start,
             int length) throws SAXException;
 
-    //追加
+    // added
     public abstract void ignorableWhitespacePropertyData(char[] ch, int start,
                                                   int length) throws SAXException;
 
-    //追加
+    // added
     public abstract void ignorableWhitespaceColumnData(char[] ch, int start,
                                                          int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[valuemapping]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [valuemapping].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void startElementValuemapping(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[valuemapping]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [valuemapping].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementValuemapping(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[valuemapping]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [valuemapping].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersValuemapping(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[valuemapping]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [valuemapping].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceValuemapping(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[result]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [result].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void startElementResult(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[result]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [result].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementResult(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[result]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [result].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersResult(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[result]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [result].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceResult(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[source]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [source].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void startElementSource(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[source]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [source].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementSource(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[source]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [source].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersSource(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[source]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [source].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceSource(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[tableblock]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [tableblock].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param attrName
-     *            アトリビュート[name]の値が渡されます。
+     *            The value of the attribute [name] will be passed.
      * @param attrWaitY
-     *            アトリビュート[waitY]の値が渡されます。
+     *            The value of the attribute [waitY] will be passed.
      * @param attrTitleheight
-     *            アトリビュート[titleheight]の値が渡されます。
+     *            The value of the attribute [titleheight] will be passed.
      * @param attrRowname
-     *            アトリビュート[rowname]の値が渡されます。
+     *            The value of the attribute [rowname] will be passed.
      */
     public abstract void startElementTableblock(String uri, String localName,
             String qName, String attrName, String attrWaitY,
             String attrTitleheight, String attrRowname) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[tableblock]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [tableblock].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementTableblock(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[tableblock]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [tableblock].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersTableblock(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[tableblock]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [tableblock].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceTableblock(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * startElementが接頭辞付きの修飾名[tablecolumn]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * startElement has been called with the prefix qualified name [tablecolumn].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param attrName
-     *            アトリビュート[name]の値が渡されます。
+     *            The value of the attribute [name] will be passed.
      */
     public abstract void startElementTablecolumn(String uri, String localName,
             String qName, String attrName) throws SAXException;
 
     /**
-     * endElementが接頭辞付きの修飾名[tablecolumn]で呼び出されました。<br>
-     * ※接頭辞付きの修飾名はメソッド名に含まれるものと同等のものが与えられます。
+     * endElement has been called with the prefix qualified name [tablecolumn].<br>
+     * Note: Qualified names with prefixes are given equivalent to those in the method name.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public abstract void endElementTablecolumn(String uri, String localName,
             String qName) throws SAXException;
 
     /**
-     * charactersが接頭辞付きの修飾名[tablecolumn]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * characters has been called with the prefix qualified name [tablecolumn].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void charactersTablecolumn(char[] ch, int start, int length)
             throws SAXException;
 
     /**
-     * ignorableWhitespaceが接頭辞付きの修飾名[tablecolumn]で呼び出されました。<br>
-     * もとのcharactersメソッドを集約した上でメソッドが呼び出されます。
+     * ignorableWhitespace has been called with the prefix qualified name [tablecolumn].<br>
+     * The method will be called after aggregating the original characters method.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public abstract void ignorableWhitespaceTablecolumn(char[] ch, int start,
             int length) throws SAXException;
 
     /**
-     * オリジナルのstartElementが呼び出されたので、具象メソッドに呼びわけます
+     * Now that the original startElement has been called, calls the concrete method by different names.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      * @param atts
-     *            アトリビュートのリスト
+     *            A list of attributes
      */
     public final void startElement(String uri, String localName, String qName,
             Attributes atts) throws SAXException {
@@ -950,7 +950,7 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
                 if (wrk.length > 0) {
                     charactersValue(wrk, 0, wrk.length);
                 }
-            } else if (previousElementOnStack.equals("propertydata")) {//追加
+            } else if (previousElementOnStack.equals("propertydata")) {// added
                 _writerPropertydata.flush();
                 char[] wrk = _writerPropertydata.toCharArray();
                 _writerPropertydata.reset();
@@ -958,7 +958,7 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
                     charactersPropertyData(wrk, 0, wrk.length);
                 }
 
-            } else if (previousElementOnStack.equals("columndata")) {//追加
+            } else if (previousElementOnStack.equals("columndata")) {// added
                 _writerColumndata.flush();
                 char[] wrk = _writerColumndata.toCharArray();
                 _writerColumndata.reset();
@@ -1016,9 +1016,9 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
                     .getValue("name"));
         } else if (qName.equals("value")) {
             startElementValue(uri, localName, qName);
-        } else if (qName.equals("propertydata")) {//追加
+        } else if (qName.equals("propertydata")) {// added
             startElementPropertyData(uri, localName, qName);
-        } else if (qName.equals("columndata")) {//追加
+        } else if (qName.equals("columndata")) {// added
             startElementColumnData(uri, localName, qName);
         } else if (qName.equals("valuemapping")) {
             startElementValuemapping(uri, localName, qName);
@@ -1032,21 +1032,21 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
     }
 
     /**
-     * オリジナルのendElementが呼び出されたので、具象メソッドに呼びわけます
+     * Now that the original endElement has been called, calls the concrete method by different names.
      * 
      * @param uri
-     *            名前空間URI
+     *            Namespace URI
      * @param localName
-     *            ローカル名
+     *            Local name
      * @param qName
-     *            接頭辞付きの修飾名
+     *            Qualified name with prefix
      */
     public final void endElement(String uri, String localName, String qName)
             throws SAXException {
         final String currentElementOnStack = (String) _elementStack.peek();
         if (currentElementOnStack.equals(qName) == false) {
-            throw new SAXException("XML異常。期待するエレメント[" + currentElementOnStack
-                    + "]と接頭辞付きの修飾名[" + qName + "]とがずれています.");
+            throw new SAXException("XML anomaly. The expected element [" + currentElementOnStack
+                    + "] is not the same as the qualified name with prefix [" + qName + "].");
         }
         if (qName.equals("source")) {
             _writerSource.flush();
@@ -1120,7 +1120,7 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
                 charactersValue(wrk, 0, wrk.length);
             }
             endElementValue(uri, localName, qName);
-        } else if (qName.equals("propertydata")) {//追加
+        } else if (qName.equals("propertydata")) {// added
             _writerPropertydata.flush();
             char[] wrk = _writerPropertydata.toCharArray();
             _writerPropertydata.reset();
@@ -1128,11 +1128,11 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
                 charactersPropertyData(wrk, 0, wrk.length);
             }
             endElementPropertyData(uri, localName, qName);
-        } else if (qName.equals("columndata")) {//追加
+        } else if (qName.equals("columndata")) {// added
             _writerColumndata.flush();
             char[] wrk = _writerColumndata.toCharArray();
             _writerColumndata.reset();
-            //空白も数える
+            // Counts Spaces.
             //if (wrk.length > 0) {
                 charactersColumnData(wrk, 0, wrk.length);
             //}
@@ -1162,19 +1162,19 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
             }
             endElementResult(uri, localName, qName);
         }
-        // 最後にポップして階層をひとつ戻します。
+        // Finally, pops it back one level in the hierarchy.
         _elementStack.pop();
     }
 
     /**
-     * オリジナルのcharactersが呼び出されたので、具象メソッドに呼びわけます 集約した上で呼びわけを行います。
+     * Now that the original characters has been called, calls the concrete method by different names. We will aggregate and then call them.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public final void characters(char[] ch, int start, int length)
             throws SAXException {
@@ -1206,10 +1206,10 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
         } else if (currentElementOnStack.equals("value")) {
             // charactersValue(ch, start, length);
             _writerValue.write(ch, start, length);
-        } else if (currentElementOnStack.equals("propertydata")) {//追加
+        } else if (currentElementOnStack.equals("propertydata")) {// added
             // charactersPropertyData(ch, start, length);
             _writerPropertydata.write(ch, start, length);
-        } else if (currentElementOnStack.equals("columndata")) {//追加
+        } else if (currentElementOnStack.equals("columndata")) {// added
             // charactersColumnData(ch, start, length);
             _writerColumndata.write(ch, start, length);
         } else if (currentElementOnStack.equals("valuemapping")) {
@@ -1225,14 +1225,14 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
     }
 
     /**
-     * オリジナルのignorableWhitespaceが呼び出されたので、具象メソッドに呼びわけます 集約した上で呼びわけを行います。
+     * Now that the original ignorableWhitespace has been called, calls the concrete method by different names. We will aggregate and then call them.
      * 
      * @param ch
-     *            XML文書の文字
+     *            Characters in XML documents
      * @param start
-     *            配列内の開始位置
+     *            Start position in the array
      * @param length
-     *            配列から読み取る文字数
+     *            The number of characters to read from the array
      */
     public final void ignorableWhitespace(char[] ch, int start, int length)
             throws SAXException {
@@ -1255,9 +1255,9 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
             ignorableWhitespaceBlancocalcparser(ch, start, length);
         } else if (currentElementOnStack.equals("value")) {
             ignorableWhitespaceValue(ch, start, length);
-        } else if (currentElementOnStack.equals("propertydata")) {//追加
+        } else if (currentElementOnStack.equals("propertydata")) {// added
             ignorableWhitespacePropertyData(ch, start, length);
-        } else if (currentElementOnStack.equals("columndata")) {//追加
+        } else if (currentElementOnStack.equals("columndata")) {// added
             ignorableWhitespaceColumnData(ch, start, length);
         } else if (currentElementOnStack.equals("valuemapping")) {
             ignorableWhitespaceValuemapping(ch, start, length);
@@ -1268,7 +1268,7 @@ public abstract class BlancoCalcTransformerDefHandler implements ContentHandler 
         }
     }
 
-    /** このメソッドを無視するためのメソッドです。 */
+    /** This method is used to ignore this method. */
     public void setDocumentLocator(Locator locator) {
     }
 

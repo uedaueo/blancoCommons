@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 繰り返し型のブロックを実装します。
+ * Implements a repeating type block.
  *
  * @author IGA Tosiki
  */
@@ -33,36 +33,36 @@ public class BlancoCalcParserTableBlock extends AbstractBlancoCalcParserBlock {
     private String blockRowName = "";
 
     /**
-     * タイトルをサーチする際に、タイトルの行数（通常は１行） の数を提供します。
+     * Provides the number of lines (usually 1) in the title when searching for a title.
      */
     private int waitForIteratorTitleSearchY = 1;
 
     /**
-     * 繰り返し型のブロックオブジェクトのコンストラクタです。
+     * A constructor for a repeating block object.
      *
      * @param name
-     *            ブロック名。
+     *            Block name.
      */
     public BlancoCalcParserTableBlock(String name) {
         setName(name);
     }
 
     /**
-     * 繰り返し型のブロックオブジェクトにカラムを追加します。
+     * Adds a column to a repeating block object.
      *
      * @param item
-     *            ブロックへと追加したいカラム。
+     *            The column you want to add to the block.
      */
     public void add(BlancoCalcParserTableColumn item) {
         list.add(item);
     }
 
     /**
-     * タイトル行をきっかけに、列アイテムを検索します。
+     * Searches for column items triggered by the title line.
      *
      * @param titleString
-     *            タイトル文字列。
-     * @return 発見された列アイテム。
+     *            Title string.
+     * @return Found column items.
      */
     public BlancoCalcParserTableColumn findByTitleString(String titleString) {
         final int listSize = list.size();
@@ -77,11 +77,11 @@ public class BlancoCalcParserTableBlock extends AbstractBlancoCalcParserBlock {
     }
 
     /**
-     * 列番号をきっかけに、列アイテムを検索します。
+     * Searches for column items triggered by the column number.
      *
      * @param pos
-     *            列の番号。
-     * @return 発見された列アイテム。
+     *            Column number.
+     * @return Found column items.
      */
     public BlancoCalcParserTableColumn findByColumnPosition(int pos) {
         final int listSize = list.size();
@@ -96,45 +96,45 @@ public class BlancoCalcParserTableBlock extends AbstractBlancoCalcParserBlock {
     }
 
     /**
-     * Ｙ方向の検索範囲を取得します。
+     * Gets the search range in the Y direction.
      *
-     * @return Ｙ方向の検索範囲。
+     * @return The search range in the Y direction.
      */
     public int getSearchRangeForTitleY() {
         return waitForIteratorTitleSearchY;
     }
 
     /**
-     * タイトル文字列からのＸ方向の検索範囲を取得します。
+     * Gets the search range in the X direction from the title string.
      *
      * @param arg
-     *            Ｘ方向の検索範囲。
+     *            The search range in the X direction.
      */
     public void setSearchRangeForTitleY(int arg) {
         waitForIteratorTitleSearchY = arg;
     }
 
     /**
-     * 列の名前を設定します。
+     * Sets the column name.
      *
      * @param arg
-     *            列の名前。
+     *            The column name.
      */
     public void setRowName(String arg) {
         blockRowName = arg;
     }
 
     /**
-     * 列の名前を取得します。
+     * Gets the column name.
      *
-     * @return 列の名前。
+     * @return The column name.
      */
     public String getRowName() {
         return blockRowName;
     }
 
     /**
-     * TableColumn の位置情報を全クリアします。
+     *  Clears all position information of TableColumn.
      */
     public void clearPositions() {
         for (BlancoCalcParserTableColumn item : list) {

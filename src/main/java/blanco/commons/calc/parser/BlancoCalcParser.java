@@ -54,29 +54,29 @@ import blanco.commons.calc.parser.block.BlancoCalcParserValueMapping;
 import blanco.commons.calc.parser.concretesax.BlancoCalcParserDefHandler;
 
 /**
- * Calcを読み取るためのSAX2パーサです。 <br>
- * 開始文字列とエンティティ名との関連づけなどを実現します。
+ * This is a SAX2 parser for reading Calc.<br>
+ * Enables the association of the start string with the entity name, etc.
  *
  * @author IGA Tosiki
  */
 public class BlancoCalcParser extends AbstractBlancoCalcParser {
     /**
-     * デバッグモードで動作しているかどうか。
+     * Whether the system is running in debug mode or not.
      */
     private static final boolean IS_DEBUG = false;
 
     /**
-     * 内部的に保持しているブロック
+     *  A block that is held internally.
      */
     private List<AbstractBlancoCalcParserBlock> listBlock = new ArrayList<AbstractBlancoCalcParserBlock>();
 
     /**
-     * カレントブロック
+     * Current block.
      */
     private AbstractBlancoCalcParserBlock currentBlock = null;
 
     /**
-     * キーマップの際のカレントアイテム
+     * Current item during keymap.
      */
     private BlancoCalcParserPropertyKey currentKeyMapItem = null;
 
@@ -91,16 +91,16 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
     private boolean isFirstIteratorRowItem = true;
 
     /**
-     * 現在は BlancoCalcParserの起動エントリポイントとなっています。<br>
-     * 例:
+     * It is currently the startup entry point for BlancoCalcTransformer.<br>
+     * Example:
      * <code>BlancoCalcParser ./meta/BlancoCalcParserDef.xml ./meta/blancoCsvTemplate.xls ./output.xml</code>
      *
      * @param args
-     *            0番目:設定ファイル 1番目:入力ファイル 2番目:出力ファイル
+     *            0th:configuration file 1st:input file 2nd:output xml file
      */
     public static final void main(final String[] args) {
         if (args.length < 3) {
-            System.out.println("usage: BlancoCalcParser 設定ファイル 入力ファイル 出力ファイル");
+            System.out.println("usage: BlancoCalcParser Configuration-file Input-file Output-file");
             return;
         }
 
@@ -146,20 +146,20 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * BlancoCalcParserのコンストラクタ。
+     * A constructor of BlancoCalcParser.
      */
     public BlancoCalcParser() {
     }
 
     /**
-     * 設定情報をもとにExcelファイルをXML化します。
+     * Converts the Excel file to XML based on the configuration information.
      *
      * @param inStreamDef
-     *            設定情報
+     *            Configuration information.
      * @param inStreamCalc
-     *            Excel入力ストリーム
+     *            Excel input stream.
      * @param outStreamXml
-     *            XML出力ストリーム
+     *            XML output stream.
      * @throws TransformerException
      */
     public void process(final InputStream inStreamDef,
@@ -177,10 +177,10 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * 指定の定義ファイルを読み込みます
+     * Loads the specified definition file.
      *
      * @param inStreamDef
-     *            入力ストリーム。このストリームは内部的にクローズしません。
+     *            Input stream, This stream is not closed internally.
      * @throws TransformerException
      */
     public void readDef(final InputStream inStreamDef)
@@ -188,27 +188,27 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
         SAXResult result = new SAXResult(new BlancoCalcParserDefHandler() {
 
             /**
-             * ブロックの抽象クラス
+             * An abstract class of the block.
              */
             private AbstractBlancoCalcParserBlock blockHeader = null;
 
             /**
-             * 開始文字列を記憶
+             * Stores a start string.
              */
             private List<java.lang.String> startStringList = new ArrayList<java.lang.String>();
 
             /**
-             * PropertyKey関連
+             * PropertyKey related.
              */
             private BlancoCalcParserPropertyKey propKey = null;
 
             /**
-             * Valueの配列を作成するためのもの
+             * To create an array of Value.
              */
             private List<java.lang.String> valueList = new ArrayList<java.lang.String>();
 
             /**
-             * ValuMapping関連
+             * ValuMapping related.
              */
             private List<BlancoCalcParserValueMapping> valueMappingList = new ArrayList<BlancoCalcParserValueMapping>();
 
@@ -217,7 +217,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
             private String result = null;
 
             /**
-             * TableColumn関連
+             * TableColumn related.
              */
             private BlancoCalcParserTableColumn tableColumn = null;
 
@@ -281,7 +281,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
             public void startElementPropertyblock(String uri, String localName,
                     String qName, String attrName, String attrWaitY)
                     throws SAXException {
-                // ブロックの新規作成。
+                // Creates a new block.
                 blockHeader = new BlancoCalcParserPropertyBlock(attrName);
                 blockHeader.setSearchRangeY(Integer.parseInt(attrWaitY));
 
@@ -299,7 +299,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                 valueMappingList.toArray(valuemappings);
                 valueMappingList.clear();
 
-                // ブロックの終了
+                // End of the block.
                 blockHeader.setStartString(startString);
                 blockHeader.setValueMapping(valuemappings);
             }
@@ -433,7 +433,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                     String attrTitleheight, String attrRowname)
                     throws SAXException {
 
-                // ブロックの新規作成。
+                // Creates a new block.
                 blockHeader = new BlancoCalcParserTableBlock(attrName);
                 blockHeader.setSearchRangeY(Integer.parseInt(attrWaitY));
                 ((BlancoCalcParserTableBlock) blockHeader)
@@ -455,7 +455,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                 valueMappingList.toArray(valuemappings);
                 valueMappingList.clear();
 
-                // ブロックの終了
+                // End of the block.
                 blockHeader.setStartString(startString);
                 blockHeader.setValueMapping(valuemappings);
             }
@@ -498,10 +498,10 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * ブロックを追加します。
+     * Adds a block.
      *
      * @param block
-     *            追加したいブロックオブジェクト。
+     *            The block object to be added.
      */
     public void add(final AbstractBlancoCalcParserBlock block) {
         listBlock.add(block);
@@ -509,7 +509,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
 
     protected void startSheet(String sheetName) throws SAXException {
         if (IS_DEBUG)
-            System.out.println("シート[" + sheetName + "]を処理...");
+            System.out.println("Processes the sheet [" + sheetName + "]...");
     }
 
     protected void endSheet(Sheet sheet) throws SAXException {
@@ -534,8 +534,8 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
         waitForValueX = -1;
 
         if (waitForIteratorTitleSearchY >= 0) {
-            // タイトル行サーチの場合には、ここに入る。
-            // 状態が何であれ、カウントダウンは実施します。
+            // In the case of a title row search, enters here.
+            // Whatever the state, the countdown will be performed.
             waitForIteratorTitleSearchY--;
         }
 
@@ -544,7 +544,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                 final BlancoCalcParserTableBlock blockLook = (BlancoCalcParserTableBlock) currentBlock;
                 if (blockLook.getRowName() != null
                         && blockLook.getRowName().length() > 0) {
-                    // ブロックの繰り返し項目にエンティティを追加
+                    // Adds entities to repeating items in a block.
                     getContentHandler().endElement("", blockLook.getRowName(),
                             blockLook.getRowName());
                 }
@@ -558,8 +558,8 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
             if (waitForValueY <= 0) {
                 if (currentBlock != null) {
                     if (IS_DEBUG)
-                        System.out.println("ブロック[" + currentBlock.getName()
-                                + "]を終了します.");
+                        System.out.println("Ends the block [" + currentBlock.getName()
+                                + "].");
                     getContentHandler().endElement("", currentBlock.getName(),
                             currentBlock.getName());
 
@@ -597,16 +597,16 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * セルがパースされた際に呼び出されます。
+     * Called when a cell is parsed.
      *
      * @param column
-     *            ここでは1オリジンで呼び出されます。
+     *            Called with 1 origin here.
      * @param row
-     *            ここでは1オリジンで呼び出されます。
+     *            Called with 1 origin here.
      * @param cellValue
-     *            セルの値。
+     *            Cell value.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     @SuppressWarnings("deprecation")
     protected void fireCell(final int column, final int row,
@@ -616,20 +616,20 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
             return;
         }
 
-        // 少なくとも実体を発見しました。
+        // At least we found the entity.
         isNoCellExistOnRow = false;
 
         if (currentBlock != null) {
             if (currentBlock.isEndString(cellValue)) {
-                // "業務"を発見したので業務ブロック解析に入ります。
+                // Now that we've found the "work", starts analyzing the working block.
                 if (IS_DEBUG)
-                    System.out.println("ブロック[" + currentBlock.getName()
-                            + "]の強制終了文字列(" + cellValue + ")を発見");
+                    System.out.println("Found the forced termination string (" + cellValue + ") of block [" + currentBlock.getName()
+                            + "].");
 
                 getContentHandler().endElement("", currentBlock.getName(),
                         currentBlock.getName());
 
-                // カレントブロックを破棄
+                // Discards the current block.
                 currentBlock = null;
 
             }
@@ -641,9 +641,9 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                     final String value = BlancoCalcParserValueMapping.mapping(
                             cellValue, currentBlock.getValueMapping());
                     if (IS_DEBUG)
-                        System.out.println("キー[" + currentKeyMapItem.getName()
-                                + "] = 値[" + value + "]");
-                    // ここで何かしらの記憶処理
+                        System.out.println("Key [" + currentKeyMapItem.getName()
+                                + "] = Value [" + value + "]");
+                    // Some kind of memory processing here.
                     saveNode(currentKeyMapItem.getName(), value);
                     return;
                 }
@@ -655,7 +655,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                     if (item == null) {
                         if (IS_DEBUG)
                             System.out
-                                    .println("該当する列(" + column + ")は発見できません.");
+                                    .println("The corresponding column (" + column + ") cannot be found.");
                         return;
                     }
 
@@ -663,7 +663,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                         isFirstIteratorRowItem = false;
                         if (blockLook.getRowName() != null
                                 && blockLook.getRowName().length() > 0) {
-                            // ブロックの繰り返し項目にエンティティを追加
+                            // Adds entities to repeating items in a block.
                             getContentHandler().startElement("",
                                     blockLook.getRowName(),
                                     blockLook.getRowName(),
@@ -671,11 +671,11 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                         }
                     }
 
-                    // ここで何かしらの記憶処理
+                    // Some kind of memory processing here.
                     final String value = BlancoCalcParserValueMapping.mapping(
                             cellValue, blockLook.getValueMapping());
                     if (IS_DEBUG)
-                        System.out.println("列[" + item.getName() + "] = 値["
+                        System.out.println("Column [" + item.getName() + "] = Value ["
                                 + value + "]");
                     saveNode(item.getName(), value);
                     return;
@@ -691,15 +691,15 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
             AbstractBlancoCalcParserBlock blockItem = (AbstractBlancoCalcParserBlock) listBlock
                     .get(index);
             if (blockItem.isStartString(cellValue)) {
-                // "業務"を発見したので業務ブロック解析に入ります。
+                // Now that we've found the "work", starts analyzing the working block.
                 if (IS_DEBUG)
-                    System.out.println("ブロック[" + blockItem.getName() + "]を発見");
+                    System.out.println("Found the block [" + blockItem.getName() + "].");
 
                 final AttributesImpl attrImpl = new AttributesImpl();
                 getContentHandler().startElement("", blockItem.getName(),
                         blockItem.getName(), attrImpl);
 
-                // カレントブロックを記憶
+                // Stores the current block.
                 currentBlock = blockItem;
                 waitForValueY = currentBlock.getSearchRangeY();
                 if (currentBlock instanceof BlancoCalcParserTableBlock) {
@@ -707,9 +707,8 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                     waitForIteratorTitleSearchY = block
                             .getSearchRangeForTitleY();
                     /*
-                     * Clear all saved column posions.
-                     * Otherwise, first sheet column postions are used
-                     * if multi sheets exists in a book.
+                     * Clears all saved column posions.
+                     * Otherwise, first sheet column postions are used if multi sheets exists in a book.
                      */
                     block.clearPositions();
                     if (IS_DEBUG) {
@@ -724,7 +723,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
         }
 
         if (currentBlock instanceof BlancoCalcParserPropertyBlock) {
-            // キーを探す処理を行います。
+            // Performs the process of searching for the key.
             final BlancoCalcParserPropertyKey item = ((BlancoCalcParserPropertyBlock) currentBlock)
                     .findByStartString(cellValue);
             if (item != null) {
@@ -734,28 +733,28 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
         } else if (currentBlock instanceof BlancoCalcParserTableBlock) {
             final BlancoCalcParserTableBlock block = (BlancoCalcParserTableBlock) currentBlock;
 
-            // タイトルを探す処理を行います
+            // Performs the process of searching for the title.
             final BlancoCalcParserTableColumn item = (block)
                     .findByTitleString(cellValue);
             if (item != null) {
-                // タイトル位置をサーチできました。
+                // Successfully searched for title position.
                 if (IS_DEBUG)
-                    System.out.println("列(" + column + ")はキー[" + cellValue
-                            + "]です");
+                    System.out.println("Column (" + column + ") is a key [" + cellValue
+                            + "].");
                 item.setColumnPosition(column);
             } else {
                 if (IS_DEBUG)
-                    System.out.println("列(" + column + ")のキー[" + cellValue
-                            + "]は登録されたものの中に見つかりません.");
+                    System.out.println("The key [" + cellValue
+                            + "] of column (" + column + ") is not found among the registered ones.");
             }
         }
     }
 
     /**
-     * パースを行います。
+     * Performs parsing.
      *
      * @param inputSource
-     *            解析対象となる入力ソース。
+     *            Input source to be parsed.
      * @see org.xml.sax.XMLReader#parse(org.xml.sax.InputSource)
      */
     public final void parse(final InputSource inputSource) throws IOException,
@@ -768,31 +767,31 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
         InputStream inStream = null;
         try {
             if (inputSource.getByteStream() != null) {
-                // OKです。このまま処理を進めます。
+                // OK. We will continue with the process.
             } else if (inputSource.getSystemId() != null
                     && inputSource.getSystemId().length() > 0) {
                 inStream = new FileInputStream(inputSource.getSystemId());
                 inputSource.setByteStream(inStream);
             } else {
-                throw new IOException("指定されたInputSourceは処理できません.");
+                throw new IOException("The specified InputSource cannot be processed.");
             }
             workbook = WorkbookFactory.create(inputSource.getByteStream());
 
-            // ここから本当のパースが始まります。
+            // This is where the actual parsing begins.
             parseWorkbook(workbook);
         } catch (IOException e) {
             e.printStackTrace();
-            throw new IOException("予期せぬ例外が発生しました.: " + e.toString());
+            throw new IOException("An unexpected exception has occurred: " + e.toString());
 //        } catch (InvalidFormatException e) {
 //            e.printStackTrace();
-//            throw new IOException("予期せぬ例外が発生しました.: " + e.toString());
+//            throw new IOException("An unexpected exception has occurred: " + e.toString());
         } finally {
             if (workbook != null) {
                 workbook.close();
             }
 
-            // InputSourceのクローズは外部で行われます。
-            // この中では 明示的に開いたストリームのみ処理します。
+            // The InputSource is closed externally.
+            // Only explicitly opened streams will be processed here.
             if (inStream != null) {
                 inStream.close();
             }
@@ -800,15 +799,15 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
     }
 
     /**
-     * シートをパースします。
+     * Parses a sheet.
      *
      * @param sheet
-     *            シートオブジェクト。
+     *            A sheet object.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     protected final void parseSheet(final Sheet sheet) throws SAXException {
-        // シートのエレメントは上位クラスで処理
+        // Sheet elements are handled by the upper class.
         AttributesImpl attrImpl = new AttributesImpl();
         attrImpl.addAttribute("", "name", "name", "CDATA", sheet.getSheetName());
         getContentHandler().startElement("",
@@ -817,7 +816,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
 
         startSheet(sheet.getSheetName());
 
-        //getLastRowNum()は、0から数えるので +1する。
+        // getLastRowNum() counts from 0, so it should be +1.
         int maxRows = sheet.getLastRowNum() + 1;
 
         for (int row = 0; row < maxRows; row++) {
@@ -829,14 +828,12 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                     startColumn(column + 1);
 //                    System.out.println("### ROW = " + row + ", COL = " + column);
                     Cell cell = line.getCell(column);
-                    // コンテンツはtrim()せずに、そのままわたします。
+                    // The content will be delivered without trim().
                     /*
-                     * apache poi 4.1.2 (xmlbeans 3.1.0) 対応
-                     * セルに数式が入っていた場合に、評価に失敗して
-                     * javax.xml.transform.TransformerException
-                     * を投げてくる場合があります。
+                     * apache poi 4.1.2 (xmlbeans 3.1.0) Coping
+                     * If a cell contains a formula, it may fail to evaluate and throw a javax.xml.transform.TransformerException.
                      *
-                     * 数式を書き直す事で改善する場合がありますので、問題の箇所を可能な限りここで通知します。
+                     * Rewriting the formula may help, so notifies here of the problem whenever possible.
                      * by tueda, 2020/10/06
                      */
                     String value = "";
@@ -845,7 +842,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
                     } catch (RuntimeException ex) {
                         System.err.println("BlancoCalcParser:  RuntimeException occurs @(" + (row + 1) +", " + (column + 1) + ") of sheet " + sheet.getSheetName());
                         ex.printStackTrace();
-                        // 処理の続行は諦める
+                        // Gives up on continuing the process.
                         throw ex;
                     }
                     fireCell(column + 1, row + 1, value);
@@ -857,7 +854,7 @@ public class BlancoCalcParser extends AbstractBlancoCalcParser {
 
         endSheet(sheet);
 
-        // シートのエレメントは上位クラスで処理
+        // Sheet elements are handled by the upper class.
         getContentHandler().endElement("",
                 (String) getProperty(URI_PROPERTY_NAME_SHEET),
                 (String) getProperty(URI_PROPERTY_NAME_SHEET));

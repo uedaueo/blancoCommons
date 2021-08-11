@@ -48,14 +48,14 @@ import org.xml.sax.helpers.AttributesImpl;
 import blanco.commons.parser.ContentHandlerStream;
 
 /**
- * Calcを読み取るためのSAX2パーサです。 <br>
- * 表計算ファイル読み取りの際の汎用的で抽象的なSAX2ハンドラを提供します。
+ * This is a SAX2 parser for reading Calc.<br>
+ * Provides a generic and abstract SAX2 handler for reading spreadsheet files.
  *
  * @author IGA Tosiki
  */
 public abstract class AbstractBlancoCalcParser implements XMLReader {
     /**
-     * コンテンツハンドラを記憶します。
+     * Stores the content handler.
      */
     private ContentHandler contentHandler = null;
 
@@ -70,10 +70,10 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     private String _propertyNameSheet = "sheet";
 
     /**
-     * フィーチャーを取得します。
+     * Gets the feature.
      *
      * @param arg0
-     *            フィーチャー。
+     *            The feature.
      * @see org.xml.sax.XMLReader#getFeature(java.lang.String)
      */
     public final boolean getFeature(final String arg0)
@@ -82,12 +82,12 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * フィーチャーを設定します。
+     * Sets the feature.
      *
      * @param name
-     *            フィーチャー名。
+     *            Feature name.
      * @param value
-     *            フィーチャーの値。
+     *            Feature value.
      * @see org.xml.sax.XMLReader#setFeature(java.lang.String, boolean)
      */
     public final void setFeature(final String name, boolean value)
@@ -95,7 +95,7 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * プロパティを取得します。
+     * Gets the property.
      */
     public final Object getProperty(final String name)
             throws SAXNotRecognizedException, SAXNotSupportedException {
@@ -105,12 +105,12 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
         } else if (name.equals(URI_PROPERTY_NAME_SHEET)) {
             return _propertyNameSheet;
         } else {
-            throw new SAXNotRecognizedException("この名称はハンドリングできません." + name);
+            throw new SAXNotRecognizedException("This name cannot be handled." + name);
         }
     }
 
     /**
-     * プロパティを設定します。
+     * Sets the property.
      */
     public final void setProperty(final String name, final Object value)
             throws SAXNotRecognizedException, SAXNotSupportedException {
@@ -119,24 +119,24 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
         } else if (name.equals(URI_PROPERTY_NAME_SHEET)) {
             _propertyNameSheet = (String) value;
         } else {
-            throw new SAXNotRecognizedException("この名称はハンドリングできません." + name);
+            throw new SAXNotRecognizedException("This name cannot be handled." + name);
         }
     }
 
     /**
-     * エンティティリゾルバを設定します。
+     * Sets the entity resolver.
      *
      * @param arg0
-     *            エンティティリゾルバのオブジェクト。
+     *            An object of entity resolver.
      * @see org.xml.sax.XMLReader#setEntityResolver(org.xml.sax.EntityResolver)
      */
     public final void setEntityResolver(final EntityResolver arg0) {
     }
 
     /**
-     * エンティティリゾルバを取得します。
+     * Gets the entity resolver.
      *
-     * @return エンティティリゾルバのオブジェクト。
+     * @return An object of entity resolver.
      * @see org.xml.sax.XMLReader#getEntityResolver()
      */
     public final EntityResolver getEntityResolver() {
@@ -144,19 +144,19 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * DTDハンドラを設定します。
+     * Sets the DTD handler.
      *
      * @param arg0
-     *            DTDハンドラのオブジェクト。
+     *            An object of DTD handler.
      * @see org.xml.sax.XMLReader#setDTDHandler(org.xml.sax.DTDHandler)
      */
     public final void setDTDHandler(final DTDHandler arg0) {
     }
 
     /**
-     * DTDハンドラのオブジェクトを取得します。
+     * Gets the DTD handler.
      *
-     * @return DTDハンドラのオブジェクト。
+     * @return An object of DTD handler.
      * @see org.xml.sax.XMLReader#getDTDHandler()
      */
     public final DTDHandler getDTDHandler() {
@@ -164,7 +164,7 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * コンテンツハンドラをセットします。
+     * Sets the content handler.
      */
     public final void setContentHandler(ContentHandler arg0) {
         contentHandler = arg0;
@@ -174,7 +174,7 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * コンテンツハンドラを取得します。
+     * Gets the content handler.
      */
     public final ContentHandler getContentHandler() {
         if (chainedContentHandler == null) {
@@ -189,19 +189,19 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * エラーハンドラーを設定します。
+     * Sets the error handler.
      *
      * @param arg0
-     *            エラーハンドラーオブジェクト。
+     *            An object of the error handler.
      * @see org.xml.sax.XMLReader#setErrorHandler(org.xml.sax.ErrorHandler)
      */
     public final void setErrorHandler(ErrorHandler arg0) {
     }
 
     /**
-     * エラーハンドラーを取得します。
+     * Gets the error handler.
      *
-     * @return エラーハンドラーオブジェクト。
+     * @return An object of the error handler.
      * @see org.xml.sax.XMLReader#getErrorHandler()
      */
     public final ErrorHandler getErrorHandler() {
@@ -211,12 +211,12 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
 
 
     /**
-     * 与えられたファイルをパースします。
+     * Parses the given file.
      *
-     * 基本的には inputSource版のパースを推奨します。
+     * Basically, we recommend parsing the inputSource version.
      *
      * @param arg0
-     *            ファイルのパス。
+     *            Path of the file.
      */
     public final void parse(final String arg0) throws IOException, SAXException {
         InputSource inputSource = new InputSource(arg0);
@@ -225,12 +225,12 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * ワークブックをパースします
+     * Parses the workbook.
      *
      * @param workbook
-     *            ワークブック
+     *            The workbook.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     protected void parseWorkbook(final Workbook workbook) throws SAXException {
         getContentHandler().startDocument();
@@ -253,21 +253,21 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
 
     public static String getCellValue(Cell cell) {
         // 2016.01.20 j.amano
-        // 今回のjxl to poi においての仕様
+        // Specification in this jxl to poi.
         //------------------------
-        //セルの書式:\-1,000
-        //jxl:($1,000)←$になってしまっている
+        //cell format:\-1,000
+        //jxl:($1,000)←It has become $.
         //poi:-1000
         //------------------------
-        //セルの書式:2016/1/20
+        //cell format:2016/1/20
         //jxl:0020, 1月 20, 2016
         //poi:2016/01/20 00:00:00
         //------------------------
-        //セルの書式:#REF!←エラーの場合
+        //cell format:#REF!←In case of error
         //jxl:#REF!
         //poi:#REF!
         //------------------------
-        //セルの書式:▲1,000
+        //cell format:▲1,000
         //jxl:"▲ "1,000
         //poi:-1000
         //------------------------
@@ -281,16 +281,16 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
                 case BOOLEAN:
                     return String.valueOf(cell.getBooleanCellValue());
                 case NUMERIC:
-                    // 日付・整数・少数の判別を行う
+                    // Determines date, integer, and decimal.
                     if (DateUtil.isCellDateFormatted(cell)) {
-                        // 日付型として値を取得
+                        // Gets a value as a date type
                         Date dt =cell.getDateCellValue();
-                        // 変換後の日付文字列の書式を指定
+                        // Specifies the format of the converted date string.
                         DateFormat df = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
                         String sDate = df.format(dt);
                         return sDate;
                     }
-                    // 整数の場合、.0を除去
+                    // For integers, removes ".0".
                     DecimalFormat format = new DecimalFormat("0.#");
                     return format.format(cell.getNumericCellValue());
                 case FORMULA:
@@ -311,22 +311,22 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * シートが開始される際に呼び出されます。
+     * Called when the sheet is started.
      *
      * @param sheetName
-     *            シート名。
+     *            Sheet name.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     protected abstract void startSheet(String sheetName) throws SAXException;
 
     /**
-     * シートが終了される際に呼び出されます。
+     * Called when the sheet is ended.
      *
      * @param sheet
-     *            シートオブジェクト。
+     *            A sheet object.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     protected abstract void endSheet(final Sheet sheet) throws SAXException;
 
@@ -339,7 +339,7 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     protected abstract void endColumn(int column) throws SAXException;
 
     /**
-     * セルがある際に呼び出されます。
+     * Called when a cell exists.
      *
      * @param column
      * @param row
@@ -350,13 +350,13 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
             throws SAXException;
 
     /**
-     * Transformerを取得します。
+     * Gets the Transformer.
      *
-     * @return トランスフォーまーオブジェクト。
+     * @return A transformer object.
      * @throws TransformerFactoryConfigurationError
-     *             トランスフォーマーファクトリーのコンフィグレーションの例外が発生した場合。
+     *             If a transformer factory configuration exception occurs.
      * @throws TransformerConfigurationException
-     *             トランスフォーマーコンフィグレーションの例外が発生した場合。
+     *             If a transformer configuration exception occurs.
      */
     public static final Transformer getTransformer()
             throws TransformerFactoryConfigurationError,
@@ -370,14 +370,14 @@ public abstract class AbstractBlancoCalcParser implements XMLReader {
     }
 
     /**
-     * ノードを保存します。
+     * Saves the node.
      *
      * @param key
-     *            キー。
+     *            Key.
      * @param value
-     *            値。
+     *            Value.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     protected void saveNode(final String key, final String value)
             throws SAXException {

@@ -35,26 +35,26 @@ import org.xml.sax.helpers.AttributesImpl;
 ;
 
 /**
- * BlancoCalcParserDefSerializer具象化SAXクラス<br>
- * SAXを利用したXML書き出しをラッピングするクラスです。<br>
- * このクラスは解析用XMLファイルを入力として具象化SAXクラスとして生成されました。<br>
- * このソースコードはblancoIgにより機械的に自動生成されています。 このクラスは implements ContentHandler は行いません。<br>
- * 典型的な利用方法は下記のようになります。<br>
+ * BlancoCalcParserDefSerializer SAX class for embodiment.<br>
+ * This is a class for wrapping XML export using SAX.<br>
+ * This class was generated as a SAX class for embodiment with an XML file for analysis as input.<br>
+ * This source code is auto-generated mechanically by blancoIg. This class does not implements ContentHandler.<br>
+ * A typical usage is as follows.<br>
  * 
  * <pre>
  * BlancoCalcParserDefSerializer serializer = new BlancoCalcParserDefSerializer(
  *         outStream);
  * serializer.startDocument();
  * serializer.startElementXXXX();
- * serializer.characters(&quot;発生させたい文字列&quot;);
+ * serializer.characters(&quot;The string you want to generate&quot;);
  * serializer.endElementXXXX();
  * serializer.endDocument();
  * </pre>
  */
 public class BlancoCalcParserDefSerializer {
     /**
-     * 内部的に利用する出力用SAXハンドラ<br>
-     * 連結先のストリームは外部でcloseされる必要があります。
+     * SAX handler for output to be used internally<br>
+     * The stream to be concatenated needs to be closed externally.
      */
     private TransformerHandler _saxHandler;
 
@@ -75,56 +75,56 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * startDocumentを発生させます。
+     * Causes a startDocument to be generated.
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void startDocument() throws SAXException {
         _saxHandler.startDocument();
     }
 
     /**
-     * endDocumentを発生させます。
+     * Causes endDocument to be generated.
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void endDocument() throws SAXException {
         _saxHandler.endDocument();
     }
 
-    /** startPrefixMappingを発生させます。 */
+    /** startPrefixMapping to be generated. */
     public void startPrefixMapping(String prefix, String uri)
             throws SAXException {
         _saxHandler.startPrefixMapping(prefix, uri);
     }
 
     /**
-     * endPrefixMappingを発生させます。
+     * endPrefixMapping to be generated.
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void endPrefixMapping(String prefix) throws SAXException {
         _saxHandler.endPrefixMapping(prefix);
     }
 
     /**
-     * setDocumentLocatorを発生させます。。
-     * 
+     * setDocumentLocator to be generated.
+     *
      * @param locator
-     *            ロケータ
+     *            A locator
      */
     public void setDocumentLocator(Locator locator) {
         _saxHandler.setDocumentLocator(locator);
     }
 
     /**
-     * processingInstructionを発生させます。
+     * processingInstruction to be generated.
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void processingInstruction(String target, String data)
             throws SAXException {
@@ -132,27 +132,27 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * skippedEntityを発生させます。
+     * skippedEntity to be generated.
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void skippedEntity(String name) throws SAXException {
         _saxHandler.skippedEntity(name);
     }
 
     /**
-     * charactersメソッドを呼び出します。<br>
+     * Calls characters method.<br>
      * 
      * @param ch
-     *            出力したい文字列
+     *            The string you want to output
      * @param start
-     *            開始位置
+     *            Start position
      * @param length
-     *            文字列の長さ
+     *            Length of the string
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void characters(char[] ch, int start, int length)
             throws SAXException {
@@ -160,14 +160,14 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * charactersメソッドを呼び出します。<br>
-     * ※簡易化のために 引数を java.lang.String化したものです。
+     * Calls characters method.<br>
+     * Note: For simplicity, the arguments have been converted to java.lang.
      * 
      * @param data
-     *            出力したい文字列
+     *            The string you want to output
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void characters(String data) throws SAXException {
         final char[] chars = data.toCharArray();
@@ -175,10 +175,10 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * ignorableWhitespaceを発生させます。
+     * ignorableWhitespace to be generated.
      * 
      * @throws SAXException
-     *             SAX関連の例外が発生した場合。
+     *             If a SAX-related exception occurs.
      */
     public void ignorableWhitespace(char[] ch, int start, int length)
             throws SAXException {
@@ -186,14 +186,14 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[blanco]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [blanco]<br>
-     * 接頭辞付きの修飾名[blanco]<br>
+     * Calls startElement as the qualified name with prefix [blanco].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [blanco]<br>
+     * Qualified name with prefix [blanco]<br>
      * 
      * @param attrVersion
-     *            アトリビュート[version]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [version]. If you do not want to set the attribute, set it to null.
      */
     public void startElementBlanco(String attrVersion) throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -205,25 +205,25 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[blanco]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [blanco]<br>
-     * 接頭辞付きの修飾名[blanco]<br>
+     * Calls endElement as the qualified name with prefix [blanco].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [blanco]<br>
+     * Qualified name with prefix [blanco]<br>
      */
     public void endElementBlanco() throws SAXException {
         _saxHandler.endElement("", "blanco", "blanco");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[target]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [target]<br>
-     * 接頭辞付きの修飾名[target]<br>
+     * Calls startElement as the qualified name with prefix [target].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [target]<br>
+     * Qualified name with prefix [target]<br>
      * 
      * @param attrName
-     *            アトリビュート[name]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [name]. If you do not want to set the attribute, set it to null.
      */
     public void startElementTarget(String attrName) throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -234,25 +234,25 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[target]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [target]<br>
-     * 接頭辞付きの修飾名[target]<br>
+     * Calls endElement as the qualified name with prefix [target].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [target]<br>
+     * Qualified name with prefix [target]<br>
      */
     public void endElementTarget() throws SAXException {
         _saxHandler.endElement("", "target", "target");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[blancocalcparser]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [blancocalcparser]<br>
-     * 接頭辞付きの修飾名[blancocalcparser]<br>
+     * Calls startElement as the qualified name with prefix [blancocalcparser].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [blancocalcparser]<br>
+     * Qualified name with prefix [blancocalcparser]<br>
      * 
      * @param attrName
-     *            アトリビュート[name]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [name]. If you do not want to set the attribute, set it to null.
      */
     public void startElementBlancocalcparser(String attrName)
             throws SAXException {
@@ -265,27 +265,27 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[blancocalcparser]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [blancocalcparser]<br>
-     * 接頭辞付きの修飾名[blancocalcparser]<br>
+     * Calls endElement as the qualified name with prefix [blancocalcparser].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [blancocalcparser]<br>
+     * Qualified name with prefix [blancocalcparser]<br>
      */
     public void endElementBlancocalcparser() throws SAXException {
         _saxHandler.endElement("", "blancocalcparser", "blancocalcparser");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[propertyblock]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [propertyblock]<br>
-     * 接頭辞付きの修飾名[propertyblock]<br>
+     * Calls startElement as the qualified name with prefix [propertyblock].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [propertyblock]<br>
+     * Qualified name with prefix [propertyblock]<br>
      * 
      * @param attrName
-     *            アトリビュート[name]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [name]. If you do not want to set the attribute, set it to null.
      * @param attrWaitY
-     *            アトリビュート[waitY]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [waitY]. If you do not want to set the attribute, set it to null.
      */
     public void startElementPropertyblock(String attrName, String attrWaitY)
             throws SAXException {
@@ -301,22 +301,22 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[propertyblock]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [propertyblock]<br>
-     * 接頭辞付きの修飾名[propertyblock]<br>
+     * Calls endElement as the qualified name with prefix [propertyblock].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [propertyblock]<br>
+     * Qualified name with prefix [propertyblock]<br>
      */
     public void endElementPropertyblock() throws SAXException {
         _saxHandler.endElement("", "propertyblock", "propertyblock");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[startstring]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [startstring]<br>
-     * 接頭辞付きの修飾名[startstring]<br>
+     * Calls startElement as the qualified name with prefix [startstring].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [startstring]<br>
+     * Qualified name with prefix [startstring]<br>
      */
     public void startElementStartstring() throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -324,27 +324,27 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[startstring]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [startstring]<br>
-     * 接頭辞付きの修飾名[startstring]<br>
+     * Calls endElement as the qualified name with prefix [startstring].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [startstring]<br>
+     * Qualified name with prefix [startstring]<br>
      */
     public void endElementStartstring() throws SAXException {
         _saxHandler.endElement("", "startstring", "startstring");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[propertykey]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [propertykey]<br>
-     * 接頭辞付きの修飾名[propertykey]<br>
+     * Calls startElement as the qualified name with prefix [propertykey].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [propertykey]<br>
+     * Qualified name with prefix [propertykey]<br>
      * 
      * @param attrName
-     *            アトリビュート[name]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [name]. If you do not want to set the attribute, set it to null.
      * @param attrWaitX
-     *            アトリビュート[waitX]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [waitX]. If you do not want to set the attribute, set it to null.
      */
     public void startElementPropertykey(String attrName, String attrWaitX)
             throws SAXException {
@@ -359,22 +359,22 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[propertykey]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [propertykey]<br>
-     * 接頭辞付きの修飾名[propertykey]<br>
+     * Calls endElement as the qualified name with prefix [propertykey].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [propertykey]<br>
+     * Qualified name with prefix [propertykey]<br>
      */
     public void endElementPropertykey() throws SAXException {
         _saxHandler.endElement("", "propertykey", "propertykey");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[value]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [value]<br>
-     * 接頭辞付きの修飾名[value]<br>
+     * Calls startElement as the qualified name with prefix [value].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [value]<br>
+     * Qualified name with prefix [value]<br>
      */
     public void startElementValue() throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -382,22 +382,22 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[value]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [value]<br>
-     * 接頭辞付きの修飾名[value]<br>
+     * Calls endElement as the qualified name with prefix [value].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [value]<br>
+     * Qualified name with prefix [value]<br>
      */
     public void endElementValue() throws SAXException {
         _saxHandler.endElement("", "value", "value");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[valuemapping]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [valuemapping]<br>
-     * 接頭辞付きの修飾名[valuemapping]<br>
+     * Calls startElement as the qualified name with prefix [valuemapping].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [valuemapping]<br>
+     * Qualified name with prefix [valuemapping]<br>
      */
     public void startElementValuemapping() throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -406,22 +406,22 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[valuemapping]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [valuemapping]<br>
-     * 接頭辞付きの修飾名[valuemapping]<br>
+     * Calls endElement as the qualified name with prefix [valuemapping].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [valuemapping]<br>
+     * Qualified name with prefix [valuemapping]<br>
      */
     public void endElementValuemapping() throws SAXException {
         _saxHandler.endElement("", "valuemapping", "valuemapping");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[result]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [result]<br>
-     * 接頭辞付きの修飾名[result]<br>
+     * Calls startElement as the qualified name with prefix [result].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [result]<br>
+     * Qualified name with prefix [result]<br>
      */
     public void startElementResult() throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -429,22 +429,22 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[result]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [result]<br>
-     * 接頭辞付きの修飾名[result]<br>
+     * Calls endElement as the qualified name with prefix [result].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [result]<br>
+     * Qualified name with prefix [result]<br>
      */
     public void endElementResult() throws SAXException {
         _saxHandler.endElement("", "result", "result");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[source]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [source]<br>
-     * 接頭辞付きの修飾名[source]<br>
+     * Calls startElement as the qualified name with prefix [source].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [source]<br>
+     * Qualified name with prefix [source]<br>
      */
     public void startElementSource() throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -452,32 +452,31 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[source]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [source]<br>
-     * 接頭辞付きの修飾名[source]<br>
+     * Calls endElement as the qualified name with prefix [source].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [source]<br>
+     * Qualified name with prefix [source]<br>
      */
     public void endElementSource() throws SAXException {
         _saxHandler.endElement("", "source", "source");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[tableblock]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [tableblock]<br>
-     * 接頭辞付きの修飾名[tableblock]<br>
+     * Calls startElement as the qualified name with prefix [tableblock].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [tableblock]<br>
+     * Qualified name with prefix [tableblock]<br>
      * 
      * @param attrName
-     *            アトリビュート[name]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [name]. If you do not want to set the attribute, set it to null.
      * @param attrWaitY
-     *            アトリビュート[waitY]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [waitY]. If you do not want to set the attribute, set it to null.
      * @param attrTitleheight
-     *            アトリビュート[titleheight]の値を渡します。アトリビュートをセットしたくない場合には
-     *            nullをセットしてください。
+     *            Passes the value of attribute [titleheight]. If you do not want to set the attribute, set it to null.
      * @param attrRowname
-     *            アトリビュート[rowname]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [rowname]. If you do not want to set the attribute, set it to null.
      */
     public void startElementTableblock(String attrName, String attrWaitY,
             String attrTitleheight, String attrRowname) throws SAXException {
@@ -500,25 +499,25 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[tableblock]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [tableblock]<br>
-     * 接頭辞付きの修飾名[tableblock]<br>
+     * Calls endElement as the qualified name with prefix [tableblock].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [tableblock]<br>
+     * Qualified name with prefix [tableblock]<br>
      */
     public void endElementTableblock() throws SAXException {
         _saxHandler.endElement("", "tableblock", "tableblock");
     }
 
     /**
-     * startElementを接頭辞付きの修飾名[tablecolumn]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [tablecolumn]<br>
-     * 接頭辞付きの修飾名[tablecolumn]<br>
+     * Calls startElement as the qualified name with prefix [tablecolumn].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [tablecolumn]<br>
+     * Qualified name with prefix [tablecolumn]<br>
      * 
      * @param attrName
-     *            アトリビュート[name]の値を渡します。アトリビュートをセットしたくない場合には nullをセットしてください。
+     *            Passes the value of attribute [name]. If you do not want to set the attribute, set it to null.
      */
     public void startElementTablecolumn(String attrName) throws SAXException {
         AttributesImpl attributes = new AttributesImpl();
@@ -529,11 +528,11 @@ public class BlancoCalcParserDefSerializer {
     }
 
     /**
-     * endElementを接頭辞付きの修飾名[tablecolumn]として呼び出します。<br>
-     * ※基本的な情報はメソッド実装に含まれるので引数からは除かれています。<br>
-     * 名前空間URI []<br>
-     * ローカル名 [tablecolumn]<br>
-     * 接頭辞付きの修飾名[tablecolumn]<br>
+     * Calls endElement as the qualified name with prefix [tablecolumn].<br>
+     * Note: The basic information is included in the method implementation, so it is excluded from the arguments.<br>
+     * Namespace URI []<br>
+     * Local name [tablecolumn]<br>
+     * Qualified name with prefix [tablecolumn]<br>
      */
     public void endElementTablecolumn() throws SAXException {
         _saxHandler.endElement("", "tablecolumn", "tablecolumn");

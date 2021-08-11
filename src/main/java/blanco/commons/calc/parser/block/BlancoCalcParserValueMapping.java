@@ -20,7 +20,7 @@
 package blanco.commons.calc.parser.block;
 
 /**
- * 表示用の値と実際の値とをマッピングします。
+ * Maps the value for display to the actual value.
  * 
  * @author IGA Tosiki
  */
@@ -48,11 +48,11 @@ public class BlancoCalcParserValueMapping {
     }
 
     /**
-     * 文字列マッピングを行います。マッピングが失敗した場合にはnullを戻します。
+     * Performs string mapping. If the mapping fails, returns null.
      * 
      * @param value
-     *            入力値。
-     * @return マッピングにヒットしたら変換後の値を戻します。マッピングにヒットしなかった場合には入力値をそのまま戻します。
+     *            Input value.
+     * @return If the mapping successed, the converted value will be returned. If not, the input value is returned as is.
      */
     private String mapping(final String value) {
         if (source == null) {
@@ -69,13 +69,13 @@ public class BlancoCalcParserValueMapping {
     }
 
     /**
-     * 値のマッピングを行います。マッピングできなかった場合には 入力値をそのまま戻します。
+     * Performs value mapping. If the mapping fails, returns input value as is.
      * 
      * @param value
-     *            マッピングのマッチングを行いたい入力値。
+     *            The input value for which you want to perform mapping matching.
      * @param mappings
-     *            マッピング表。
-     * @return マッピング後の値。マッピングが行われなかった場合には入力値そのもの。
+     *            Mapping table.
+     * @return The value after mapping. If no mapping was done, the input value as is.
      */
     public static final String mapping(final String value,
             final BlancoCalcParserValueMapping[] mappings) {

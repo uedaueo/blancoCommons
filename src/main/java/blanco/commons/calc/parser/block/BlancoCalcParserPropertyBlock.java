@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * キーマップのブロックを実装します。
+ * Implements the keymap block.
  * 
  * @author IGA Tosiki
  */
@@ -33,31 +33,31 @@ public class BlancoCalcParserPropertyBlock extends
     private List<BlancoCalcParserPropertyKey> list = new ArrayList<BlancoCalcParserPropertyKey>();
 
     /**
-     * プロパティブロックのコンストラクタ。
+     * A constructor for a property lock.
      * 
      * @param name
-     *            ブロック名。
+     *            Block name.
      */
     public BlancoCalcParserPropertyBlock(String name) {
         setName(name);
     }
 
     /**
-     * プロパティブロックにプロパティキーを追加します。
+     * Adds a property key to the property block.
      * 
      * @param item
-     *            プロパティキーオブジェクト。
+     *            A property key object.
      */
     public void add(BlancoCalcParserPropertyKey item) {
         list.add(item);
     }
 
     /**
-     * 開始文字列をきっかけに列アイテムを検索します。
+     * Searches for column items triggered by the start string.
      * 
      * @param startString
-     *            開始文字列。
-     * @return 検索されたプロパティキーオブジェクト。
+     *            The start string.
+     * @return The property key object that was searched for.
      */
     public BlancoCalcParserPropertyKey findByStartString(String startString) {
         final int listSize = list.size();

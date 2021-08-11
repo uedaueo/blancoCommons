@@ -20,7 +20,7 @@
 package blanco.commons.calc.parser.block;
 
 /**
- * テーブル列を表現します。
+ * Represents a table column.
  * 
  * @author IGA Tosiki
  */
@@ -33,22 +33,22 @@ public class BlancoCalcParserTableColumn {
     private int columnPosition = -1;
 
     /**
-     * テーブルのカラムオブジェクトのコンストラクタ。
+     * A constructor for a table column object.
      * 
      * @param name
-     *            カラム名。
+     *            The column name.
      */
     public BlancoCalcParserTableColumn(final String name) {
         this._columnName = name;
     }
 
     /**
-     * テーブルの絡むオブジェクトのコンストラクタ。
+     * A constructor for an object related with the table.
      * 
      * @param name
-     *            カラム名。
+     *            The column name.
      * @param columnString
-     *            カラム文字列の配列。
+     *            An array of the column strings.
      */
     public BlancoCalcParserTableColumn(final String name,
             final String[] columnString) {
@@ -57,40 +57,40 @@ public class BlancoCalcParserTableColumn {
     }
 
     /**
-     * 列の名前を取得します。
+     * Gets the column name.
      * 
-     * @return 列の名前。
+     * @return The column name.
      */
     public String getName() {
         return _columnName;
     }
 
     /**
-     * 列の名前を設定します。
+     * Sets the column name.
      * 
      * @param arg
-     *            列の名前。
+     *            The column name.
      */
     public void setName(final String arg) {
         _columnName = arg;
     }
 
     /**
-     * カラム文字列を記憶します。
+     * Saves the column strings.
      * 
      * @param arg
-     *            カラム文字列の配列。
+     *            An array of the column strings.
      */
     public void setColumnString(final String[] arg) {
         _columnString = arg;
     }
 
     /**
-     * 開始文字列にヒットするかどうか調査します。
+     * Checks the string matches the start string.
      * 
      * @param arg
-     *            開始文字列。
-     * @return ヒットしたかどうか。
+     *            A string to be checked.
+     * @return Whether or not the string matches the start string.
      */
     public boolean isStartString(String arg) {
         final int columnStringLength = _columnString.length;
@@ -103,19 +103,19 @@ public class BlancoCalcParserTableColumn {
     }
 
     /**
-     * 列のカラム番号を取得します。
+     * Gets the column number.
      * 
-     * @return 列のカラム番号。
+     * @return The column number.
      */
     public int getColumnPosition() {
         return columnPosition;
     }
 
     /**
-     * 列のカラム番号を記憶します。
+     * Saves the column number.
      * 
      * @param arg
-     *            列のカラム番号。
+     *            The column number.
      */
     public void setColumnPosition(int arg) {
         columnPosition = arg;

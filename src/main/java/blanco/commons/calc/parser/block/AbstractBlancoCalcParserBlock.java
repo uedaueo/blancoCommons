@@ -20,48 +20,48 @@
 package blanco.commons.calc.parser.block;
 
 /**
- * 抽象的なブロックを表現します。
+ * Represents an abstract block.
  * 
  * @author IGA Tosiki
  */
 public abstract class AbstractBlancoCalcParserBlock {
 
     /**
-     * Y方向の我慢する回数 (除くタイトル行のカウント処理)
+     * Number of times to hold back in the Y direction (Counts of title lines that will be excluded).
      */
     private int waitForValueY = 1;
 
     /**
-     * ブロックの開始文字列群
+     * Block start strings
      */
     private String[] startString = null;
 
     /**
-     * ブロックの終了文字列群
+     * Block end strings
      */
     private String[] endString = null;
 
     /**
-     * ブロックに与えられた名前(ID)
+     * The name (ID) given to the block
      */
     private String blockName = "name";
 
     /**
-     * 値マッピング情報
+     * Value mapping information
      */
     private BlancoCalcParserValueMapping[] valueMapping = null;
 
     /**
-     * ブロックの名前を取得します。
+     * Gets the block name.
      * 
-     * @return ブロック名。
+     * @return The block name.
      */
     public String getName() {
         return blockName;
     }
 
     /**
-     * ブロックの名前を設定します。
+     * Sets the block name.
      * 
      * @param arg
      */
@@ -70,21 +70,21 @@ public abstract class AbstractBlancoCalcParserBlock {
     }
 
     /**
-     * 開始文字列群をセットします
+     * Sets the start strings.
      * 
      * @param arg
-     *            開始文字列の配列。
+     *            An array of start strings.
      */
     public void setStartString(String[] arg) {
         startString = arg;
     }
 
     /**
-     * 開始文字列にヒットするかどうか調査します。
+     * Checks if the string matches the start string.
      * 
      * @param arg
-     *            チェックを行いたい文字列。
-     * @return 開始文字列にヒットしたかどうか。
+     *            A string to be checked.
+     * @return Whether or not the string matches the start string.
      */
     public boolean isStartString(String arg) {
         if (startString == null) {
@@ -101,23 +101,23 @@ public abstract class AbstractBlancoCalcParserBlock {
     }
 
     /**
-     * 終了文字列群をセットします
+     * Sets the end strings.
      * 
-     * @deprecated 終了文字列のチェックは推奨されません。
+     * @deprecated Checking the end string is not recommended.
      * @param arg
-     *            終了文字列の配列。
+     *            An array of end strings.
      */
     public void setEndString(String[] arg) {
         endString = arg;
     }
 
     /**
-     * 終了文字列にヒットするかどうか調査します。
+     * Checks if the string matches the end string.
      * 
-     * @deprecated 終了文字列のチェックは推奨されません。
+     * @deprecated Checking the end string is not recommended.
      * @param arg
-     *            チェックを行いたい文字列。
-     * @return ヒットしたかどうか。
+     *            A string to be checked.
+     * @return Whether or not the string matches the end string.
      */
     public boolean isEndString(String arg) {
         if (endString == null) {
@@ -134,38 +134,38 @@ public abstract class AbstractBlancoCalcParserBlock {
     }
 
     /**
-     * Ｙ方向の検索範囲を指定します。
+     * Specifies the search range in the Y direction.
      * 
      * @param arg
-     *            Ｙ方向の検索範囲。
+     *            Search range in Y direction.
      */
     public void setSearchRangeY(int arg) {
         waitForValueY = arg;
     }
 
     /**
-     * Ｙ方向の検索範囲を取得します。
+     * Gets the search range in the Y direction.
      * 
-     * @return Ｙ方向の検索範囲。
+     * @return The search range in the Y direction.
      */
     public int getSearchRangeY() {
         return waitForValueY;
     }
 
     /**
-     * 値の読み替えマッピングを指定します。
+     * Specifies the read mapping of the value.
      * 
      * @param mapping
-     *            値の読み替えマッピング。
+     *            The read mapping of the value.
      */
     public void setValueMapping(BlancoCalcParserValueMapping[] mapping) {
         valueMapping = mapping;
     }
 
     /**
-     * 値の読み替えマッピングを取得します。
+     * Gets the read mapping of the value.
      * 
-     * @return 値の読み替えマッピング。
+     * @return The read mapping of the value.
      */
     public BlancoCalcParserValueMapping[] getValueMapping() {
         return valueMapping;

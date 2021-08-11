@@ -20,7 +20,7 @@ import java.io.*;
 
 public class BlancoCommonsProcessImpl implements BlancoCommonsProcess {
     /**
-     * メッセージ。
+     * A message.
      */
     private final BlancoCommonsMessage fMsg = new BlancoCommonsMessage();
 
@@ -38,7 +38,7 @@ public class BlancoCommonsProcessImpl implements BlancoCommonsProcess {
                         .getMetadir()));
             }
 
-                // テンポラリディレクトリを作成。
+                // Creates a temporary directory.
                 new File(input.getTargetdir()
                         + BlancoCommonsConstantsConstants.TARGET_SUBDIRECTORY).mkdirs();
 

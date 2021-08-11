@@ -43,34 +43,34 @@ import blanco.commons.calc.parser.constants.BlancoCommonsConstantsConstants;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 
 /**
- * Calcを読み取るためのSAX2パーサです。 <br>
- * 開始文字列とエンティティ名との関連づけなどを実現します。
+ * This is a SAX2 parser for reading Calc.<br>
+ * Enables the association of the start string with the entity name, etc.
  *
  * @author IGA Tosiki
  */
 public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
     /**
-     * デバッグモードで動作しているかどうか。
+     * Whether the system is running in debug mode or not.
      */
     private static final boolean IS_DEBUG = true;
 
     /**
-     * 出力したいエクセルのタブを取得(追加)
+     * Gets the tabs of Excel you want to output. (added)
      */
     List <String> strTabSheetName = new ArrayList<String>();
 
     /**
-     * 内部的に保持しているブロック
+     * A block that is held internally.
      */
     private List<AbstractBlancoCalcParserBlock> listBlock = new ArrayList<AbstractBlancoCalcParserBlock>();
 
     /**
-     * カレントブロック
+     * Current block.
      */
     private AbstractBlancoCalcParserBlock currentBlock = null;
 
     /**
-     * キーマップの際のカレントアイテム
+     * Current item during keymap.
      */
     private BlancoCalcTransformerPropertyKey currentKeyMapItem = null;
 
@@ -87,16 +87,16 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
     private static Workbook workbook = null;
 
     /**
-     * 現在は BlancoCalcTransformerの起動エントリポイントとなっています。<br>
-     * 例:
+     * It is currently the startup entry point for BlancoCalcTransformer.<br>
+     * Example:
      * <code>BlancoCalcTransformer ./meta/BlancoCalcTransformerDef.xml ./meta/blancoCsvTemplate.xls ./output.xml</code>
      *
      * @param args
-     *            0番目:設定ファイル 1番目:入力ファイル 2番目:出力xmlファイル 3番目:出力excelファイル(追加)
+     *            0th:configuration file 1st:input file 2nd:output xml file 3rd:output excel file (added)
      */
     public static final void main(final String[] args) {
         if (args.length < 4) {
-            System.out.println("usage: BlancoCalcTransformer 設定ファイル 入力ファイル 出力xmlファイル 出力excelファイル");
+            System.out.println("usage: BlancoCalcTransformer Configuration-file Input-file Xml-file Excel-file");
             return;
         }
 
@@ -155,22 +155,22 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
     }
 
     /**
-     * BlancoCalcTransformerのコンストラクタ。
+     * A constructor of BlancoCalcTransformer.
      */
     public BlancoCalcTransformer() {
     }
 
     /**
-     * 設定情報をもとにExcelファイルをXML化します。
+     * Converts the Excel file to XML based on the configuration information.
      *
      * @param inStreamDef
-     *            設定情報
+     *            Configuration information.
      * @param inStreamCalc
-     *            Excel入力ストリーム
+     *            Excel input stream.
      * @param outStreamXml
-     *            XML出力ストリーム
+     *            XML output stream.
      * @param outStreamMeta
-     *            Excel出力ストリーム
+     *            Excel output stream.
      * @throws TransformerException
      */
     public void process(final InputStream inStreamDef,
@@ -189,8 +189,8 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
         Transformer transformer = tf.newTransformer();
         transformer.transform(source, new StreamResult(outStreamXml));
 
-        //(追加)
-        //パース後、ここでエクセル出力します。xmlはtransformerで出力されます。
+        // (added)
+        // After parsing, exports to Excel here. xml will be exported by transformer.
         try{
             workbook.write(outStreamMeta);
         }catch(IOException e){
@@ -206,10 +206,10 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
     }
 
     /**
-     * 指定の定義ファイルを読み込みます
+     * Loads the specified definition file.
      *
      * @param inStreamDef
-     *            入力ストリーム。このストリームは内部的にクローズしません。
+     *            Input stream, This stream is not closed internally.
      * @throws TransformerException
      */
     public void readDef(final InputStream inStreamDef)
@@ -217,37 +217,37 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
         SAXResult result = new SAXResult(new BlancoCalcTransformerDefHandler() {
 
             /**
-             * ブロックの抽象クラス
+             * An abstract class of the block.
              */
             private AbstractBlancoCalcParserBlock blockHeader = null;
 
             /**
-             * 開始文字列を記憶
+             * Stores a start string.
              */
             private List<String> startStringList = new ArrayList<String>();
 
             /**
-             * PropertyKey関連
+             * PropertyKey related.
              */
             private BlancoCalcTransformerPropertyKey propKey = null;
 
             /**
-             * Valueの配列を作成するためのもの
+             * To create an array of Value.
              */
             private List<String> valueList = new ArrayList<String>();
 
             /**
-             * Valueの配列を作成するためのもの(追加)
+             * To create an array of Value. (added)
              */
             private List<String> propertydataList = new ArrayList<String>();
 
             /**
-             * Valueの配列を作成するためのもの(追加)
+             * To create an array of Value. (added)
              */
             private List<String> columndataList = new ArrayList<String>();
             //private Map<String,String> columndataList = new TreeMap<String,String>();
             /**
-             * ValuMapping関連
+             * ValuMapping related.
              */
             private List<BlancoCalcParserValueMapping> valueMappingList = new ArrayList<BlancoCalcParserValueMapping>();
 
@@ -256,7 +256,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
             private String result = null;
 
             /**
-             * TableColumn関連
+             * TableColumn related.
              */
             private BlancoCalcTransformerTableColumn tableColumn = null;
 
@@ -323,7 +323,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
             public void startElementPropertyblock(String uri, String localName,
                     String qName, String attrName, String attrWaitY)
                     throws SAXException {
-                // ブロックの新規作成。
+                // Creates a new block.
                 blockHeader = new BlancoCalcTransformerPropertyBlock(attrName);
                 blockHeader.setSearchRangeY(Integer.parseInt(attrWaitY));
 
@@ -341,7 +341,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                 valueMappingList.toArray(valuemappings);
                 valueMappingList.clear();
 
-                // ブロックの終了
+                // End of the block.
                 blockHeader.setStartString(startString);
                 blockHeader.setValueMapping(valuemappings);
             }
@@ -387,7 +387,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                 valueList.clear();
                 propKey.setKeyString(values);
 
-                //add
+                // added
                 final String[] data = new String[propertydataList.size()];
                 propertydataList.toArray(data);
                 propertydataList.clear();
@@ -407,12 +407,12 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                     String qName) throws SAXException {
             }
 
-            //追加
+            // added
             public void startElementPropertyData(String uri, String localName,
                                           String qName) throws SAXException {
             }
 
-            //追加
+            // added
             public void startElementColumnData(String uri, String localName,
                                                  String qName) throws SAXException {
             }
@@ -421,12 +421,12 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                     String qName) throws SAXException {
             }
 
-            //追加
+            // added
             public void endElementPropertyData(String uri, String localName,
                                         String qName) throws SAXException {
             }
 
-            //追加
+            // added
             public void endElementColumnData(String uri, String localName,
                                                String qName) throws SAXException {
             }
@@ -436,13 +436,13 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                 valueList.add(new String(ch, start, length));
             }
 
-            //追加
+            // added
             public void charactersPropertyData(char[] ch, int start, int length)
                     throws SAXException {
                 propertydataList.add(new String(ch, start, length));
             }
 
-            //追加
+            // added
             public void charactersColumnData(char[] ch, int start, int length)
                     throws SAXException {
                 columndataList.add(new String(ch, start, length));
@@ -452,12 +452,12 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                     int length) throws SAXException {
             }
 
-            //追加
+            // added
             public void ignorableWhitespacePropertyData(char[] ch, int start,
                                                  int length) throws SAXException {
             }
 
-            //追加
+            // added
             public void ignorableWhitespaceColumnData(char[] ch, int start,
                                                         int length) throws SAXException {
             }
@@ -524,7 +524,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                     String attrTitleheight, String attrRowname)
                     throws SAXException {
 
-                // ブロックの新規作成。
+                // Creates a new block.
                 blockHeader = new BlancoCalcTransformerTableBlock(attrName);
                 blockHeader.setSearchRangeY(Integer.parseInt(attrWaitY));
                 ((BlancoCalcTransformerTableBlock) blockHeader)
@@ -546,7 +546,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                 valueMappingList.toArray(valuemappings);
                 valueMappingList.clear();
 
-                // ブロックの終了
+                // End of the block.
                 blockHeader.setStartString(startString);
                 blockHeader.setValueMapping(valuemappings);
             }
@@ -571,7 +571,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                 valueList.clear();
                 tableColumn.setColumnString(values);
 
-                //追加
+                // added
                 final String[] data = new String[columndataList.size()];
                 columndataList.toArray(data);
                 columndataList.clear();
@@ -595,10 +595,10 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
     }
 
     /**
-     * パースを行います。
+     * Performs parsing.
      *
      * @param inputSource
-     *            解析対象となる入力ソース。
+     *            Input source to be parsed.
      * @see org.xml.sax.XMLReader#parse(org.xml.sax.InputSource)
      */
     public final void parse(final InputSource inputSource) throws IOException,
@@ -610,17 +610,17 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
         InputStream inStream = null;
         try {
             if (inputSource.getByteStream() != null) {
-                // OKです。このまま処理を進めます。
+                // OK. We will continue with the process.
             } else if (inputSource.getSystemId() != null
                     && inputSource.getSystemId().length() > 0) {
                 inStream = new FileInputStream(inputSource.getSystemId());
                 inputSource.setByteStream(inStream);
             } else {
-                throw new IOException("指定されたInputSourceは処理できません.");
+                throw new IOException("The specified InputSource cannot be processed.");
             }
             workbook = WorkbookFactory.create(inputSource.getByteStream());
 
-            //出力したいエクセルのタブを取得
+            // Gets the tab of the Excel file you want to output.
             for (int index = 0; index < listBlock.size(); index++) {
 
                 AbstractBlancoCalcParserBlock blockItem = (AbstractBlancoCalcParserBlock) listBlock
@@ -644,42 +644,42 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                 }
             }
 
-            //エクセルのシートタブ名変更
+            // Renames sheet tabs in Excel.
             for (int indexSheet = 0; indexSheet < strTabSheetName.size(); indexSheet++) {
                 if(indexSheet < workbook.getNumberOfSheets()){
                     Sheet sheet = workbook.getSheetAt(indexSheet);
-                    //blancotelegramでmeta2xmlでないなら変更
+                    // If it's not meta2xml in blancotelegram, changes it.
                     if(sheet.getSheetName().equals(BlancoCommonsConstantsConstants.SHEETNAME_TEMPLATE) && !strTabSheetName.get(indexSheet).equals(BlancoCommonsConstantsConstants.SHEETNAME_META2XML)){
                         workbook.setSheetName(indexSheet, strTabSheetName.get(indexSheet));
                     }
                 }else {
-                    //エクセルのタブを増やさねばならない場合、前のシートをコピー追加
+                    // Copies and adds the previous sheet if it needs to add more tabs in Excel.
                     workbook.cloneSheet(indexSheet-1);
-                    //名前変更
+                    // Name change.
                     workbook.setSheetName(indexSheet, strTabSheetName.get(indexSheet));
                 }
             }
 
 
-            // ここから本当のパースが始まります。
-            // 今回はパースと同時に割り込み値を挿入します。
+            // This is where the actual parsing begins.
+            // This time, it will parse and insert the interrupt value at the same time.
             parseWorkbook(workbook);
 
 
         } catch (IOException e) {
             e.printStackTrace();
-            throw new IOException("予期せぬ例外が発生しました.: " + e.toString());
+            throw new IOException("An unexpected exception has occurred: " + e.toString());
 //        } catch (InvalidFormatException e) {
 //            e.printStackTrace();
-//            throw new IOException("予期せぬ例外が発生しました.: " + e.toString());
+//            throw new IOException("An unexpected exception has occurred: " + e.toString());
         } finally {
-            //ここで行わない。→process()にて。
+            // Not done here. → In process().
 //            if (workbook != null) {
 //                workbook.close();
 //            }
 
-            // InputSourceのクローズは外部で行われます。
-            // この中では 明示的に開いたストリームのみ処理します。
+            // The InputSource is closed externally.
+            // Only explicitly opened streams will be processed here.
             if (inStream != null) {
                 inStream.close();
             }
@@ -687,10 +687,10 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
     }
 
     /**
-     * ブロックを追加します。
+     * Adds a block.
      *
      * @param block
-     *            追加したいブロックオブジェクト。
+     *            The block object to be added.
      */
     public void add(final AbstractBlancoCalcParserBlock block) {
         listBlock.add(block);
@@ -698,7 +698,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
 
     protected void startSheet(String sheetName) throws SAXException {
         if (IS_DEBUG)
-            System.out.println("シート[" + sheetName + "]を処理...");
+            System.out.println("Processes the sheet [" + sheetName + "]...");
     }
 
     protected void endSheet(Sheet sheet) throws SAXException {
@@ -727,8 +727,8 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
         waitForValueX = -1;
 
         if (waitForIteratorTitleSearchY >= 0) {
-            // タイトル行サーチの場合には、ここに入る。
-            // 状態が何であれ、カウントダウンは実施します。
+            // In the case of a title row search, enters here.
+            // Whatever the state, the countdown will be performed.
             waitForIteratorTitleSearchY--;
         }
 
@@ -737,14 +737,14 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                 final BlancoCalcTransformerTableBlock blockLook = (BlancoCalcTransformerTableBlock) currentBlock;
                 if (blockLook.getRowName() != null
                         && blockLook.getRowName().length() > 0) {
-                    // ブロックの繰り返し項目にエンティティを追加
+                    // Adds entities to repeating items in a block.
                     getContentHandler().endElement("", blockLook.getRowName(),
                             blockLook.getRowName());
                 }
             }
         }
 
-        //その行でcell値が一つも見つからない場合
+        // If none of the cell values are found in that row.
         if (isNoCellExistOnRow) {
             if (waitForValueY >= 0) {
                 waitForValueY--;
@@ -752,7 +752,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
             if (waitForValueY <= 0) {
                 if (currentBlock != null) {
 
-                    //テーブルブロック値挿入処理 追加
+                    // Table block value insertion. (added)
                     if (currentBlock instanceof BlancoCalcTransformerTableBlock) {
 
                         final BlancoCalcTransformerTableBlock blockLook = (BlancoCalcTransformerTableBlock) currentBlock;
@@ -762,7 +762,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                         for (int intColumn = 0; intColumn < blockLook.getListSize(); intColumn++) {
 
                             final BlancoCalcTransformerTableColumn item = blockLook
-                                    .findByColumnPosition(intColumn + 1);//ColumnPositionは、1から始まる。
+                                    .findByColumnPosition(intColumn + 1); // ColumnPosition starts from 1.
 
                             //System.out.println("BlancoCalcTransformer size:" + item.getColumnData().length);
                             for(int i = 0; i < item.getColumnData().length; i++){
@@ -770,18 +770,18 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                                 Cell wbCell = wbRow.getCell(intColumn);
                                 String itemData = item.getColumnDataByIndex(i);
                                 System.out.println("BlancoCalcTransformer data:" + itemData);
-                                //excel出力
+                                // excel output.
                                 if(isNum(itemData)) {
-                                    //整数の場合
+                                    // For Integer.
                                     wbCell.setCellValue(Integer.valueOf(itemData).intValue());
                                 }else if(isDouble(itemData)){
-                                    //Doubleの場合
+                                    // For Double.
                                     wbCell.setCellValue(Double.parseDouble(itemData));
                                 }else{
                                     wbCell.setCellValue(itemData);
                                 }
 
-                                //xml出力処理の為に取っておく
+                                // Saves it for the xml output process.
                                 if(!mapTableData.containsKey(i)){
                                     mapTableData.put(i, new LinkedHashMap<String, String>());
                                 }
@@ -790,13 +790,13 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                             }
                             //System.out.println("BlancoCalcTransformer:" + currentKeyMapItem.getName() + "(" + row + "," + column + ",test)");
                         }
-                        //xml出力の為に保存
+                        // Saves it for the xml output process.
                         if(!mapTableData.isEmpty()){
 
                             for (int intRowData = 0; intRowData < mapTableData.size(); intRowData++) {
                                 if (blockLook.getRowName() != null
                                         && blockLook.getRowName().length() > 0) {
-                                    // ブロックの繰り返し項目にエンティティを追加
+                                    // Add entities to repeating items in a block.
                                     getContentHandler().startElement("",
                                             blockLook.getRowName(),
                                             blockLook.getRowName(),
@@ -807,12 +807,12 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                                     Map.Entry entry= (Map.Entry) entries.next();
                                     String keyName = (String) entry.getKey();
                                     String valName = (String) entry.getValue();
-                                    // ここで何かしらの記憶処理
+                                    // Some kind of memory processing here.
                                     saveNode(keyName, valName);
                                 }
                                 if (blockLook.getRowName() != null
                                         && blockLook.getRowName().length() > 0) {
-                                    // ブロックの繰り返し項目にエンティティを追加
+                                    // Add entities to repeating items in a block.
                                     getContentHandler().endElement("", blockLook.getRowName(),
                                             blockLook.getRowName());
                                 }
@@ -820,8 +820,8 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                         }
                     }
                     if (IS_DEBUG)
-                        System.out.println("ブロック[" + currentBlock.getName()
-                                + "]を終了します.");
+                        System.out.println("Ends the block [" + currentBlock.getName()
+                                + "].");
                     getContentHandler().endElement("", currentBlock.getName(),
                             currentBlock.getName());
 
@@ -885,22 +885,22 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
         if (waitForValueX < 0) {
             if (currentBlock instanceof BlancoCalcTransformerPropertyBlock) {
 
-                //プロパティブロック値挿入処理 追加
-                //キーがある際に、Cellに割り込み値を代入
+                // Property block value insertion. (added)
+                // Assigns an interrupt value to a Cell when a key is present.
                 if(currentKeyMapItem != null){
 
                     if(isNum(currentKeyMapItem.getConcatenatedPropertyData())) {
-                        //整数の場合
+                        // For Integer.
                         cell.setCellValue(Integer.valueOf(currentKeyMapItem.getConcatenatedPropertyData()).intValue());
                     }else if(isDouble(currentKeyMapItem.getConcatenatedPropertyData())){
-                        //Doubleの場合
+                        // For Double.
                         cell.setCellValue(Double.parseDouble(currentKeyMapItem.getConcatenatedPropertyData()));
                     }else{
                         cell.setCellValue(currentKeyMapItem.getConcatenatedPropertyData());
                     }
 
                     //System.out.println("BlancoCalcTransformer:" + currentKeyMapItem.getName() + "(" + row + "," + column + "," + currentKeyMapItem.getConcatenatedPropertyData() + ")");
-                    // ここで何かしらの記憶処理
+                    // Some kind of memory processing here.
                     saveNode(currentKeyMapItem.getName(), currentKeyMapItem.getConcatenatedPropertyData());
 
                 }
@@ -914,18 +914,18 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
     protected void fireCell(final int column, final int row,final String cellValue) throws SAXException {}
 
     /**
-     * セルがパースされた際に呼び出されます。
+     * Called when a cell is parsed.
      *
      * @param column
-     *            ここでは1オリジンで呼び出されます。
+     *            Called with 1 origin here.
      * @param row
-     *            ここでは1オリジンで呼び出されます。
+     *            Called with 1 origin here.
      * @param cellValue
-     *            セルの値。
+     *            Cell value.
      * @param strSheetname
-     *            現在のシート名
+     *            Current sheet name.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     @SuppressWarnings("deprecation")
     protected void fireCell(final int column, final int row,
@@ -933,51 +933,50 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                             final String strSheetname
                             ) throws SAXException {
 
-        //セル値がないならリターン
+        // Returns if there is no cell value.
         if (cellValue.length() == 0) {
             return;
         }
 
-        // 少なくとも実体を発見しました。
+        // At least we found the entity.
         isNoCellExistOnRow = false;
 
-        //currentBlock = スタートキーワード(startstringタグ)によって、
-        // エクセルを探索し見つかった時の業務ブロック(xml定義ファイルのブロック)。
+        // The working block (block in the xml definition file) when Excel is searched and found by currentBlock = the start keyword (startstring tag).
         if (currentBlock != null) {
-            //セル値がエンドキーワード(endstringタグ)だったら
+            // If the cell value is an end keyword (endstring tag)
             if (currentBlock.isEndString(cellValue)) {
-                // "業務"を発見したので業務ブロック解析に入ります。
+                // Now that we've found the "work", starts analyzing the working block.
                 if (IS_DEBUG)
-                    System.out.println("ブロック[" + currentBlock.getName()
-                            + "]の強制終了文字列(" + cellValue + ")を発見");
+                    System.out.println("Found the forced termination string (" + cellValue + ") of block [" + currentBlock.getName()
+                            + "].");
 
                 getContentHandler().endElement("", currentBlock.getName(),
                         currentBlock.getName());
 
-                // カレントブロックを破棄
+                // Discards the current block.
                 currentBlock = null;
 
             }
         }
 
-        //値の保存
+        // Saves the value.
         if (currentBlock != null) {
-            //プロパティブロックの時
+            // If the property block
             if (currentBlock instanceof BlancoCalcTransformerPropertyBlock) {
-                //キーが見つかっている時
+                // If the key is found
                 if (currentKeyMapItem != null) {
-                    //セル値を読み替えて違う値にマッピングする。
-                    // マッピングが行われなかった場合には入力値そのもの。
+                    // Reads the cell value and maps it to a different value.
+                    // If no mapping was done, inputs value itself.
                     final String value = BlancoCalcParserValueMapping.mapping(
                             cellValue, currentBlock.getValueMapping());
                     if (IS_DEBUG)
-                        System.out.println("キー[" + currentKeyMapItem.getName()
-                                + "] = 値[" + value + "]");
-                    // ここで何かしらの記憶処理
+                        System.out.println("Key [" + currentKeyMapItem.getName()
+                                + "] = Value [" + value + "]");
+                    // Some kind of memory processing here.
                     saveNode(currentKeyMapItem.getName(), value);
                     return;
                 }
-                //テーブルブロックの時
+                // When the table block
             } else if (currentBlock instanceof BlancoCalcTransformerTableBlock) {
                 if (waitForIteratorTitleSearchY <= 0) {
                     final BlancoCalcTransformerTableBlock blockLook = (BlancoCalcTransformerTableBlock) currentBlock;
@@ -986,7 +985,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                     if (item == null) {
                         if (IS_DEBUG)
                             System.out
-                                    .println("該当する列(" + column + ")は発見できません.");
+                                    .println("The corresponding column (" + column + ") cannot be found.");
                         return;
                     }
 
@@ -994,7 +993,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                         isFirstIteratorRowItem = false;
                         if (blockLook.getRowName() != null
                                 && blockLook.getRowName().length() > 0) {
-                            // ブロックの繰り返し項目にエンティティを追加
+                            // Adds entities to repeating items in a block.
                             getContentHandler().startElement("",
                                     blockLook.getRowName(),
                                     blockLook.getRowName(),
@@ -1002,11 +1001,11 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
                         }
                     }
 
-                    // ここで何かしらの記憶処理
+                    // Some kind of memory processing here.
                     final String value = BlancoCalcParserValueMapping.mapping(
                             cellValue, blockLook.getValueMapping());
                     if (IS_DEBUG)
-                        System.out.println("列[" + item.getName() + "] = 値["
+                        System.out.println("Column [" + item.getName() + "] = Value ["
                                 + value + "]");
                     saveNode(item.getName(), value);
                     return;
@@ -1018,24 +1017,24 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
             System.out.println("  (" + BlancoCalcUtil.columnToLabel(column)
                     + row + ")" + cellValue);
 
-        //"業務"を発見する
+        // Found the "work".
         for (int index = 0; index < listBlock.size(); index++) {
             AbstractBlancoCalcParserBlock blockItem = (AbstractBlancoCalcParserBlock) listBlock
                     .get(index);
             if(blockItem.getName().equals(strSheetname)
                     || blockItem.getName().equals(BlancoCommonsConstantsConstants.SHEET_PREFIX_PROPERTY + strSheetname)
-                    || blockItem.getName().equals(BlancoCommonsConstantsConstants.SHEET_PREFIX_TABLE + strSheetname)) {//(追加)
+                    || blockItem.getName().equals(BlancoCommonsConstantsConstants.SHEET_PREFIX_TABLE + strSheetname)) { // (added)
 
                 if (blockItem.isStartString(cellValue)) {
-                    // "業務"を発見したので業務ブロック解析に入ります。
+                    // Now that we've found the "work", starts analyzing the working block.
                     if (IS_DEBUG)
-                        System.out.println("ブロック[" + blockItem.getName() + "]を発見");
+                        System.out.println("Found the block [" + blockItem.getName() + "].");
 
                     final AttributesImpl attrImpl = new AttributesImpl();
                     getContentHandler().startElement("", blockItem.getName(),
                             blockItem.getName(), attrImpl);
 
-                    // カレントブロックを記憶
+                    // Stores the current block.
                     currentBlock = blockItem;
                     waitForValueY = currentBlock.getSearchRangeY();
                     if (currentBlock instanceof BlancoCalcTransformerTableBlock) {
@@ -1051,9 +1050,9 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
             return;
         }
 
-        //プロパティブロックまたはテーブルブロックのキー定義の中に、セル値があるかを検証
+        // Verifies the presence of cell values in the key definitions of property blocks or table blocks.
         if (currentBlock instanceof BlancoCalcTransformerPropertyBlock) {
-            // キーを探す処理を行います。
+            // Performs the process of searching for the key.
             final BlancoCalcTransformerPropertyKey item = ((BlancoCalcTransformerPropertyBlock) currentBlock)
                     .findByStartString(cellValue);
             if (item != null) {
@@ -1063,25 +1062,25 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
         } else if (currentBlock instanceof BlancoCalcTransformerTableBlock) {
             final BlancoCalcTransformerTableBlock block = (BlancoCalcTransformerTableBlock) currentBlock;
 
-            // タイトルを探す処理を行います
+            // Performs the process of searching for the title.
             final BlancoCalcTransformerTableColumn item = (block)
                     .findByTitleString(cellValue);
             if (item != null) {
-                // タイトル位置をサーチできました。
+                // Successfully searched for title position.
                 if (IS_DEBUG)
-                    System.out.println("列(" + column + ")はキー[" + cellValue
-                            + "]です");
+                    System.out.println("Column (" + column + ") is a key [" + cellValue
+                            + "].");
                 item.setColumnPosition(column);
             } else {
                 if (IS_DEBUG)
-                    System.out.println("列(" + column + ")のキー[" + cellValue
-                            + "]は登録されたものの中に見つかりません.");
+                    System.out.println("The key [" + cellValue
+                            + "] of column (" + column + ") is not found among the registered ones.");
             }
         }
     }
 
     public void parseSheet(final Sheet sheet) throws SAXException {
-        // シートのエレメントは上位クラスで処理
+        // Sheet elements are handled by the upper class.
         System.out.println("ama debug:parseSheet:" + sheet.getSheetName());
 
         AttributesImpl attrImpl = new AttributesImpl();
@@ -1092,7 +1091,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
 
         startSheet(sheet.getSheetName());
 
-        //getLastRowNum()は、0から数えるので +1する。
+        // getLastRowNum() counts from 0, so it should be +1.
         int maxRows = sheet.getLastRowNum() + 1;
 
         for (int row = 0; row < maxRows; row++) {
@@ -1103,7 +1102,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
 
                     startColumn(column + 1);
                     Cell cell = line.getCell(column);
-                    // コンテンツはtrim()せずに、そのままわたします。
+                    // The content will be delivered without trim().
                     String value = getCellValue(cell);
 
                     fireCell(column + 1, row + 1, value,sheet.getSheetName());
@@ -1115,7 +1114,7 @@ public class BlancoCalcTransformer extends AbstractBlancoCalcParser {
 
         endSheet(sheet);
 
-        // シートのエレメントは上位クラスで処理
+        // Sheet elements are handled by the upper class.
         getContentHandler().endElement("",
                 (String) getProperty(URI_PROPERTY_NAME_SHEET),
                 (String) getProperty(URI_PROPERTY_NAME_SHEET));
