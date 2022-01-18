@@ -1,7 +1,7 @@
 package blanco.commons.calc.parser.task.valueobject;
 
 /**
- * 処理クラス [BlancoCommonsProcess]の入力バリューオブジェクトクラスです。
+ * An input value object class for the processing class [BlancoCommonsProcess].
  */
 public class BlancoCommonsProcessInput {
     /**
