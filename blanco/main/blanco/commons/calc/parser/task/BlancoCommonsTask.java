@@ -270,19 +270,19 @@ public class BlancoCommonsTask extends Task {
     public final void execute() throws BuildException {
         System.out.println("blancoCommonsTask begin.");
 
-        // 項目番号[1]、アトリビュート[inStream]は必須入力です。入力チェックを行います。
+        // 項目番号[1], アトリビュート[inStream]は必須入力です。入力チェックを行います。
         if (fIsFieldInStreamProcessed == false) {
             throw new BuildException("必須アトリビュート[inStream]が設定されていません。処理を中断します。");
         }
-        // 項目番号[2]、アトリビュート[outStream]は必須入力です。入力チェックを行います。
+        // 項目番号[2], アトリビュート[outStream]は必須入力です。入力チェックを行います。
         if (fIsFieldOutStreamProcessed == false) {
             throw new BuildException("必須アトリビュート[outStream]が設定されていません。処理を中断します。");
         }
-        // 項目番号[3]、アトリビュート[inStreamDef]は必須入力です。入力チェックを行います。
+        // 項目番号[3], アトリビュート[inStreamDef]は必須入力です。入力チェックを行います。
         if (fIsFieldInStreamDefProcessed == false) {
             throw new BuildException("必須アトリビュート[inStreamDef]が設定されていません。処理を中断します。");
         }
-        // 項目番号[4]、アトリビュート[outStreamExcel]は必須入力です。入力チェックを行います。
+        // 項目番号[4], アトリビュート[outStreamExcel]は必須入力です。入力チェックを行います。
         if (fIsFieldOutStreamExcelProcessed == false) {
             throw new BuildException("必須アトリビュート[outStreamExcel]が設定されていません。処理を中断します。");
         }
@@ -300,10 +300,10 @@ public class BlancoCommonsTask extends Task {
 
         try {
             // 実際のAntタスクの主処理を実行します。
-            // この箇所でコンパイルエラーが発生する場合、BlancoCommonsProcessインタフェースを実装して blanco.commons.calc.parser.taskパッケージに BlancoCommonsProcessImplクラスを作成することにより解決できる場合があります。
+            // If you get a compile error at this point, You may be able to solve it by implementing a BlancoCommonsProcess interface and creating an BlancoCommonsProcessImpl class in package blanco.commons.calc.parser.task.
             final BlancoCommonsProcess proc = new BlancoCommonsProcessImpl();
             if (proc.execute(fInput) != BlancoCommonsBatchProcess.END_SUCCESS) {
-                throw new BuildException("タスクは異常終了しました。");
+                throw new BuildException("The task has terminated abnormally.");
             }
         } catch (IllegalArgumentException e) {
             if (getVerbose()) {

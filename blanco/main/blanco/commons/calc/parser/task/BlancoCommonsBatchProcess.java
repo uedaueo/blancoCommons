@@ -180,7 +180,7 @@ public class BlancoCommonsBatchProcess {
         System.out.println("BlancoCommonsBatchProcess: Usage:");
         System.out.println("  java blanco.commons.calc.parser.task.BlancoCommonsBatchProcess -verbose=value1 -inStream=value2 -outStream=value3 -inStreamDef=value4 -outStreamExcel=value5 -metadir=value6 -targetdir=value7 -sheetType=value8");
         System.out.println("    -verbose");
-        System.out.println("      explanation[verboseモードで動作させるかどうか。]");
+        System.out.println("      explanation[Whether to run in verbose mode.]");
         System.out.println("      type[boolean]");
         System.out.println("      default value[false]");
         System.out.println("    -inStream");
