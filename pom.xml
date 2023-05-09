@@ -89,6 +89,18 @@
         </dependency>
 
         <dependency>
+            <groupId>blanco.stringgroup</groupId>
+            <artifactId>blanco-stringgroup</artifactId>
+            <version>[0.0,4.0)</version>
+        </dependency>
+
+        <dependency>
+            <groupId>blanco.resourcebundle</groupId>
+            <artifactId>blanco-resourcebundle</artifactId>
+            <version>[2.0,4.0)</version>
+        </dependency>
+
+        <dependency>
             <groupId>blanco.meta2xml</groupId>
             <artifactId>blanco-meta2xml</artifactId>
             <version>[2.0,4.0)</version>
