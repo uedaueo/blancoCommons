@@ -34,7 +34,7 @@ public class BlancoStringUtil {
      *            Byte array to be used as input.
      * @return A string in hexadecimal notation.
      */
-    public static final String toHexString(final byte[] arg) {
+    public static String toHexString(final byte[] arg) {
         final StringBuffer buf = new StringBuffer();
         for (int index = 0; index < arg.length; index++) {
             buf.append(toHexString(arg[index]));
@@ -49,7 +49,7 @@ public class BlancoStringUtil {
      *            Byte.
      * @return A string in hexadecimal notation.
      */
-    public static final String toHexString(final byte arg) {
+    public static String toHexString(final byte arg) {
         // Gets the hexadecimal notation after making it a positive value.
         String strResult = Integer.toHexString(arg & 0xff);
         for (; strResult.length() < 2;) {
@@ -65,7 +65,7 @@ public class BlancoStringUtil {
      *            A character.
      * @return A string in hexadecimal notation.
      */
-    public static final String toHexString(final char arg) {
+    public static String toHexString(final char arg) {
         String strResult = Integer.toHexString(arg);
         for (; strResult.length() < 4;) {
             strResult = "0" + strResult;
@@ -87,7 +87,7 @@ public class BlancoStringUtil {
      *            Replacement destination character.
      * @return The string after conversion.
      */
-    public static final String replaceAll(final String source,
+    public static String replaceAll(final String source,
             final char replaceFrom, final char replaceTo) {
         return BlancoStringUtilReplace.replaceAll(source, replaceFrom,
                 replaceTo);
@@ -107,7 +107,7 @@ public class BlancoStringUtil {
      *            Replacement destination character.
      * @return The string after conversion.
      */
-    public static final String replaceAll(final String source,
+    public static String replaceAll(final String source,
             final String replaceFrom, final String replaceTo) {
         return BlancoStringUtilReplace.replace(source, replaceFrom, replaceTo,
                 true);
@@ -129,7 +129,7 @@ public class BlancoStringUtil {
      *            Whether to replace all.
      * @return The string after conversion.
      */
-    public static final String replace(final String source,
+    public static String replace(final String source,
             final String replaceFrom, final String replaceTo,
             final boolean isReplaceAll) {
         return BlancoStringUtilReplace.replace(source, replaceFrom, replaceTo,
@@ -146,7 +146,7 @@ public class BlancoStringUtil {
      *            Input string. If null is given here, it will be converted to a zero-length string.
      * @return The string to be converted. Always returns something other than null.
      */
-    public static final String null2Blank(final String originalString) {
+    public static String null2Blank(final String originalString) {
         if (originalString == null) {
             // If null, it will be replaced by a string of length 0.
             return "";
@@ -165,7 +165,8 @@ public class BlancoStringUtil {
      *            The string you want to get the length.
      * @return The length of the string, which will return 0 if null is given.
      */
-    public static final int getLengthNullable(final String sourceString) {
+    @Deprecated
+    public static int getLengthNullable(final String sourceString) {
         // If null is given, the length is determined to be zero.
         return null2Blank(sourceString).length();
     }
@@ -179,7 +180,7 @@ public class BlancoStringUtil {
      *            The string to be processed.
      * @return The string after half-width spaces have been trimmed.
      */
-    public static final String trimLeft(final String originalString) {
+    public static String trimLeft(final String originalString) {
         return BlancoStringUtilTrim.trimLeft(originalString);
     }
 
@@ -192,7 +193,7 @@ public class BlancoStringUtil {
      *            The string to be processed.
      * @return The string after half-width spaces have been trimmed.
      */
-    public static final String trimRight(final String originalString) {
+    public static String trimRight(final String originalString) {
         return BlancoStringUtilTrim.trimRight(originalString);
     }
 
@@ -205,7 +206,7 @@ public class BlancoStringUtil {
      *            The string to be processed.
      * @return The string after half-width spaces have been trimmed.
      */
-    public static final String trim(final String originalString) {
+    public static String trim(final String originalString) {
         return BlancoStringUtilTrim.trim(originalString);
     }
 
@@ -220,7 +221,7 @@ public class BlancoStringUtil {
      *            Characters to be used for stuffing.
      * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
-    public static final String padRight(final String argSource,
+    public static String padRight(final String argSource,
             final int argLength, final char argPadChar) {
         return BlancoStringUtilPad.padRight(argSource, argLength, argPadChar);
     }
@@ -236,7 +237,7 @@ public class BlancoStringUtil {
      *            Characters to be used for stuffing.
      * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
-    public static final String padLeft(final String argSource,
+    public static String padLeft(final String argSource,
             final int argLength, final char argPadChar) {
         return BlancoStringUtilPad.padLeft(argSource, argLength, argPadChar);
     }
@@ -252,7 +253,7 @@ public class BlancoStringUtil {
      *            Characters to be used for stuffing.
      * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
-    public static final String padRightWindows31J(final String argSource,
+    public static String padRightWindows31J(final String argSource,
             final int argLength, final char argPadChar) {
         return BlancoStringUtilPad.padRightWindows31J(argSource, argLength,
                 argPadChar);
@@ -269,7 +270,7 @@ public class BlancoStringUtil {
      *            Characters to be used for stuffing.
      * @return The string after processing to the specified length. If the original string is longer than the specified length, the original string will be returned as is.
      */
-    public static final String padLeftWindows31J(final String argSource,
+    public static String padLeftWindows31J(final String argSource,
             final int argLength, final char argPadChar) {
         return BlancoStringUtilPad.padLeftWindows31J(argSource, argLength,
                 argPadChar);

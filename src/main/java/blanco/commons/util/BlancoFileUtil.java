@@ -53,7 +53,7 @@ public class BlancoFileUtil {
      * @throws IOException
      *             If an I/O exception occurs.
      */
-    public static final void copy(final File fileInput, final File fileOutput)
+    public static void copy(final File fileInput, final File fileOutput)
             throws IOException {
         if (IS_DEUBG) {
             System.out.println("BlancoFileUtil.copy("
@@ -137,7 +137,8 @@ public class BlancoFileUtil {
      * @throws IOException
      *             If an I/O exception occurs.
      */
-    public static final void copy(final InputStream inStream,
+    @Deprecated
+    public static void copy(final InputStream inStream,
             final OutputStream outStream) throws IOException {
         if (inStream == null) {
             throw new IllegalArgumentException(
@@ -162,7 +163,7 @@ public class BlancoFileUtil {
      * @throws IllegalArgumentException
      *             If the file does not exist, etc.
      */
-    public static final byte[] file2Bytes(final File inputFile)
+    public static byte[] file2Bytes(final File inputFile)
             throws IOException, IllegalArgumentException {
         if (inputFile == null) {
             throw new IllegalArgumentException(
@@ -206,7 +207,7 @@ public class BlancoFileUtil {
      * @throws IllegalArgumentException
      *             If the file is given as a null, etc.
      */
-    public static final void bytes2File(final byte[] inputBytes,
+    public static void bytes2File(final byte[] inputBytes,
             final File outputFile) throws IOException, IllegalArgumentException {
         if (inputBytes == null) {
             throw new IllegalArgumentException(
@@ -256,7 +257,7 @@ public class BlancoFileUtil {
      * @throws IOException
      *             If an I/O exception occurs.
      */
-    public static final int bytes2FileIfNecessary(final byte[] inputBytes,
+    public static int bytes2FileIfNecessary(final byte[] inputBytes,
             final File outputFile) throws IOException {
 
         byte[] originalFileImage = null;
@@ -286,7 +287,7 @@ public class BlancoFileUtil {
      * 
      * @return Newline; \n for Windows
      */
-    public static final String getNewLine() {
+    public static String getNewLine() {
         return System.getProperty("line.separator");
     }
 }

@@ -63,20 +63,20 @@ public abstract class AbstractBlancoCalcParserBlock {
     /**
      * Sets the block name.
      * 
-     * @param arg
+     * @param name block name
      */
-    public void setName(String arg) {
-        blockName = arg;
+    public void setName(String name) {
+        blockName = name;
     }
 
     /**
      * Sets the start strings.
      * 
-     * @param arg
+     * @param startStrings
      *            An array of start strings.
      */
-    public void setStartString(String[] arg) {
-        startString = arg;
+    public void setStartString(String[] startStrings) {
+        this.startString = startStrings;
     }
 
     /**
@@ -107,6 +107,7 @@ public abstract class AbstractBlancoCalcParserBlock {
      * @param arg
      *            An array of end strings.
      */
+    @Deprecated
     public void setEndString(String[] arg) {
         endString = arg;
     }
@@ -119,6 +120,7 @@ public abstract class AbstractBlancoCalcParserBlock {
      *            A string to be checked.
      * @return Whether or not the string matches the end string.
      */
+    @Deprecated
     public boolean isEndString(String arg) {
         if (endString == null) {
             return false;
